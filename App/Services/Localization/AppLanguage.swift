@@ -17,6 +17,7 @@ struct AppLanguage: Equatable, Sendable {
   /// native catalogs first; the steps are in docs/localization.md.
   static let supported: [AppLanguage] = [
     english,
+    AppLanguage(tag: "de", name: "Deutsch", wallpaperEngineLocale: "de-de"),
     AppLanguage(tag: "zh-Hans", name: "简体中文", wallpaperEngineLocale: "zh-chs"),
     AppLanguage(tag: "zh-Hant", name: "繁體中文", wallpaperEngineLocale: "zh-cht"),
     AppLanguage(tag: "ja", name: "日本語", wallpaperEngineLocale: "ja-jp"),

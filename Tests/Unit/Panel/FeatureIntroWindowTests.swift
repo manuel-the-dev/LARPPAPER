@@ -8,9 +8,15 @@ import XCTest
 /// never shown: their words fit the window in every language.
 @MainActor
 final class FeatureIntroWindowTests: XCTestCase {
-  private static let languages = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "pt-BR"]
+  private static let languages = ["en", "de", "zh-Hans", "zh-Hant", "ja", "ko", "pt-BR"]
 
   private static let introductions: [FeatureIntroduction] = [.desktopWidgets, .wallpaperCarousel]
+
+  override func setUp() async throws {
+    try await super.setUp()
+    // SwiftUI may build no accessibility elements until a client has asked the app something.
+    await AccessibilityClient.connect()
+  }
 
   private func host(
     _ introduction: FeatureIntroduction = .desktopWidgets, language: String, dark: Bool,

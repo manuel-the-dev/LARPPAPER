@@ -92,7 +92,7 @@ final class PanelLocaleTests: XCTestCase {
     for language in AppLanguage.supported {
       let locale = panel(language.tag)
       let withArgument = locale.string("Downloading \(42)%")
-      XCTAssertTrue(withArgument.contains("42%"), "\(language.tag): \(withArgument)")
+      XCTAssertTrue(withArgument.replacing("\u{a0}", with: "").contains("42%"), "\(language.tag): \(withArgument)")
       XCTAssertFalse(withArgument.contains("%%"), "\(language.tag): \(withArgument)")
       XCTAssertFalse(withArgument.contains("%lld"), "\(language.tag): \(withArgument)")
       for phrase in [

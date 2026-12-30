@@ -14,9 +14,16 @@ final class SettingsSectionsLocalizationTests: XCTestCase {
   ]
   /// Words that are the same in every language on purpose: figures, units, file names and names.
   private static let sameEverywhere: Set<String> = ["MMFoundation"]
-  /// Phrases a language writes exactly as English does: Portuguese and Japanese keep these words,
+  /// Phrases a language writes exactly as English does: German, Portuguese and Japanese keep these words,
   /// and macOS keeps Spaces in English.
   private static let sameIn: [String: Set<String>] = [
+    "de": [
+      "App", "Automation", "Backup", "CPU", "Countdown", "Downloads", "Filter", "Format", "GPU",
+      "GNU General Public License v3", "Installation", "Layout", "Liquid Glass", "Minimal", "Name", "Native Metal", "Neon", "Neutral",
+      "Pause", "Playlist", "Playlists", "Position", "Spaces", "Standard", "Start", "Steam", "SteamCMD",
+      "System", "Text", "Ultra", "Updates", "Video", "Wallpaper", "Wallpapers", "Warm", "Web", "Zoom",
+      "normal", "warm",
+    ],
     "ja": ["Web"],
     "pt-BR": [
       "App", "Backup", "CPU", "Downloads", "Experimental", "GPU", "Interface", "Latitude",
@@ -88,7 +95,7 @@ final class SettingsSectionsLocalizationTests: XCTestCase {
           "Unavailable wallpaper: missing"
         ),
       ]
-      for (translated, base) in words {
+      for (translated, base) in words where !Self.sameIn[language.tag, default: []].contains(base) {
         XCTAssertNotEqual(translated, base, "\(language.tag): \(base)")
       }
     }

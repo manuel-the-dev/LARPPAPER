@@ -56,9 +56,17 @@ final class SettingsBRenderTests: SettingsBTestCase {
     try await openStates("zh-Hant")
   }
 
+  func testEverySectionFitsTheNarrowestWindowInGerman() async throws {
+    try await everySection("de")
+  }
+
+  func testTheEditorsAndOpenDisclosuresStillFitTheNarrowestWindowInGerman() async throws {
+    try await openStates("de")
+  }
+
   /// A language added to the app has to be added to the tests above.
   func testEveryShippedLanguageIsTestedAbove() {
-    XCTAssertEqual(Set(AppLanguage.supported.map(\.tag)), ["en", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"])
+    XCTAssertEqual(Set(AppLanguage.supported.map(\.tag)), ["de", "en", "ja", "ko", "pt-BR", "zh-Hans", "zh-Hant"])
   }
 
   private func everySection(_ language: String) async throws {

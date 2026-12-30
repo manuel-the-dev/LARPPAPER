@@ -49,7 +49,7 @@ struct AppearanceSettingsSection: View {
   static let resetItem = SettingsItem(
     id: "appearance.reset", section: .appearance, group: reset, title: "Theme defaults",
     note:
-      "Restores System, the default accent, Neutral tone, Solid window, the Day icon and seasonal looks.",
+      "Restores System, the default accent, Neutral tone, Liquid Glass window, the Day icon and seasonal looks.",
     keywords: ["Reset appearance"])
 
   static let items = [

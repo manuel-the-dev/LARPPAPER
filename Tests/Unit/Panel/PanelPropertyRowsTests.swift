@@ -263,7 +263,10 @@ final class PanelPropertyRowsTests: PanelTestCase {
       let locale = PanelLocale(language: language, region: nil)
       for phrase in Set(PropertyLabels.curatedPhrases.values).sorted() {
         let translated = locale.catalogString(phrase)
-        XCTAssertNotEqual(translated, phrase, "\(tag): “\(phrase)” has no translation")
+        // German writes these exactly as English does.
+        if !(tag == "de" && ["Position", "Name", "Text", "Filter", "Standard", "Neutral", "Zoom"].contains(phrase)) {
+          XCTAssertNotEqual(translated, phrase, "\(tag): “\(phrase)” has no translation")
+        }
         XCTAssertFalse(translated.isEmpty, "\(tag): “\(phrase)”")
       }
     }

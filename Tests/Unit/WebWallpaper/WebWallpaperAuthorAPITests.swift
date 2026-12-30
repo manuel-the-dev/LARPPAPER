@@ -976,7 +976,7 @@ final class WebWallpaperAuthorAPITests: XCTestCase {
       XCTAssertEqual(WebWallpaperProtocol.generalLanguage(forTag: input), expected, input)
     }
     let expectedShipped = [
-      "en": "en-us", "zh-Hans": "zh-cn", "zh-Hant": "zh-tw", "ja": "ja-jp", "ko": "ko-kr",
+      "en": "en-us", "de": "de-de", "zh-Hans": "zh-cn", "zh-Hant": "zh-tw", "ja": "ja-jp", "ko": "ko-kr",
       "pt-BR": "pt-br",
     ]
     XCTAssertEqual(

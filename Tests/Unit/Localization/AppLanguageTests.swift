@@ -25,6 +25,7 @@ final class AppLanguageTests: XCTestCase {
       (["ko-KR", "ja-JP"], "ko"), (["ja-JP", "ko-KR"], "ja"),
       (["pt-BR"], "pt-BR"), (["pt"], "pt-BR"), (["pt-PT"], "pt-BR"), (["fr", "pt-BR", "en"], "pt-BR"),
       (["pt-BR", "ja-JP"], "pt-BR"), (["es"], "en"),
+      (["de"], "de"), (["de-CH"], "de"), (["fr", "de-DE", "en"], "de"),
       (["en-GB"], "en"), (["fr"], "en"), ([], "en"), (["zhgarbage"], "en"),
     ]
     for (system, expected) in cases {
@@ -88,7 +89,7 @@ final class AppLanguageTests: XCTestCase {
         "\(code) is not a Wallpaper Engine locale code")
     }
     let expected = [
-      "en": "en-us", "zh-Hans": "zh-chs", "zh-Hant": "zh-cht", "ja": "ja-jp", "ko": "ko-kr",
+      "en": "en-us", "de": "de-de", "zh-Hans": "zh-chs", "zh-Hant": "zh-cht", "ja": "ja-jp", "ko": "ko-kr",
       "pt-BR": "pt-br",
     ]
     XCTAssertEqual(
