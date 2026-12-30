@@ -74,14 +74,6 @@ final class PanelShellActionsTests: PanelTestCase {
     }
   }
 
-  func testTheGuidesOpenInChineseForEitherChineseAndInEnglishOtherwise() {
-    XCTAssertEqual(AppDelegate.guidesURL(languageTag: "zh-Hans").absoluteString, "https://www.wallpapermachine.app/zh/guides/")
-    XCTAssertEqual(AppDelegate.guidesURL(languageTag: "zh-Hant").absoluteString, "https://www.wallpapermachine.app/zh/guides/")
-    for tag in ["en", "ja", "ko"] {
-      XCTAssertEqual(AppDelegate.guidesURL(languageTag: tag).absoluteString, "https://www.wallpapermachine.app/guides/", tag)
-    }
-  }
-
   // MARK: Navigation
 
   func testNavigatingSelectsThePageAndLeavesAnOlderBannerShowing() async throws {

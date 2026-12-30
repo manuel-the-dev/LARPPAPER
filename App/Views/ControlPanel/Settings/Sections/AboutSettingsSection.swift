@@ -7,7 +7,6 @@ struct AboutSettingsSection: View {
   private static let updates = SettingsItem.Group("updates", title: "Updates")
   static let releaseNotes = SettingsItem.Group("release-notes", title: "Release notes")
   private static let share = SettingsItem.Group("share", title: "Spread the word")
-  private static let moreApps = SettingsItem.Group("more-apps", title: "More from MMFoundation")
   private static let credits = SettingsItem.Group("credits")
 
   static let appVersion = SettingsItem(
@@ -29,26 +28,19 @@ struct AboutSettingsSection: View {
     id: "about.earlier-releases", section: .about, group: releaseNotes, title: "Earlier versions",
     note: "Release notes include up to 20 recent versions. Older changes are available on GitHub.")
   static let shareApp = SettingsItem(
-    id: "about.share", section: .about, group: share, title: "Share WallpaperMachine…",
-    keywords: ["Star on GitHub", "Sponsor on Open Collective"])
-  static let ohmyshot = SettingsItem(
-    id: "about.ohmyshot", section: .about, group: moreApps, title: "Get OhMyShot",
-    note:
-      "Screenshots, recordings, annotation and on-device text recognition for your Mac, from the people who make WallpaperMachine. Free and open source."
-  )
-
+    id: "about.share", section: .about, group: share, title: "Share LARPPAPER…",
+    keywords: ["Star on GitHub"])
   static let creditsItem = SettingsItem(
     id: "about.credits", section: .about, group: credits, title: "GNU General Public License v3",
     note:
-      "Not affiliated with Wallpaper Engine or Valve. WallpaperMachine itself is open source under GPL-3.0-only. Workshop browsing is independently implemented. No warranty is provided.",
-    keywords: ["MMFoundation", "Join Discord"]
+      "LARPPAPER is a fork of WallpaperMachine by MMFoundation and, like the original, open source under GPL-3.0-only. Not affiliated with Wallpaper Engine or Valve. No warranty is provided.",
+    keywords: ["MMFoundation", "Original on GitHub", "Sponsor on Open Collective"]
   )
 
   static let items = [
     appVersion, gitRevision, updateAutomatic, updateActions, updateNotes,
     earlierReleases,
     shareApp,
-    ohmyshot,
     creditsItem,
   ]
 
@@ -59,7 +51,6 @@ struct AboutSettingsSection: View {
     var unoffered: Set<String> =
       count == 0 ? [updateNotes.id, earlierReleases.id] : count == 1 ? [earlierReleases.id] : []
     if !controller.updater.isAvailable { unoffered.formUnion([updateAutomatic.id, updateActions.id]) }
-    if !ExternalLink.offersOhMyShot() { unoffered.insert(ohmyshot.id) }
     return unoffered
   }
 
@@ -75,9 +66,6 @@ struct AboutSettingsSection: View {
       }
       AboutReleaseNotesGroup()
       SettingsGroup(Self.share, in: .about) { AboutShareRow() }
-      if ExternalLink.offersOhMyShot() {
-        SettingsGroup(Self.moreApps, in: .about) { AboutOhMyShotRow() }
-      }
       SettingsGroup(Self.credits, in: .about) { AboutCreditsRow() }
     }
     // Row buttons share one size across Settings.
@@ -186,9 +174,8 @@ private struct AboutUpdatesRows: View {
 
 // MARK: - Credits
 
-/// **Share WallpaperMachine…** opens the system share menu with the website; **Star on GitHub**
-/// opens the repository and counts as the star the star prompt would ask for; **Sponsor on Open
-/// Collective** opens MMFoundation's Collective and answers the sponsor prompt.
+/// **Share LARPPAPER…** opens the system share menu with the repository; **Star on GitHub** opens
+/// the repository.
 private struct AboutShareRow: View {
   @Environment(PanelController.self) private var controller
 
@@ -201,7 +188,7 @@ private struct AboutShareRow: View {
           item: share.url, subject: Text(verbatim: share.subject),
           message: Text(verbatim: share.message)
         ) {
-          Text("Share WallpaperMachine…")
+          Text("Share LARPPAPER…")
         }
         .buttonStyle(.panelSecondary(size: .small))
         Button("Star on GitHub") {
@@ -210,55 +197,8 @@ private struct AboutShareRow: View {
           }
         }
         .buttonStyle(.panelSecondary(size: .small))
-        Button("Sponsor on Open Collective") {
-          controller.launch(PanelActionCoordinator.key("sponsorOnOpenCollective")) {
-            try await controller.sponsorOnOpenCollective()
-          }
-        }
-        .buttonStyle(.panelSecondary(size: .small))
-        .help(ExternalLink.openCollective.absoluteString)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
-      .padding(.horizontal, 12)
-      .padding(.vertical, 10)
-      .accessibilityElement(children: .contain)
-      .accessibilityIdentifier(item.id)
-    }
-  }
-}
-
-/// OhMyShot, the capture app MMFoundation also makes: its icon, what it does and its website, in
-/// the panel's language. The page shows it only on a Mac that can run it.
-private struct AboutOhMyShotRow: View {
-  @Environment(PanelController.self) private var controller
-  @Environment(\.panelTheme) private var theme
-
-  var body: some View {
-    let settings = controller.settings
-    let item = AboutSettingsSection.ohmyshot
-    if settings.search.shows(item) {
-      let website = ExternalLink.ohmyshot(languageTag: controller.appLanguage.effective.tag)
-      HStack(spacing: 12) {
-        Image("OhMyShotIcon")
-          .resizable()
-          .interpolation(.high)
-          .frame(width: 40, height: 40)
-          .accessibilityHidden(true)
-        VStack(alignment: .leading, spacing: 2) {
-          Text(verbatim: "OhMyShot")
-            .font(.panel(.sectionHeader))
-          if let note = item.note {
-            Text(verbatim: settings.text(note))
-              .font(.panel(.callout))
-              .foregroundStyle(theme.surface.muted.color)
-              .fixedSize(horizontal: false, vertical: true)
-          }
-        }
-        Spacer(minLength: 8)
-        Button("Get OhMyShot") { ExternalLink.open(website) }
-          .buttonStyle(.panelSecondary(size: .small))
-          .help(website.absoluteString)
-      }
       .padding(.horizontal, 12)
       .padding(.vertical, 10)
       .accessibilityElement(children: .contain)
@@ -281,23 +221,26 @@ private struct AboutCreditsRow: View {
             .font(.system(size: 12))
             .foregroundStyle(theme.surface.muted.color)
         }
-        HStack(spacing: 8) {
+        TagFlow(spacing: 8) {
           Button("GNU General Public License v3") { ExternalLink.open(ExternalLink.gnuGPL3) }
             .buttonStyle(.panelSecondary(size: .small))
-          // MMFoundation makes the app; its website is where its other projects and its sponsors are.
+          // MMFoundation makes the original app.
           Button { ExternalLink.open(ExternalLink.mmfoundation) } label: {
             Text(verbatim: "MMFoundation")
           }
           .buttonStyle(.panelSecondary(size: .small))
           .help(ExternalLink.mmfoundation.absoluteString)
-          // Its Discord server, which also answers the one-time Discord invitation.
-          Button("Join Discord") {
-            controller.launch(PanelActionCoordinator.key("joinDiscord")) {
-              try await controller.joinDiscord()
+          Button("Original on GitHub") { ExternalLink.open(ExternalLink.originalRepository) }
+            .buttonStyle(.panelSecondary(size: .small))
+            .help(ExternalLink.originalRepository.absoluteString)
+          // Sponsoring goes to the makers of the original, not to this fork.
+          Button("Sponsor on Open Collective") {
+            controller.launch(PanelActionCoordinator.key("sponsorOnOpenCollective")) {
+              try await controller.sponsorOnOpenCollective()
             }
           }
           .buttonStyle(.panelSecondary(size: .small))
-          .help(ExternalLink.discord.absoluteString)
+          .help(ExternalLink.openCollective.absoluteString)
         }
       }
       .frame(maxWidth: .infinity, alignment: .leading)

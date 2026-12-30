@@ -266,6 +266,18 @@ final class SupportPromptStoreTests: XCTestCase {
         XCTAssertNil(store.pendingPrompt(welcomeSeen: true, telemetryOn: false, now: start + 30 * day))
     }
 
+    /// This fork asks nobody for support, stars, Discord or sponsoring on the original's behalf.
+    func testTheAppsOwnStoreNeverPromotes() throws {
+        let defaults = try TemporaryDefaults.make(for: self).defaults
+        let store = SupportPromptStore(defaults: defaults, promotes: false)
+        let start = Date(timeIntervalSince1970: 1_790_000_000)
+        let day: TimeInterval = 86_400
+        for index in 0..<40 { store.recordPanelUse(now: start + Double(index) * day) }
+        store.recordDownload(wallpaperID: "a")
+        store.recordSuccessfulActivation(wallpaperID: "a", now: start)
+        XCTAssertNil(store.pendingPrompt(welcomeSeen: true, telemetryOn: true, now: start + 60 * day))
+    }
+
     /// The Discord invitation runs on the star's clock, later: three weeks and seven days of use.
     /// Once shown it never returns, a relaunch included.
     func testDiscordInvitationWaitsForThreeWeeksAndSevenDaysOfUse() {

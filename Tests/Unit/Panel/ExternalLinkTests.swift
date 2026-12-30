@@ -63,21 +63,15 @@ final class ExternalLinkTests: XCTestCase {
     XCTAssertNil(ExternalLink.allowed("not a url"))
   }
 
-  /// OhMyShot needs macOS 26, so an older Mac is never offered it; its website opens in Chinese for
-  /// either Chinese and in English otherwise, through the allowlist.
-  func testOhMyShotIsOfferedFromMacOS26OnItsWebsiteInThePanelLanguage() {
-    XCTAssertFalse(ExternalLink.offersOhMyShot(on: OperatingSystemVersion(majorVersion: 15, minorVersion: 7, patchVersion: 0)))
-    XCTAssertTrue(ExternalLink.offersOhMyShot(on: OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0)))
-    XCTAssertTrue(ExternalLink.offersOhMyShot(on: OperatingSystemVersion(majorVersion: 27, minorVersion: 1, patchVersion: 0)))
-    for tag in ["zh-Hans", "zh-Hant"] {
-      XCTAssertEqual(ExternalLink.ohmyshot(languageTag: tag).absoluteString, "https://www.ohmyshot.org/zh/", tag)
+  /// Reports, the repository and the changes are this fork's; the original is only credited.
+  func testReportsGoToThisForkAndNeverToTheOriginal() throws {
+    let issue = try XCTUnwrap(ExternalLink.newIssue(title: "a", wallpaper: "1", version: "1", details: "b"))
+    for link in [
+      ExternalLink.repository, ExternalLink.repositoryIssues, issue, AppUpdateConfiguration.changesURL,
+    ] {
+      XCTAssertTrue(link.path.hasPrefix("/manuel-the-dev/LARPPAPER"), link.absoluteString)
     }
-    for tag in ["en", "ja", "ko", "pt-BR"] {
-      XCTAssertEqual(ExternalLink.ohmyshot(languageTag: tag).absoluteString, "https://www.ohmyshot.org/", tag)
-    }
-    for tag in ["en", "zh-Hans"] {
-      XCTAssertTrue(ExternalLink.isAllowed(ExternalLink.ohmyshot(languageTag: tag)), tag)
-    }
+    XCTAssertEqual(ExternalLink.originalRepository.path, "/MMFoundation/WallpaperMachine")
   }
 
   func testIdsThatAreNotDigitsBuildNoLink() {

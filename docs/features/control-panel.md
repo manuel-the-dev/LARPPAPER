@@ -83,8 +83,7 @@ The online grids use preferred widths of 112, 140, 176 and 220 points, with
 cards. At standard zoom it keeps at least three columns. The two larger zoom
 steps allow two columns in a narrow window. The step is saved as `WallpaperMachine.tileZoom`
 (nothing at the standard size), travels with a [backup](backup-restore.md), and Reset all
-settings returns it to Actual Size. **Help → WallpaperMachine Guides** opens the website's
-guides, in Chinese for either Chinese and in English otherwise. The grids are lazy:
+settings returns it to Actual Size. The grids are lazy:
 only the rows near the screen are built. Installed uses an `NSCollectionView` with a
 bounded pool of reusable SwiftUI tile hosts. Its native clip view owns scrolling;
 scrolling does not invalidate the collection layout or rebuild the panel's SwiftUI grid.
@@ -342,18 +341,11 @@ canvas, the widgets' layers and an inspector with tabs, which do not scroll as o
   up a version already found. **Check for updates automatically** controls discovery
   only. Sparkle asks before downloading and restarting (see [updates](updates.md)).
   **Release notes** shows the installed build’s bundled history, including earlier versions.
-  **Spread the word** has **Share WallpaperMachine…**, **Star on GitHub** and
-  **Sponsor on Open Collective** (https://opencollective.com/mmfoundation, also in the
-  Help menu; [sponsor prompt](first-run.md#sponsor-prompt)).
-  On macOS 26 and later, **More from MMFoundation** shows OhMyShot, the capture app the same
-  organization makes, and **Get OhMyShot** opens its website (https://www.ohmyshot.org/, the
-  Chinese pages for either Chinese); **Help → OhMyShot Screenshot Tool** opens the same page.
-  An older macOS, which OhMyShot does not run on, shows neither, and a search there does not find it.
-  The section ends with the licence note and three links: **GNU General Public License
-  v3**, **MMFoundation**, the website of the organization that makes the app
-  (https://mmfoundation.dev/), and **Join Discord**, its Discord server
-  (https://mmfoundation.dev/discord, also in the Help menu;
-  [Discord invitation](first-run.md#discord-invitation)).
+  **Spread the word** has **Share LARPPAPER…** and **Star on GitHub**, both for this fork.
+  The section ends with the licence note, which credits the original, and four links: **GNU
+  General Public License v3**, **MMFoundation** (https://mmfoundation.dev/), **Original on
+  GitHub** and **Sponsor on Open Collective**, which supports the makers of the original. The
+  fork never asks for support, stars, Discord or sponsoring by itself.
 - **Storage** opens with **Wallpaper library location**: where the installed
   wallpapers and downloads are kept, along with the asynchronously measured wallpaper
   library total size and available space on its volume, **Show in Finder**, **Move…**
@@ -674,10 +666,10 @@ height; the links under an inspector's notes (**Show in downloads**, **View on S
 working? Report on GitHub**) are set in the notes' type with their symbols in one column, the
 same in all three inspectors.
 
-Below the compatibility note, an installed Workshop wallpaper links its Workshop page
+The inspector's More menu links an installed Workshop wallpaper's Workshop page
 with **View on Steam Workshop** (a saved pixiv illustration links its work with **View on
-pixiv** instead), and an installed wallpaper that can run (not
-Application) shows **Not working? Report on GitHub**. It opens the repository's
+pixiv** instead), and for an installed wallpaper that can run (not
+Application) has **Report this problem on GitHub**. It opens this fork's
 bug report form in the browser with the wallpaper's title, Workshop link or id,
 type, app version, while it is on screen the backend drawing it (with the
 renderer's fallback reason), **Playback: paused** while wallpapers are paused (a paused

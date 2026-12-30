@@ -16,3 +16,9 @@ LARPPAPER gehört nicht zu WallpaperMachine, Wallpaper Engine oder Valve.
   Playlist aus Treffern und Aktualisieren im Menü „More actions“.
 - Liquid Glass ist der Standard, „Solid“ bleibt in den Einstellungen wählbar.
 - Eigenes Symbol in der Menüleiste und in der Titelleiste.
+- Links für Fehlermeldungen, Projektseite und Teilen führen zu diesem Fork. Discord,
+  OhMyShot, die Anleitungen des Originals und die Hinweisfenster für Sterne und Spenden
+  sind entfernt; unter „About“ stehen weiterhin das Original, MMFoundation und ihr
+  Open Collective.
+- Detailspalte: Meldungen nur bei Problemen, Kompatibilität zugeklappt am Ende,
+  Links im Menü mit den drei Punkten.

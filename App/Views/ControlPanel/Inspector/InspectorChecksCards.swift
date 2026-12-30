@@ -15,7 +15,7 @@ struct CompatibilityCard: View {
     let summary = InspectorWording.compatibilitySummary(state)
     let checkKey = InspectorAction.compatibilityCheck(state.wallpaperID, display: state.displayID)
     InspectorSection(
-      "Compatibility check",
+      "Compatibility check", isOpen: state.needsAttention,
       accessory: {
         if let summary {
           HStack(spacing: 4) {

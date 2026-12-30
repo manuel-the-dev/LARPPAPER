@@ -63,11 +63,18 @@ struct WallpaperActionItems: View {
     } label: {
       Label("Show in Finder", systemImage: "folder")
     }
-    if placement == .tile, isWorkshop, let page = ExternalLink.workshopItem(id: row.id) {
+    if isWorkshop, let page = ExternalLink.workshopItem(id: row.id) {
       Button {
         ExternalLink.open(page)
       } label: {
         Label("View on Steam Workshop", systemImage: "arrow.up.right.square")
+      }
+    }
+    if let artwork = InspectorPolicy.pixivArtworkID(of: row.id).flatMap(ExternalLink.pixivArtwork(id:)) {
+      Button {
+        ExternalLink.open(artwork)
+      } label: {
+        Label("View on pixiv", systemImage: "arrow.up.right.square")
       }
     }
     if placement == .inspector {

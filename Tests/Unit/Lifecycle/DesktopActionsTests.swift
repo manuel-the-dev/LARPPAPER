@@ -39,9 +39,9 @@ final class DesktopActionsTests: XCTestCase {
   func testTheReleaseNotesLinkOpensOnlyInTheStandInBrowser() {
     let log = DesktopActionLog.shared
     let opened = log.opened.count
-    XCTAssertTrue(ExternalLink.open(AppUpdateConfiguration.releasesURL))
+    XCTAssertTrue(ExternalLink.open(AppUpdateConfiguration.changesURL))
     XCTAssertEqual(log.opened.count, opened + 1)
-    XCTAssertEqual(log.opened.last, AppUpdateConfiguration.releasesURL)
+    XCTAssertEqual(log.opened.last, AppUpdateConfiguration.changesURL)
   }
 
   /// The panel's own seams default to the same desktop actions.
@@ -62,7 +62,7 @@ final class DesktopActionsTests: XCTestCase {
     controller.hideApplication()
     controller.openLoginItemsSettings()
     _ = controller.openSystemURL(root)
-    _ = controller.openSupportURL(AppUpdateConfiguration.releasesURL)
+    _ = controller.openSupportURL(AppUpdateConfiguration.changesURL)
     XCTAssertEqual(log.hidden, hidden + 1)
     XCTAssertEqual(log.loginItemsOpened, loginItems + 1)
     XCTAssertEqual(log.opened.count, opened + 2)

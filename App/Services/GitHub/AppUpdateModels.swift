@@ -1,8 +1,9 @@
 import Foundation
 
 enum AppUpdateConfiguration {
-    static let repositoryURL = URL(string: "https://github.com/WallpaperMachine/WallpaperMachine")!
-    static let releasesURL = repositoryURL.appendingPathComponent("releases")
+    static let repositoryURL = URL(string: "https://github.com/manuel-the-dev/LARPPAPER")!
+    /// The list of what this fork changed; it publishes no releases.
+    static let changesURL = repositoryURL.appendingPathComponent("blob/main/AENDERUNGEN.md")
     static let bundleIdentifier = "io.github.manuel-the-dev.larppaper"
 
     /// Apple's Developer ID chain for the project's team (`anchor apple generic`, the Developer

@@ -219,17 +219,9 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
 
         let helpItem = NSMenuItem()
         let helpMenu = NSMenu(title: String(localized: "Help"))
-        helpMenu.addItem(menuItem("WallpaperMachine Guides", action: #selector(openGuides)))
-        helpMenu.addItem(.separator())
-        helpMenu.addItem(menuItem("WallpaperMachine on GitHub", action: #selector(openRepository)))
+        helpMenu.addItem(menuItem("LARPPAPER on GitHub", action: #selector(openRepository)))
         helpMenu.addItem(menuItem("Release Notes", action: #selector(openReleaseNotes)))
         helpMenu.addItem(menuItem("Report an Issue…", action: #selector(openIssues)))
-        helpMenu.addItem(.separator())
-        helpMenu.addItem(menuItem("Join Discord", action: #selector(openDiscord)))
-        helpMenu.addItem(menuItem("Sponsor on Open Collective", action: #selector(openOpenCollective)))
-        if ExternalLink.offersOhMyShot() {
-            helpMenu.addItem(menuItem("OhMyShot Screenshot Tool", action: #selector(openOhMyShot)))
-        }
         helpItem.submenu = helpMenu
         main.addItem(helpItem)
         NSApp.helpMenu = helpMenu
@@ -268,17 +260,6 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
     /// File › Refresh Library: the Installed page's Refresh, which says what it found.
     @objc private func refreshLibrary() {
         controlPanelNavigation.tileZoomTarget?.library.refreshLibrary()
-    }
-
-    /// The website's guides, in Chinese for either Chinese and in English otherwise, the two
-    /// languages they are written in.
-    @objc private func openGuides() {
-        ExternalLink.open(Self.guidesURL(languageTag: AppLanguageStore.shared.effective.tag))
-    }
-
-    nonisolated static func guidesURL(languageTag: String) -> URL {
-        URL(string: languageTag.lowercased().hasPrefix("zh")
-            ? "https://www.wallpapermachine.app/zh/guides/" : "https://www.wallpapermachine.app/guides/")!
     }
 
     func rebuildMenu(_ menu: NSMenu? = nil) {
@@ -506,26 +487,11 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
     }
 
     @objc private func openReleaseNotes() {
-        ExternalLink.open(AppUpdateConfiguration.releasesURL)
+        ExternalLink.open(AppUpdateConfiguration.changesURL)
     }
 
     @objc private func openIssues() {
         ExternalLink.open(ExternalLink.repositoryIssues)
-    }
-
-    /// MMFoundation's Discord, which also answers the panel's one-time Discord invitation.
-    @objc private func openDiscord() {
-        if ExternalLink.open(ExternalLink.discord) { store?.supportPrompt?.recordDiscordChosen() }
-    }
-
-    /// MMFoundation's Open Collective, which also answers the panel's sponsor prompt.
-    @objc private func openOpenCollective() {
-        if ExternalLink.open(ExternalLink.openCollective) { store?.supportPrompt?.recordSponsorChosen() }
-    }
-
-    /// The website of OhMyShot, MMFoundation's capture app, offered only on a Mac that can run it.
-    @objc private func openOhMyShot() {
-        ExternalLink.open(ExternalLink.ohmyshot(languageTag: AppLanguageStore.shared.effective.tag))
     }
 
     /// Ticks the View menu's page on show; titles Show or Hide Filters and Wallpaper Details for what

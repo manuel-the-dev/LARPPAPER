@@ -82,14 +82,14 @@ enum InspectorWording {
 
   /// What the host reports for one display: "Studio Display · Wallpaper could not load". The display's
   /// name is the system's, the phrase the app's.
-  static func hostStatus(_ row: HostStateRow) -> String {
+  static func hostStatus(_ row: HostStateRow, displayName: String? = nil) -> String {
     let words: String
     switch row.phase {
     case .failed: words = L("Wallpaper could not load")
     case .ready: words = row.hasAudioWarning ? L("Video audio needs attention") : L("Wallpaper content is ready")
     default: words = L("Loading wallpaper content…")
     }
-    return "\(row.displayTitle) · \(words)"
+    return "\(displayName ?? row.displayTitle) · \(words)"
   }
 
   // MARK: Audio and media

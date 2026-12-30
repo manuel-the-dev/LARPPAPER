@@ -11,13 +11,6 @@ struct SharePayload: Equatable, Sendable {
 /// Sharing a wallpaper or the app, and the About star, sponsor and Discord links. Every link is built
 /// here from fixed parts and a Workshop id, so nothing a wallpaper or Steam says becomes a URL.
 extension PanelController {
-  /// The website's home page in the panel's language (the Chinese page for either Chinese).
-  var websiteURL: URL {
-    URL(
-      string: appLanguage.effective.tag.hasPrefix("zh")
-        ? "https://www.wallpapermachine.app/zh/" : "https://www.wallpapermachine.app/")!
-  }
-
   /// An installed item must have its own evidence. An unrelated item with the same
   /// number on Discover cannot make a local folder shareable.
   func wallpaperShare(_ id: String) -> SharePayload? {
@@ -35,15 +28,15 @@ extension PanelController {
     guard let workshopID = SetupPackService.validatedWorkshopID(id),
       let steam = URL(string: "https://steamcommunity.com/sharedfiles/filedetails/?id=\(workshopID)")
     else { return nil }
-    let line = L("Plays on a Mac with WallpaperMachine: \(websiteURL.absoluteString)")
+    let line = L("Plays on a Mac with LARPPAPER: \(AppUpdateConfiguration.repositoryURL.absoluteString)")
     return SharePayload(
       url: steam, subject: title, message: title.isEmpty ? line : "\(title)\n\(line)")
   }
 
-  /// **Share WallpaperMachine…** in Settings › About.
+  /// **Share LARPPAPER…** in Settings › About.
   var appShare: SharePayload {
     SharePayload(
-      url: websiteURL, subject: "LARPPAPER",
+      url: AppUpdateConfiguration.repositoryURL, subject: "LARPPAPER",
       message: L("Wallpaper Engine wallpapers, now on macOS."))
   }
 

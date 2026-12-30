@@ -4,7 +4,8 @@ import SwiftUI
 /// The inspector beside the Installed page: the selected wallpaper's preview, actions and options.
 ///
 /// Top to bottom: the header (preview, name, target, actions, facts, tags), what the app
-/// has to say about the wallpaper, the Compatibility check, Black bars (video) and Position on
+/// has to say about the wallpaper, a Compatibility check that found something (one that did not is
+/// closed, at the end), Black bars (video) and Position on
 /// screen (a still image the app packaged), then the wallpaper's own settings: General
 /// configuration, Displays, Collections, Wallpaper Engine options, Presets and the authored
 /// properties. While an edit waits to be applied, a footer holds Revert and Apply changes, and
@@ -88,7 +89,9 @@ private struct InspectorContent: View {
           row: row, applyIsPrimary: InspectorPolicy.primaryAction(options) == .applyWallpaper,
           applyFocusRequests: applyFocusRequests)
         InspectorNotices(row: row)
-        if let compatibility = controller.compatibilityState, compatibility.wallpaperID == id {
+        let compatibility = controller.compatibilityState.flatMap { $0.wallpaperID == id ? $0 : nil }
+        // A check that found something stays up here; one that did not is the last thing to read.
+        if let compatibility, compatibility.needsAttention {
           CompatibilityCard(state: compatibility, row: row)
         }
         if let letterbox = controller.letterboxState, letterbox.wallpaperID == id {
@@ -119,6 +122,9 @@ private struct InspectorContent: View {
           LoadingOptions()
           CollectionsCard(wallpaperID: id)
           MetadataCard(wallpaperID: id)
+        }
+        if let compatibility, !compatibility.needsAttention {
+          CompatibilityCard(state: compatibility, row: row)
         }
       }
       .padding(16)

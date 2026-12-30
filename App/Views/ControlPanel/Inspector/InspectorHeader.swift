@@ -80,7 +80,8 @@ struct InspectorHeader: View {
           }
         }
       }
-      .padding(.horizontal, 10)
+      .labeledContentStyle(InspectorFactStyle())
+      .padding(.horizontal, 12)
       .padding(.vertical, 9)
       .panelCardSurface()
       if !row.tags.isEmpty {
@@ -115,6 +116,17 @@ struct InspectorHeader: View {
     .frame(maxWidth: .infinity, alignment: .leading)
     .help(target?.fullLabel ?? name)
     .accessibilityIdentifier("inspector.destination")
+  }
+}
+
+/// A fact's name at the leading edge and its value at the trailing one, across the whole card.
+private struct InspectorFactStyle: LabeledContentStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    HStack(alignment: .firstTextBaseline, spacing: 8) {
+      configuration.label
+      Spacer(minLength: 8)
+      configuration.content.multilineTextAlignment(.trailing)
+    }
   }
 }
 

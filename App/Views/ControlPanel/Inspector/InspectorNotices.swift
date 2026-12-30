@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// What the inspector says about the wallpaper under its header: why a download was not applied, an
-/// update, the shared resources a scene still needs, the last failure, what each display's host
-/// reports, the wallpaper's type and a way to report a problem.
+/// update, the shared resources a scene still needs, the last failure, a display whose host is
+/// loading or has a problem, and what to know about the wallpaper's type.
 struct InspectorNotices: View {
   let row: LibraryRow
 
@@ -12,7 +12,8 @@ struct InspectorNotices: View {
   var body: some View {
     let id = row.id
     let failure = controller.activationFailures[id]
-    let hosts = controller.hostStates(for: id)
+    // A wallpaper that plays says so on the desktop: only loading and problems are worth a card.
+    let hosts = controller.hostStates(for: id).filter { $0.phase != .ready || $0.hasAudioWarning }
     let updateNotice = controller.workshopUpdateNotice(for: id)
     let workshopCopy = controller.hasWorkshopInstallation(id)
     let note = workshopCopy ? controller.workshopApplyNote(for: id) : nil
@@ -190,7 +191,10 @@ struct HostStatusView: View {
   @Environment(\.panelTheme) private var theme
 
   var body: some View {
-    let headline = InspectorWording.hostStatus(row)
+    // The short name the rest of the inspector uses, not the system's title with its numbers.
+    let displays = controller.targetDisplays
+    let shown = displays.first { $0.title == row.displayTitle }
+    let headline = InspectorWording.hostStatus(row, displayName: shown?.shortLabel(among: displays))
     let retryKey = PanelActionCoordinator.key(
       "retryHostWallpaper", id: row.wallpaperID, displayID: String(row.displayID))
     InspectorNotice(
@@ -221,63 +225,20 @@ struct HostStatusView: View {
 
 // MARK: - The wallpaper's type
 
-/// The sentence about the wallpaper's type, the Workshop page of a Workshop wallpaper or the pixiv
-/// link of a saved illustration, and the plain problem-report link.
+/// What someone has to know about the wallpaper's type, when there is something: a video that plays
+/// needs no sentence. The Workshop or pixiv page and the problem report are in the More menu
+/// (`WallpaperActionItems`); a failure keeps its report link beside its message.
 struct TypeNoteView: View {
   let row: LibraryRow
 
-  @Environment(PanelController.self) private var controller
-
   var body: some View {
-    VStack(alignment: .leading, spacing: 6) {
-      note
-      if controller.store.workshopOrigins.contains(row.id), let page = ExternalLink.workshopItem(id: row.id) {
-        Button {
-          ExternalLink.open(page)
-        } label: {
-          Label("View on Steam Workshop", systemImage: "arrow.up.right.square")
-            .labelStyle(.panelLinkRow)
-        }
-        .buttonStyle(.panelLink)
-        .font(.panel(.callout))
-      }
-      if let artwork = InspectorPolicy.pixivArtworkID(of: row.id).flatMap(ExternalLink.pixivArtwork(id:)) {
-        Button {
-          ExternalLink.open(artwork)
-        } label: {
-          Label("View on pixiv", systemImage: "arrow.up.right.square")
-            .labelStyle(.panelLinkRow)
-        }
-        .buttonStyle(.panelLink)
-        .font(.panel(.callout))
-      }
-      // After a failure the report travels with the notice above; otherwise this is where someone
-      // checking a problem is reading. A wallpaper that cannot run has nothing to report but its
-      // type, which the sentence above says.
-      if controller.inspectorIssueReport(for: row) == .plain,
-        let url = controller.issueReportURL(for: row.id)
-      {
-        Button {
-          ExternalLink.open(url)
-        } label: {
-          Label("Not working? Report on GitHub", systemImage: "exclamationmark.bubble")
-            .labelStyle(.panelLinkRow)
-        }
-        .buttonStyle(.panelLink)
-        .font(.panel(.callout))
-      }
-    }
-  }
-
-  @ViewBuilder
-  private var note: some View {
     switch InspectorPolicy.kindNote(for: row) {
     case .pixivStill:
       InspectorNote("A still illustration saved from pixiv. Choose how it fits the screen under Image fit.")
     case .importedStill:
       InspectorNote("A still image imported from your Mac. Choose how it fits the screen under Image fit.")
     case .scene: InspectorNote("Scene renderer is experimental.")
-    case .video: InspectorNote("Playback depends on the video codec.")
+    case .video: EmptyView()
     case .web:
       InspectorNote(
         "Runs in a built-in web view. Mouse input and audio response reach the page; keyboard input does not."

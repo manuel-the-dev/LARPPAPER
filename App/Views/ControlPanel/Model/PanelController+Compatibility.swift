@@ -37,6 +37,12 @@ struct CompatibilityState: Equatable {
   var unavailableCount: Int { desktopChecks.count { $0.status == .unavailable } }
   var warningCount: Int { desktopChecks.count { $0.status == .warning } }
   var unknownCount: Int { desktopChecks.count { $0.status == .unknown } }
+  /// Something was found that the person should read; nothing to say, or all well, is not.
+  var needsAttention: Bool {
+    if failure != nil || unavailableCount > 0 || warningCount > 0 { return true }
+    guard desktopChecks.isEmpty, let cachedSummary else { return false }
+    return cachedSummary.status == .warning || cachedSummary.status == .unavailable
+  }
   /// Some check ran and none found a problem.
   var foundNoProblems: Bool {
     !desktopChecks.isEmpty && desktopChecks.allSatisfy { $0.status == .ok }

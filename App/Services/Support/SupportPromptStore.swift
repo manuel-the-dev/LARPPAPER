@@ -122,6 +122,9 @@ final class SupportPromptStore {
     private static let key = "WallpaperMachine.supportPrompt.state"
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let calendar: Calendar
+    /// Whether the support, star, Discord and sponsor prompts may come up. The app passes false: they
+    /// ask on behalf of WallpaperMachine, the original, and this fork only credits it in About.
+    @ObservationIgnored private let promotes: Bool
     private var state: State
     /// A wallpaper played while the Mac ran on battery at some point since the app started. Kept
     /// in memory only: a later launch has to see it again.
@@ -130,7 +133,8 @@ final class SupportPromptStore {
     /// The support prompt is waiting to be shown.
     var isPending: Bool { state.pending && !state.presented }
 
-    init(defaults: UserDefaults = ClientPreferences.defaults, calendar: Calendar = .current) {
+    init(defaults: UserDefaults = ClientPreferences.defaults, calendar: Calendar = .current, promotes: Bool = true) {
+        self.promotes = promotes
         self.defaults = defaults
         self.calendar = calendar
         if let data = defaults.data(forKey: Self.key) {
@@ -160,6 +164,7 @@ final class SupportPromptStore {
         if welcomeSeen, !telemetryOn, !state.telemetryAsked { return .telemetry }
         if welcomeSeen, !state.batteryAsked, asksAboutBattery(battery()) { return .battery }
         if welcomeSeen, steamSignedIn, !state.subscriptionsOffered { return .subscriptions }
+        guard promotes else { return nil }
         if isPending, supportIsDue(shownAt: shownSince ?? now) { return .support }
         if !state.starChosen, !state.starPresented, let first = state.firstUseAt,
            now.timeIntervalSince(first) >= Self.starDelay, state.useDays >= Self.starUseDays {

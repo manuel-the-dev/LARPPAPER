@@ -234,7 +234,7 @@ final class BridgeStore {
     var wallpaperContentRevision: UInt64 = 0
 
     convenience init() throws {
-        self.init(bridge: try WallpaperBridge(), supportPrompt: SupportPromptStore(),
+        self.init(bridge: try WallpaperBridge(), supportPrompt: SupportPromptStore(promotes: false),
                   history: WallpaperHistoryStore(defaults: ClientPreferences.defaults),
                   usage: WallpaperUsageStore(file: ClientPaths.usageStatsURL))
     }

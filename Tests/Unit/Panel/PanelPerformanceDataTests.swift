@@ -98,7 +98,7 @@ final class PanelPerformanceDataTests: PanelTestCase {
       try panel.controller.openPerformanceDataDetails()
       XCTAssertEqual(
         opened.map(\.absoluteString),
-        ["https://github.com/WallpaperMachine/WallpaperMachine/blob/main/docs/features/telemetry.md"])
+        ["https://github.com/manuel-the-dev/LARPPAPER/blob/main/docs/features/telemetry.md"])
     }
   }
 
@@ -190,7 +190,7 @@ final class PanelSharingTests: PanelTestCase {
       let share = try XCTUnwrap(panel.controller.wallpaperShare("2873461829"))
       XCTAssertEqual(
         share.url.absoluteString, "https://steamcommunity.com/sharedfiles/filedetails/?id=2873461829")
-      XCTAssertTrue(share.message.contains(panel.controller.websiteURL.absoluteString))
+      XCTAssertTrue(share.message.contains(AppUpdateConfiguration.repositoryURL.absoluteString))
     }
   }
 
@@ -215,16 +215,10 @@ final class PanelSharingTests: PanelTestCase {
     }
   }
 
-  func testTheAppIsSharedWithTheWebsiteInThePanelsLanguage() async throws {
-    for (language, website) in [
-      ("en", "https://www.wallpapermachine.app/"), ("ja", "https://www.wallpapermachine.app/"),
-      ("zh-Hans", "https://www.wallpapermachine.app/zh/"),
-      ("zh-Hant", "https://www.wallpapermachine.app/zh/"),
-    ] {
-      try await withPanel { panel in
-        try panel.controller.appLanguage.set(language)
-        XCTAssertEqual(panel.controller.appShare.url.absoluteString, website, language)
-      }
+  func testTheAppIsSharedWithTheRepositoryOfThisFork() async throws {
+    try await withPanel { panel in
+      XCTAssertEqual(
+        panel.controller.appShare.url.absoluteString, "https://github.com/manuel-the-dev/LARPPAPER")
     }
   }
 
