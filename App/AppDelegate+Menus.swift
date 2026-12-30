@@ -31,7 +31,7 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
     }
 
     private func createStatusItem() {
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem = item
 
         let button = item.button

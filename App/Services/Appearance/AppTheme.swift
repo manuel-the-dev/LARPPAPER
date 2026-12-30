@@ -59,7 +59,8 @@ struct AppThemePreferences: Equatable {
   var icon: Icon = .day
   var halloween: Halloween = .automatic
   var christmas: Christmas = .automatic
-  var windowStyle: WindowStyle = .solid
+  /// LARPPAPER starts with Liquid Glass; Settings › Appearance offers Solid.
+  var windowStyle: WindowStyle = .liquidGlass
   var glassTransparency: Int = AppThemePreferences.defaultGlassTransparency
 
   var snapshot: [String: Any] {

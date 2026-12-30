@@ -18,8 +18,7 @@ extension LibraryViewMode {
   }
 }
 
-/// The three presentations and the action that takes exactly the results in their current order.
-/// Filters, selection controls and the full-scope rotation remain available in every presentation.
+/// The three presentations of the library, as symbols; it shares its line with the header's controls.
 struct InstalledViewBar: View {
   @Environment(PanelController.self) private var controller
   @Environment(\.panelTheme) private var theme
@@ -28,81 +27,46 @@ struct InstalledViewBar: View {
 
   var body: some View {
     let model = controller.library
-    let count = model.visibleIDs.count
-    ViewThatFits(in: .horizontal) {
-      line(model, count: count, showLabels: true, personal: true)
-      line(model, count: count, showLabels: true, personal: false)
-      line(model, count: count, showLabels: false, personal: false)
-    }
-    .padding(.horizontal, 20)
-    .padding(.vertical, 6)
-  }
-
-  private func line(_ model: InstalledBrowserModel, count: Int, showLabels: Bool, personal: Bool) -> some View {
-    HStack(spacing: 10) {
-      HStack(spacing: 2) {
-        ForEach(LibraryViewMode.allCases, id: \.self) { mode in
-          let selected = model.viewMode == mode
-          Button { model.setViewMode(mode) } label: {
-            HStack(spacing: 6) {
-              Image(systemName: mode.symbol)
-                .frame(width: 16)
-                .accessibilityHidden(true)
-              if showLabels { Text(verbatim: mode.title) }
-            }
-            .font(.panel(.label))
-            .foregroundStyle(selected ? theme.accent.accent.color : theme.surface.muted.color)
-            .lineLimit(1)
-            .padding(.horizontal, showLabels ? 10 : 7)
-            .frame(minHeight: 28)
-            .background {
-              if selected {
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                  .fill(theme.surface.segmentSelected.color)
-                  .overlay {
-                    if contrast == .increased {
-                      RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .strokeBorder(theme.accent.focus.color, lineWidth: 1.5)
-                    }
+    HStack(spacing: 2) {
+      ForEach(LibraryViewMode.allCases, id: \.self) { mode in
+        let selected = model.viewMode == mode
+        Button { model.setViewMode(mode) } label: {
+          Image(systemName: mode.symbol)
+          .frame(width: 16)
+          .accessibilityHidden(true)
+          .font(.panel(.label))
+          .foregroundStyle(selected ? theme.accent.accent.color : theme.surface.muted.color)
+          .padding(.horizontal, 7)
+          .frame(minHeight: 24)
+          .background {
+            if selected {
+              RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(theme.surface.segmentSelected.color)
+                .overlay {
+                  if contrast == .increased {
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                      .strokeBorder(theme.accent.focus.color, lineWidth: 1.5)
                   }
-                  .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
-              }
+                }
+                .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
             }
-            .contentShape(Rectangle())
           }
-          .buttonStyle(.plain)
-          .settingsRadioKeys(mode, in: LibraryViewMode.allCases, focus: $focus) { model.setViewMode($0) }
-          .accessibilityLabel(Text(verbatim: mode.title))
-          .accessibilityAddTraits(selected ? .isSelected : [])
-          .accessibilityIdentifier("library-mode-\(mode.rawValue)")
-          .help(mode.title)
+          .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .settingsRadioKeys(mode, in: LibraryViewMode.allCases, focus: $focus) { model.setViewMode($0) }
+        .accessibilityLabel(Text(verbatim: mode.title))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("library-mode-\(mode.rawValue)")
+        .help(mode.title)
       }
-      .padding(3)
-      .background(theme.surface.well.color, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-      .fixedSize()
-      .accessibilityElement(children: .contain)
-      .accessibilityLabel(Text("Library view"))
-      .accessibilityIdentifier("library-view")
-      if personal {
-        LibraryPersonalFilters()
-          .fixedSize()
-      }
-      Spacer(minLength: 0)
-      Button {
-        model.makePlaylistFromResults()
-      } label: {
-        Label {
-          Text("Make playlist (\(count))").monospacedDigit().lineLimit(1)
-        } icon: {
-          Image(systemName: "text.badge.plus")
-        }
-      }
-      .buttonStyle(.panelCardLink)
-      .disabled(count == 0 || controller.isBusy(PanelActionCoordinator.key("playlistCreate")))
-      .help(L("Make a playlist from the results in this order"))
-      .accessibilityIdentifier("library-create-results-playlist")
     }
+    .padding(3)
+    .background(theme.surface.well.color, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+    .fixedSize()
+    .accessibilityElement(children: .contain)
+    .accessibilityLabel(Text("Library view"))
+    .accessibilityIdentifier("library-view")
   }
 }
 

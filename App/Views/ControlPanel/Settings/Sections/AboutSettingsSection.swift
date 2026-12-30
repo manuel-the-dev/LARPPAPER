@@ -123,7 +123,7 @@ private struct AboutProductHeader: View {
 
 /// The Dock icons, decoded once: they are 1024-pixel artwork that the header only shows small.
 @MainActor
-private enum AboutIcons {
+enum AboutIcons {
   private static var cache: [String: NSImage] = [:]
 
   static func image(named name: String) -> NSImage {

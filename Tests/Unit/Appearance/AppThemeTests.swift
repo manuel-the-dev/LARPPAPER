@@ -35,7 +35,7 @@ final class AppThemeTests: XCTestCase {
     XCTAssertEqual(reset.preferences.icon, .day)
     XCTAssertEqual(reset.preferences.halloween, .automatic)
     XCTAssertEqual(reset.preferences.christmas, .automatic)
-    XCTAssertEqual(reset.preferences.windowStyle, .solid)
+    XCTAssertEqual(reset.preferences.windowStyle, .liquidGlass)
     XCTAssertEqual(reset.preferences.glassTransparency, AppThemePreferences.defaultGlassTransparency)
     XCTAssertTrue(defaults.bool(forKey: "unrelatedPreference"))
   }
@@ -261,7 +261,7 @@ final class AppThemeTests: XCTestCase {
     XCTAssertEqual(restored.preferences.tone, .warm)
     XCTAssertEqual(restored.preferences.icon, .night)
     XCTAssertEqual(restored.preferences.christmas, .automatic)
-    XCTAssertEqual(restored.preferences.windowStyle, .solid)
+    XCTAssertEqual(restored.preferences.windowStyle, .liquidGlass)
     XCTAssertEqual(restored.preferences.glassTransparency, AppThemePreferences.defaultGlassTransparency)
   }
 }

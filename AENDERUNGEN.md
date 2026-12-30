@@ -12,3 +12,7 @@ LARPPAPER gehört nicht zu WallpaperMachine, Wallpaper Engine oder Valve.
 - Updates aus der Quelle des Originals sind abgeschaltet.
 - Der Versand von Leistungsdaten und die tägliche Nutzerzählung sind entfernt.
 - Eigenes App-Icon mit selbst gezeichneten Buchstaben (`scripts/larp_icon.py`).
+- Bibliothek aufgeräumt: Ansicht, Filter und Sortierung in einer Zeile; Auswählen,
+  Playlist aus Treffern und Aktualisieren im Menü „More actions“.
+- Liquid Glass ist der Standard, „Solid“ bleibt in den Einstellungen wählbar.
+- Eigenes Symbol in der Menüleiste und in der Titelleiste.

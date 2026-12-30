@@ -106,6 +106,7 @@ final class PanelThemeTests: PanelTestCase {
 
   func testLiquidGlassOpacityCurveScalesWithTransparencyAndRespectsReduceTransparency() {
     var prefs = AppThemePreferences()
+    prefs.windowStyle = .solid
     let solid = PanelTheme(preferences: prefs, appearance: .dark)
     XCTAssertFalse(solid.isLiquidGlass)
     XCTAssertEqual(solid.windowBackgroundOpacity(reduceTransparency: false), 1)

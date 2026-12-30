@@ -358,7 +358,7 @@ final class InstalledPageRenderTests: PanelTestCase {
         XCTAssertEqual(model.selectedIDs, ["item2"])
         let identifiers = [
           "library-mode-gallery", "library-mode-preview", "library-mode-displays",
-          "library-create-results-playlist", "library-reveal-inspected",
+          "installed-more", "library-reveal-inspected",
           "installed-selection-summary", "installed-keep-visible",
         ]
         for identifier in identifiers {
@@ -675,9 +675,11 @@ final class InstalledPageRenderTests: PanelTestCase {
     headerHosting.layoutSubtreeIfNeeded()
     try await Task.sleep(for: .milliseconds(200))
     headerHosting.layoutSubtreeIfNeeded()
-    let resetSelect = try XCTUnwrap(
-      AccessibilityElement.everything(in: headerHosting).first { $0.identifier == "installed-select" })
-    XCTAssertEqual(resetSelect.label, L("Select"), "one click on Done clears selection and returns to Select")
+    let resetElements = AccessibilityElement.everything(in: headerHosting)
+    XCTAssertNil(
+      resetElements.first { $0.identifier == "installed-select" }, "one click on Done clears the selection")
+    XCTAssertNotNil(
+      resetElements.first { $0.identifier == "installed-more" }, "Select is in the More actions menu")
   }
 
   func testScopeCollectionsCapsuleAndActiveFilterChipsFitNarrowColumnAndFollowSidebar() async throws {

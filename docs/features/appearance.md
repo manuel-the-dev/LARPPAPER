@@ -50,7 +50,7 @@ app runs; it does no timer or per-frame work.
   Glass window style still follow their own choices.
 - **Mark and Dock icon.** A seasonal emblem takes the gear's place: a jack-o'-lantern for
   Halloween and an evergreen tree crowned with a star for Christmas, in both the title bar's
-  mark (`AppMark`) and in the Dock, where `AppDelegate` shows `AppThemeStore.dockIconName`
+  mark (the app icon) and in the Dock, where `AppDelegate` shows `AppThemeStore.dockIconName`
   (`AppIconHalloween` or `AppIconChristmas`). Settings › About and the first welcome page
   show the same icon.
 - **Papercut horizon.** Every picture of a look is cut from two-ink Victorian papercut
@@ -159,7 +159,7 @@ python3 scripts/brand.py --website <site-checkout> # plus logo, favicons and man
   `AppIconChristmas.imageset/christmas.png`) are the Night tile with
   `Resources/Seasonal/halloween-night.jpg` or `christmas-night.jpg` (a papercut night
   composed from each season's silhouettes) clipped to the screen panel and the seasonal
-  emblem (`PUMPKIN` or `CHRISTMAS` in `brand.py`, the same outlines as `AppMark`'s) in the
+  emblem (`PUMPKIN` or `CHRISTMAS` in `brand.py`) in the
   gear's place, clear of the frame's ends as the gear is.
 - The small-size mark is heavier and stays reserved for the menu bar; the panel shows the
   Dock icon images instead.

@@ -77,7 +77,7 @@ final class AppearanceSettingsTests: PanelTestCase {
       settings.applyTheme { controller.resetTheme() }
       XCTAssertEqual(controller.themePreferences, AppThemePreferences())
       XCTAssertEqual(controller.themePreferences.icon, .day)
-      XCTAssertEqual(controller.themePreferences.windowStyle, .solid)
+      XCTAssertEqual(controller.themePreferences.windowStyle, .liquidGlass)
       XCTAssertEqual(
         controller.themePreferences.glassTransparency, AppThemePreferences.defaultGlassTransparency)
       XCTAssertEqual(panel.defaults.string(forKey: "unrelatedPreference"), "kept")

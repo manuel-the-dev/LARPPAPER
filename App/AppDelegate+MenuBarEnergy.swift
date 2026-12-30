@@ -48,11 +48,11 @@ extension AppDelegate {
         let readout = EnergyReadout(
             reading: menuBarEnergy.reading, comparison: nil, batteryCapacityWattHours: menuBarEnergy.batteryCapacity)
         guard menuBarEnergy.showsTitle, let title = readout.menuBarTitle() else {
-            guard item.length != NSStatusItem.squareLength else { return }
+            guard item.length != NSStatusItem.variableLength else { return }
             button.title = ""
             button.imagePosition = .imageOnly
             button.toolTip = nil
-            item.length = NSStatusItem.squareLength
+            item.length = NSStatusItem.variableLength
             return
         }
         let font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.menuBarFont(ofSize: 0).pointSize, weight: .regular)

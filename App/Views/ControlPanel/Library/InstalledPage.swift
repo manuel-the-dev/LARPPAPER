@@ -90,11 +90,10 @@ private struct InstalledColumn: View {
     let model = controller.library
     let activeChips = controller.shell.areFiltersShown ? [] : model.activeFilterChips
     VStack(spacing: 0) {
-      InstalledViewBar()
       if width >= 830 {
         HStack(spacing: 0) {
           InstalledScopeBar()
-          InstalledHeaderRow().frame(width: min(width * 0.46, 488))
+          InstalledHeaderRow().frame(width: min(width * 0.5, 520))
         }
       } else {
         InstalledScopeBar()

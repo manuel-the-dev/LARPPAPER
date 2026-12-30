@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zeichnet das App-Icon von LARPPAPER: „LARP“ über „PAPER“ in eigenen, sehr fetten Buchstaben.
 
-    python3 scripts/larp_icon.py                 # App-Icon und Dock-Varianten schreiben
+    python3 scripts/larp_icon.py                 # App-Icon, Dock-Varianten und Menüleiste
     python3 scripts/larp_icon.py --preview DIR   # nur Vorschaubilder nach DIR
 
 Die Buchstaben sind hier als Geometrie beschrieben, es steckt keine Schriftdatei darin.
@@ -89,6 +89,30 @@ def svg() -> str:
             f'<path fill="#000" fill-rule="evenodd" d="{wordmark()}"/></svg>\n')
 
 
+def tray_svg() -> str:
+    """Menüleiste: ein kleines Bild mit Hügel, daneben winzig „LARP“; einfarbig als Vorlage."""
+    frame = box(0.5, 2, 17, 13, 3, 3, 3, 3) + box(2, 3.5, 14, 10, 1.6, 1.6, 1.6, 1.6)
+    hill = "M3 12.5V10.6L6.6 7.4L9.4 10L11.8 8.1L15 10.8V12.5Z"
+    w, gap = 3.9, 0.7
+    word = "".join(letter(c, 20 + i * (w + gap), 4, w, 9) for i, c in enumerate("LARP"))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="38" height="17" viewBox="0 0 38 17">'
+            f'<path fill-rule="evenodd" d="{frame}"/><path d="{hill}"/>'
+            f'<path fill-rule="evenodd" d="{word}"/></svg>\n')
+
+
+def write_tray() -> None:
+    folder = ROOT / "App/Resources/Assets.xcassets/TrayIcon.imageset"
+    for old in folder.glob("*.png"):
+        old.unlink()
+    (folder / "TrayIcon.svg").write_text(tray_svg())
+    document = {
+        "images": [{"filename": "TrayIcon.svg", "idiom": "mac"}],
+        "info": {"author": "xcode", "version": 1},
+        "properties": {"preserves-vector-representation": True, "template-rendering-intent": "template"},
+    }
+    (folder / "Contents.json").write_text(json.dumps(document, indent=2) + "\n")
+
+
 def solid(color: str) -> dict:
     return {"solid": "srgb:" + ",".join(n(int(color[i:i + 2], 16) / 255) for i in (1, 3, 5)) + ",1"}
 
@@ -119,6 +143,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--preview", type=Path, metavar="DIR")
     args = parser.parse_args()
+    if not args.preview:
+        write_tray()
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
         app = write_document(work / "App.icon" if args.preview else APP_ICON, (ROT, PAPIER), (TINTE, PAPIER))

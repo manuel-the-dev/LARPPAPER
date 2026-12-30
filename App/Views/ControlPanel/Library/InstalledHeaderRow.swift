@@ -19,6 +19,8 @@ enum HeaderTier {
 /// the right. When the page column is too narrow for the words, every control keeps its place and
 /// loses its label, which stays as its help and accessibility name.
 struct InstalledHeaderRow: View {
+  @Environment(PanelController.self) private var controller
+
   var body: some View {
     ViewThatFits(in: .horizontal) {
       row(.regular).padding(.horizontal, 20)
@@ -30,11 +32,12 @@ struct InstalledHeaderRow: View {
 
   private func row(_ tier: HeaderTier) -> some View {
     HStack(spacing: tier == .tight ? 4 : 6) {
+      InstalledViewBar()
       FilterButton(tier: tier)
       SortControls(tier: tier)
       Spacer(minLength: 8)
-      SelectButton(tier: tier)
-      RefreshButton(tier: tier)
+      if controller.library.hasActiveSelectionMode { DoneButton(tier: tier) }
+      MoreMenu(tier: tier)
       ImportButton(tier: tier)
     }
   }
@@ -86,10 +89,8 @@ private struct SortControls: View {
     HStack(spacing: 4) {
       Menu {
         sortPicker(model)
-        if !tier.showsLabels {
-          Divider()
-          directionPicker(model)
-        }
+        Divider()
+        directionPicker(model)
       } label: {
         HStack(spacing: 4) {
           if tier.showsLabels {
@@ -109,20 +110,6 @@ private struct SortControls: View {
       .accessibilityLabel(Text("Sort wallpapers"))
       .accessibilityValue(Text(verbatim: sortState(model)))
       .accessibilityIdentifier("installed-sort")
-
-      if tier.showsLabels {
-        Button {
-          model.toggleSortDirection()
-        } label: {
-          Image(systemName: model.descending ? "arrow.down" : "arrow.up")
-            .font(.system(size: 11.5, weight: .semibold))
-            .frame(width: 14)
-        }
-        .buttonStyle(.panelCapsule(horizontalPadding: tier.capsulePadding))
-        .help(directionHelp(model))
-        .accessibilityLabel(Text(verbatim: directionHelp(model)))
-        .accessibilityIdentifier("installed-sort-direction")
-      }
     }
   }
 
@@ -152,81 +139,77 @@ private struct SortControls: View {
   /// What VoiceOver reads after "Sort wallpapers": the key, and the direction too once the menu
   /// holds it (the direction button says it otherwise).
   private func sortState(_ model: InstalledBrowserModel) -> String {
-    guard !tier.showsLabels else { return model.sort.name }
-    return [model.sort.name, model.descending ? L("Descending") : L("Ascending")]
+    [model.sort.name, model.descending ? L("Descending") : L("Ascending")]
       .joined(separator: ", ")
-  }
-
-  private func directionHelp(_ model: InstalledBrowserModel) -> String {
-    model.descending
-      ? L("\(model.sort.name), descending. Click to sort ascending")
-      : L("\(model.sort.name), ascending. Click to sort descending")
   }
 }
 
-// MARK: - Select, Refresh, Import
+// MARK: - Done, More, Import
 
-private struct SelectButton: View {
+/// Leaves selection mode; in the row only while tiles are being ticked.
+private struct DoneButton: View {
+  let tier: HeaderTier
+
+  @Environment(PanelController.self) private var controller
+
+  var body: some View {
+    Button {
+      controller.library.toggleSelecting()
+    } label: {
+      HStack(spacing: 5) {
+        Image(systemName: "xmark").font(.system(size: 11.5, weight: .semibold))
+        if tier.showsLabels { Text("Done") }
+      }
+    }
+    .buttonStyle(.panelCapsule(isActive: true, horizontalPadding: tier.capsulePadding))
+    .help(L("Leave selection mode"))
+    .accessibilityLabel(Text("Done"))
+    .accessibilityAddTraits(.isSelected)
+    .accessibilityIdentifier("installed-select")
+  }
+}
+
+/// What is needed now and then: selecting several, a playlist from the results, a rescan.
+private struct MoreMenu: View {
   let tier: HeaderTier
 
   @Environment(PanelController.self) private var controller
 
   var body: some View {
     let model = controller.library
-    let showsDone = model.hasActiveSelectionMode
-    Button {
-      model.toggleSelecting()
-    } label: {
-      HStack(spacing: 5) {
-        Image(systemName: showsDone ? "xmark" : "checkmark.circle")
-          .font(.system(size: 11.5, weight: .semibold))
-        if tier.showsLabels {
-          if showsDone { Text("Done") } else { Text("Select") }
-        }
-      }
-    }
-    .buttonStyle(.panelCapsule(
-        isActive: showsDone, horizontalPadding: tier.capsulePadding))
-    .help(
-      showsDone
-        ? L("Leave selection mode")
-        : L(
-          "Select wallpapers to add to a playlist or a collection, or to move to Trash. Holding a tile and dragging across others selects them too."
-        )
-    )
-    .accessibilityLabel(showsDone ? Text("Done") : Text("Select"))
-    .accessibilityAddTraits(showsDone ? .isSelected : [])
-    .accessibilityIdentifier("installed-select")
-  }
-}
-
-private struct RefreshButton: View {
-  let tier: HeaderTier
-
-  @Environment(PanelController.self) private var controller
-
-  var body: some View {
-    // The rescan can take a while on a large library: the button shows it is running, and the bar
-    // under the grid says what it found (`InstalledBrowserModel.refreshLibrary`).
+    let count = model.visibleIDs.count
     let isRefreshing = controller.isBusy(PanelActionCoordinator.key("refresh"))
-    Button {
-      controller.library.refreshLibrary()
+    Menu {
+      if !model.hasActiveSelectionMode {
+        Button { model.toggleSelecting() } label: { Label("Select", systemImage: "checkmark.circle") }
+      }
+      Button {
+        model.makePlaylistFromResults()
+      } label: {
+        Label("Make playlist (\(count))", systemImage: "text.badge.plus")
+      }
+      .disabled(count == 0 || controller.isBusy(PanelActionCoordinator.key("playlistCreate")))
+      Divider()
+      Button { model.refreshLibrary() } label: { Label("Refresh library", systemImage: "arrow.clockwise") }
+        .disabled(controller.isLibraryLoading || isRefreshing)
     } label: {
+      // A rescan can take a while on a large library, so the button shows that one is running.
       Group {
         if isRefreshing {
           ProgressRing(value: nil, lineWidth: 1.75).frame(width: 12, height: 12)
         } else {
-          Image(systemName: "arrow.clockwise")
-            .font(.system(size: 11.5, weight: .semibold))
+          Image(systemName: "ellipsis").font(.system(size: 11.5, weight: .semibold))
         }
       }
-      .frame(width: 14)
+      .frame(width: 14, height: 14)
     }
+    .menuStyle(.button)
+    .menuIndicator(.hidden)
     .buttonStyle(.panelCapsule(horizontalPadding: tier.capsulePadding))
-    .disabled(controller.isLibraryLoading || isRefreshing)
-    .help(isRefreshing ? L("Refreshing your library…") : L("Refresh library"))
-    .accessibilityLabel(Text("Refresh library"))
-    .accessibilityIdentifier("installed-refresh")
+    .fixedSize()
+    .help(isRefreshing ? L("Refreshing your library…") : L("More actions"))
+    .accessibilityLabel(Text("More actions"))
+    .accessibilityIdentifier("installed-more")
   }
 }
 

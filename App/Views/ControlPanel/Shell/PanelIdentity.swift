@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// The app's name at the leading end of the title bar, beside the traffic lights, as the web panel
-/// had it: the mark, "WallpaperMachine" and the version. In a narrow window
-/// (`ShellModel.isCompact`) only the mark stays, so the tabs and the tools keep their room; the name
+/// The app's name at the leading end of the title bar, beside the traffic lights, with the app's icon.
+/// In a narrow window (`ShellModel.isCompact`) only the icon stays, so the tabs and the tools keep their room; the name
 /// and version then are its tooltip. It is text, never a control.
 struct PanelIdentity: View {
   @Environment(PanelController.self) private var controller
@@ -15,21 +14,16 @@ struct PanelIdentity: View {
   var body: some View {
     let isCompact = controller.shell.isCompact
     HStack(spacing: 7) {
-      AppMark(size: 20, season: theme.season)
-        .foregroundStyle(theme.surface.text.color)
-        // A season's piece of the mark is a graphic, not text: the accent fitted for graphics.
-        .tint(theme.accent.focus.color)
+      Image(nsImage: AboutIcons.image(named: controller.dockIconName))
+        .resizable()
+        .interpolation(.high)
+        .frame(width: 24, height: 24)
+        .accessibilityHidden(true)
       if !isCompact {
         // A proper noun: never translated.
         Text(verbatim: "LARPPAPER")
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(theme.surface.text.color)
-        if !Self.version.isEmpty {
-          Text(verbatim: Self.version)
-            .font(.system(size: 11, weight: .medium))
-            .monospacedDigit()
-            .foregroundStyle(theme.surface.muted.color)
-        }
       }
     }
     .lineLimit(1)
