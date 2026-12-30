@@ -48,7 +48,7 @@ struct PlaybackSettingsSection: View {
     id: "playback.hide-windows-for-screen-time", section: .playback, group: playback,
     title: "Hide windows for Screen Time",
     note:
-      "Hides desktop wallpaper windows behind the macOS desktop picture while another app is in front or the Mac is inactive, so macOS Screen Time stops counting WallpaperMachine. Click the desktop to resume."
+      "Hides desktop wallpaper windows behind the macOS desktop picture while another app is in front or the Mac is inactive, so macOS Screen Time stops counting LARPPAPER. Click the desktop to resume."
   )
   static let displaySleep = SettingsItem(
     id: "playback.display-sleep", section: .playback, group: playback,
@@ -114,7 +114,7 @@ struct PlaybackSettingsSection: View {
   static let focus = SettingsItem(
     id: "playback.focus", section: .playback, group: playback, title: "Focus",
     note:
-      "In System Settings → Focus, add the WallpaperMachine filter to pause, mute, stop or temporarily switch wallpapers. No Focus filter is in effect now.",
+      "In System Settings → Focus, add the LARPPAPER filter to pause, mute, stop or temporarily switch wallpapers. No Focus filter is in effect now.",
     keywords: ["Open Focus Settings…"])
   static let appRules = SettingsItem(
     id: "playback.app-rules", section: .playback, group: playback, title: "App rules",

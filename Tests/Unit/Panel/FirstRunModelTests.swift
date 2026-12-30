@@ -501,7 +501,7 @@ final class FirstRunModelTests: PanelTestCase {
       panel.store.settingsSnapshot.launchAtLoginNeedsApproval = true
       XCTAssertEqual(
         controller.generalSettings.launchAtLogin.note,
-        "Allow WallpaperMachine in System Settings → General → Login Items to launch it at login.")
+        "Allow LARPPAPER in System Settings → General → Login Items to launch it at login.")
       XCTAssertTrue(model.canChangeLaunchAtLogin, "The switch stays usable")
 
       panel.store.settingsSnapshot.launchAtLoginNeedsApproval = false

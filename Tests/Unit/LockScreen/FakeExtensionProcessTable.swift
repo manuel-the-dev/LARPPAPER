@@ -108,7 +108,7 @@ final class FakeExtensionProcessTable: @unchecked Sendable {
   }
 
   static func process(
-    _ pid: pid_t, bundle: String = "/Apps/Current.app/Contents/Extensions/WallpaperMachineExtension.appex",
+    _ pid: pid_t, bundle: String = "/Apps/Current.app/Contents/Extensions/LARPPAPERExtension.appex",
     started: Date = Date(timeIntervalSince1970: 1_000), image: UUID? = nil
   ) -> LockScreenExtensionProcess {
     let bundleURL = URL(fileURLWithPath: bundle)

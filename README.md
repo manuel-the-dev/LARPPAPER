@@ -1,3 +1,7 @@
+> **LARPPAPER** ist ein Fork von [WallpaperMachine](https://github.com/MMFoundation/WallpaperMachine) (GPL-3.0) und gehört nicht zu
+> WallpaperMachine, Wallpaper Engine oder Valve. Was anders ist, steht in [AENDERUNGEN.md](AENDERUNGEN.md).
+> Der Text darunter stammt noch vom Original.
+
 <!-- README.zh-CN.md is this page in 简体中文, README.ko.md in 한국어 and README.pt-BR.md in Português: change them together.
      The hero is six real WallpaperMachine renders on a macOS 27 desktop (menu bar and Dock drawn from
      system assets), uploaded as a GitHub attachment. When it changes, update the alt text below and the

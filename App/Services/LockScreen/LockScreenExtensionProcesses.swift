@@ -60,7 +60,7 @@ struct LockScreenExtensionProcesses: Sendable {
   var isRunning: @Sendable (LockScreenExtensionProcess) -> Bool
   var sleep: @Sendable (Duration) async -> Void
 
-  static let executableName = "WallpaperMachineExtension"
+  static let executableName = "LARPPAPERExtension"
 
   /// SIGTERM, a two-second grace period, then SIGKILL for survivors only.
   static let pollInterval = Duration.milliseconds(100)

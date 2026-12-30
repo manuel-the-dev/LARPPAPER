@@ -372,7 +372,7 @@ extension PanelController {
       }
     ).trimmingCharacters(in: .whitespacesAndNewlines)
     let stem = cleaned.isEmpty
-      ? "WallpaperMachine-Setup-\(Date().formatted(.iso8601.year().month().day()))"
+      ? "LARPPAPER-Setup-\(Date().formatted(.iso8601.year().month().day()))"
       : String(cleaned.prefix(64))
     return "\(stem).\(SetupPackService.fileExtension)"
   }

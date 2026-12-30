@@ -152,7 +152,7 @@ final class PixivWallpaperPackagerTests: XCTestCase {
         let abandoned = root.appendingPathComponent(PixivWallpaperPackager.stagingPrefix + UUID().uuidString)
         let fresh = root.appendingPathComponent(PixivWallpaperPackager.stagingPrefix + UUID().uuidString)
         let backup = root.appendingPathComponent(abandoned.lastPathComponent + "-backup")
-        let unrelated = root.appendingPathComponent(".WallpaperMachine-import-old")
+        let unrelated = root.appendingPathComponent(".LARPPAPER-import-old")
         for folder in [abandoned, fresh, unrelated, backup] {
             try fm.createDirectory(at: folder, withIntermediateDirectories: true)
             try Data("x".utf8).write(to: folder.appendingPathComponent("illustration.jpg"))

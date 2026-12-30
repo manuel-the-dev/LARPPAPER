@@ -117,7 +117,7 @@ extension SyncFolderService {
               let rootObject = rawJSON as? [String: Any]
         else {
             throw SyncFolderFailure.invalidSnapshot(
-                String(localized: "This file is not a valid WallpaperMachine sync snapshot.")
+                String(localized: "This file is not a valid LARPPAPER sync snapshot.")
             )
         }
         return rootObject
@@ -128,7 +128,7 @@ extension SyncFolderService {
             return try PortableSetupCodec.makeDecoder().decode(SyncFolderSnapshot.self, from: data)
         } catch {
             throw SyncFolderFailure.invalidSnapshot(
-                String(localized: "This file is not a supported WallpaperMachine sync snapshot.")
+                String(localized: "This file is not a supported LARPPAPER sync snapshot.")
             )
         }
     }
@@ -453,7 +453,7 @@ extension SyncFolderService {
             oversizedError: oversizedError,
             malformedError: {
                 SyncFolderFailure.invalidSnapshot(
-                    String(localized: "This file is not a valid WallpaperMachine sync snapshot.")
+                    String(localized: "This file is not a valid LARPPAPER sync snapshot.")
                 )
             }
         )

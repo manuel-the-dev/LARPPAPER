@@ -54,7 +54,7 @@ struct SteamPlainHTTP: Sendable {
         if let query = url.query(percentEncoded: true), !query.isEmpty { target += "?" + query }
         var host = url.host(percentEncoded: true) ?? ""
         if let port = url.port, port != 80 { host += ":\(port)" }
-        return Data("GET \(target) HTTP/1.1\r\nHost: \(host)\r\nAccept: */*\r\nUser-Agent: WallpaperMachine\r\nConnection: close\r\n\r\n".utf8)
+        return Data("GET \(target) HTTP/1.1\r\nHost: \(host)\r\nAccept: */*\r\nUser-Agent: LARPPAPER\r\nConnection: close\r\n\r\n".utf8)
     }
 
     /// The response `buffer` holds, or nil while more of it is to come. `atEnd` says the
@@ -163,7 +163,7 @@ struct SteamPlainHTTP: Sendable {
         private let request: Data
         private let idleTimeout: Duration
         private let startWatchdog: Watchdog.Start
-        private let queue = DispatchQueue(label: "app.wallpapermachine.steam-plain-http")
+        private let queue = DispatchQueue(label: "io.github.manuel-the-dev.larppaper.steam-plain-http")
         private var continuation: CheckedContinuation<Response, any Error>?
         private var received = Data()
         private var watchdog: Watchdog?

@@ -21,7 +21,7 @@ struct PanelIdentity: View {
         .tint(theme.accent.focus.color)
       if !isCompact {
         // A proper noun: never translated.
-        Text(verbatim: "WallpaperMachine")
+        Text(verbatim: "LARPPAPER")
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(theme.surface.text.color)
         if !Self.version.isEmpty {
@@ -43,6 +43,6 @@ struct PanelIdentity: View {
 
   /// "WallpaperMachine 1.2.3".
   static var label: String {
-    version.isEmpty ? "WallpaperMachine" : "WallpaperMachine \(version)"
+    version.isEmpty ? "LARPPAPER" : "LARPPAPER \(version)"
   }
 }

@@ -4,7 +4,7 @@ import XCTest
 
 final class LockScreenExtensionDiagnosticsTests: XCTestCase {
   private var exchange: URL!
-  private var bundle: URL { exchange.appendingPathComponent("WallpaperMachineExtension.appex") }
+  private var bundle: URL { exchange.appendingPathComponent("LARPPAPERExtension.appex") }
 
   override func setUpWithError() throws {
     exchange = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

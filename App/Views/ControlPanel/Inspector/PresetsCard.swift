@@ -85,7 +85,7 @@ struct PresetsCard: View {
               run("Import", id: id) { try await controller.importPreset(into: id) }
             }
             .disabled(pending)
-            .help(L("Adds a preset from a file exported by WallpaperMachine"))
+            .help(L("Adds a preset from a file exported by LARPPAPER"))
             if let chosen {
               Button("Update preset") { update(chosen) }
                 .disabled(!bar.canUpdate(state, isPending: pending))

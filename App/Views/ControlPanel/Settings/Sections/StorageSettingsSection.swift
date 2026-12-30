@@ -71,9 +71,9 @@ struct StorageSettingsSection: View {
       "Before you restore", "Restore at next launch", "Choose another…",
       "Keep what is on this Mac", "Replace with the backup", "In progress", "Working…",
       "Backup progress",
-      "A restore is ready and will be applied the next time you open WallpaperMachine. Quit and reopen the app when you are ready; it does not restart on its own.",
+      "A restore is ready and will be applied the next time you open LARPPAPER. Quit and reopen the app when you are ready; it does not restart on its own.",
       "These items exist here and in the backup. Keep what is on this Mac, or replace it with the backup’s version.",
-      "Nothing changes until you quit and reopen WallpaperMachine. The restore is applied before anything else loads, keeps the current files until it has finished, and puts them back if it fails.",
+      "Nothing changes until you quit and reopen LARPPAPER. The restore is applied before anything else loads, keeps the current files until it has finished, and puts them back if it fails.",
     ])
 
   static let verbose = SettingsItem(
@@ -92,7 +92,7 @@ struct StorageSettingsSection: View {
     id: "storage.diagnostics", section: .storage, group: troubleshooting,
     title: "Diagnostics report",
     note:
-      "Saves recent logs, the lock screen log, macOS crash, resource, spin and hang reports, which wallpapers were loading when WallpaperMachine quit unexpectedly, and a system summary as one .zip file to attach to a bug report. Home folder paths, your Mac user name and Steam account names are replaced.",
+      "Saves recent logs, the lock screen log, macOS crash, resource, spin and hang reports, which wallpapers were loading when LARPPAPER quit unexpectedly, and a system summary as one .zip file to attach to a bug report. Home folder paths, your Mac user name and Steam account names are replaced.",
     keywords: ["Export…"])
   static let performanceData = SettingsItem(
     id: "storage.telemetry", section: .storage, group: troubleshooting,
@@ -103,6 +103,12 @@ struct StorageSettingsSection: View {
   static let performanceDataFile = SettingsItem(
     id: "storage.telemetry-data", section: .storage, group: troubleshooting,
     title: "Data to be sent", keywords: ["Show in Finder", "What is sent", "Nothing sent yet."])
+
+  /// Ohne Telemetrie-Dienst gibt es die beiden Zeilen nicht, auch nicht in der Suche.
+  @MainActor
+  static func unofferedItems(_ controller: PanelController) -> Set<String> {
+    controller.performanceData == nil ? [performanceData.id, performanceDataFile.id] : []
+  }
 
   static let items = [
     libraryLocation, userFilesFolder, userFilesClear, shaderCache, logs, downloadHistory, context,
@@ -211,11 +217,11 @@ private struct StorageLocationRows: View {
         item: StorageSettingsSection.libraryLocation, title: L("Ready to move"),
         note: pending.target.map {
           L(
-            "The library moves to “\($0.path)” the next time you open WallpaperMachine. Quit and reopen the app when you are ready; it does not restart on its own."
+            "The library moves to “\($0.path)” the next time you open LARPPAPER. Quit and reopen the app when you are ready; it does not restart on its own."
           )
         }
           ?? L(
-            "The library moves back to this Mac the next time you open WallpaperMachine. Quit and reopen the app when you are ready; it does not restart on its own."
+            "The library moves back to this Mac the next time you open LARPPAPER. Quit and reopen the app when you are ready; it does not restart on its own."
           ), labelsControl: false
       ) {
         Button("Cancel move", role: .destructive) {
@@ -490,7 +496,7 @@ private struct StorageBackupRows: View {
         item: StorageSettingsSection.backupRestore,
         note:
           L(
-            "A restore is ready and will be applied the next time you open WallpaperMachine. Quit and reopen the app when you are ready; it does not restart on its own."
+            "A restore is ready and will be applied the next time you open LARPPAPER. Quit and reopen the app when you are ready; it does not restart on its own."
           ), labelsControl: false
       ) {
         Button("Cancel restore", role: .destructive) {
@@ -584,7 +590,7 @@ private struct StorageBackupPreviewRows: View {
         .disabled(!canStart)
       }
       Text(
-        "Nothing changes until you quit and reopen WallpaperMachine. The restore is applied before anything else loads, keeps the current files until it has finished, and puts them back if it fails."
+        "Nothing changes until you quit and reopen LARPPAPER. The restore is applied before anything else loads, keeps the current files until it has finished, and puts them back if it fails."
       )
       .font(.system(size: 11.5))
       .foregroundStyle(theme.surface.muted.color)
@@ -637,7 +643,7 @@ private struct StorageTroubleshootingRows: View {
       .buttonStyle(.panelSecondary(size: .small))
       .disabled(busy)
     }
-    StoragePerformanceDataRows()
+    if controller.performanceData != nil { StoragePerformanceDataRows() }
   }
 }
 

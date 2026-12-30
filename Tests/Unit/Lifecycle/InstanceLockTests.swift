@@ -222,18 +222,18 @@ final class InstanceLockTests: XCTestCase {
 
     func testHandOffRecognisesTheSameBundleAnotherCopyAndStrangers() throws {
         let fileManager = FileManager.default
-        let real = root.appendingPathComponent("real/WallpaperMachine.app/Contents/MacOS", isDirectory: true)
+        let real = root.appendingPathComponent("real/LARPPAPER.app/Contents/MacOS", isDirectory: true)
         try fileManager.createDirectory(at: real, withIntermediateDirectories: true)
-        let executable = real.appendingPathComponent("WallpaperMachine")
+        let executable = real.appendingPathComponent("LARPPAPER")
         try Data().write(to: executable)
         let alias = root.appendingPathComponent("alias")
         try fileManager.createSymbolicLink(at: alias, withDestinationURL: root.appendingPathComponent("real"))
-        let viaAlias = alias.appendingPathComponent("WallpaperMachine.app/Contents/MacOS/WallpaperMachine")
+        let viaAlias = alias.appendingPathComponent("LARPPAPER.app/Contents/MacOS/LARPPAPER")
 
         XCTAssertEqual(InstanceHandOff.action(holderExecutable: executable.path, ownExecutable: viaAlias.path), .reopenRunningCopy)
         XCTAssertEqual(
             InstanceHandOff.action(
-                holderExecutable: "/Applications/WallpaperMachine.app/Contents/MacOS/WallpaperMachine",
+                holderExecutable: "/Applications/LARPPAPER.app/Contents/MacOS/LARPPAPER",
                 ownExecutable: executable.path),
             .warnAboutOtherCopy)
         XCTAssertEqual(

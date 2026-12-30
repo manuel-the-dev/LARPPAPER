@@ -445,7 +445,7 @@ final class StorageMoveServiceTests: XCTestCase {
         XCTAssertThrowsError(try service.plan(moveTo: drive.appendingPathComponent("missing")))
         XCTAssertThrowsError(try service.plan(moveTo: nil), "already on this Mac")
         try FileManager.default.createDirectory(at: target.appendingPathComponent("Something"), withIntermediateDirectories: true)
-        XCTAssertThrowsError(try service.plan(moveTo: drive), "a WallpaperMachine folder that is not empty")
+        XCTAssertThrowsError(try service.plan(moveTo: drive), "a LARPPAPER folder that is not empty")
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: drive.path), [StorageLocation.folderName])
         XCTAssertNil(service.pending)
     }

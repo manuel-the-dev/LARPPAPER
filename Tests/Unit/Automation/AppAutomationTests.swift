@@ -69,7 +69,7 @@ final class AppAutomationTests: XCTestCase {
         _ = try await ResumeWallpapersIntent().perform()
         _ = try await ToggleWallpaperPlaybackIntent().perform()
         for name in ["pause", "play", "toggle"] {
-            let url = try XCTUnwrap(URL(string: "wallpapermachine://\(name)"))
+            let url = try XCTUnwrap(URL(string: "larppaper://\(name)"))
             try await shared.perform(XCTUnwrap(AutomationCommand(url: url)))
         }
         XCTAssertEqual(received, [.pause, .play, .togglePlayback, .pause, .play, .togglePlayback])

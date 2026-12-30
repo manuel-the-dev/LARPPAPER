@@ -161,7 +161,7 @@ final class DownloaderLifecycleTests: DownloaderTestCase {
     XCTAssertTrue(downloader.wasCancelled)
     XCTAssertNil(downloader.downloadedID)
     let children = (try? FileManager.default.contentsOfDirectory(atPath: root.path)) ?? []
-    XCTAssertFalse(children.contains { $0.hasPrefix(".WallpaperMachine-workshop-") })
+    XCTAssertFalse(children.contains { $0.hasPrefix(".LARPPAPER-workshop-") })
   }
 
   func testShortSplitPromptsAllowPasswordAndGuardCodeBeforeDownload() async throws {
@@ -1085,7 +1085,7 @@ final class DownloaderLifecycleTests: DownloaderTestCase {
       XCTAssertNil(downloader.downloadedID)
       XCTAssertFalse(
         try FileManager.default.contentsOfDirectory(atPath: root.path).contains {
-          $0.hasPrefix(".WallpaperMachine-workshop-")
+          $0.hasPrefix(".LARPPAPER-workshop-")
         })
 
       try Data().write(to: root.appendingPathComponent("approve-next-login"))

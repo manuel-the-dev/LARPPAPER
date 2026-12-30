@@ -65,9 +65,9 @@ enum SingleInstance {
         application.setActivationPolicy(.accessory)
         let alert = NSAlert()
         alert.alertStyle = .informational
-        alert.messageText = String(localized: "WallpaperMachine is already running")
+        alert.messageText = String(localized: "LARPPAPER is already running")
         alert.informativeText = String(localized:
-            "Another copy of WallpaperMachine is using this library. Quit it before opening this one.")
+            "Another copy of LARPPAPER is using this library. Quit it before opening this one.")
         application.activate(ignoringOtherApps: true)
         alert.runModal()
     }

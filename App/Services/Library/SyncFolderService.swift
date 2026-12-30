@@ -113,7 +113,7 @@ struct SyncFolderService: Sendable {
               !PortableSetupCodec.contains(resolved, in: storageRoot)
         else {
             throw SyncFolderFailure.invalidFolder(
-                String(localized: "Choose a sync folder outside WallpaperMachine’s support and library folders.")
+                String(localized: "Choose a sync folder outside LARPPAPER’s support and library folders.")
             )
         }
         return resolved

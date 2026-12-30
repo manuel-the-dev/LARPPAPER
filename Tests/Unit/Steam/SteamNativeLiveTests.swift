@@ -18,7 +18,7 @@ final class SteamNativeLiveTests: XCTestCase {
 
     func testLiveQRSessionStartsWithoutAnAccount() async throws {
         try skipUnlessNetworkTestsEnabled()
-        let challenge = try await SteamQRSignIn().begin(deviceName: "WallpaperMachine tests")
+        let challenge = try await SteamQRSignIn().begin(deviceName: "LARPPAPER tests")
         XCTAssertTrue(challenge.url.hasPrefix("https://s.team/q/"), challenge.url)
         let progress = try await SteamQRSignIn().poll(challenge)
         XCTAssertEqual(progress, .waiting(scanned: false))
@@ -34,7 +34,7 @@ final class SteamNativeLiveTests: XCTestCase {
         let raw = try String(contentsOfFile: path, encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines)
         let token = try SteamRefreshToken(raw, accountName: "live-test")
         let connection = SteamCMConnection()
-        try await connection.logOn(with: token, machineName: "WallpaperMachine tests")
+        try await connection.logOn(with: token, machineName: "LARPPAPER tests")
         let client = SteamContentClient(connection: connection)
         let folder = FileManager.default.temporaryDirectory.appending(path: "SteamLive-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

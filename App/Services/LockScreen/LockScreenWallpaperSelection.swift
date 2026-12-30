@@ -361,7 +361,7 @@ final class LockScreenWallpaperSelection {
       if existing == nil, !observeOnly, !previous.intersection(desired).isEmpty {
         throw LockScreenWallpaperFailure(
           message:
-            String(localized: "A native wallpaper override was removed outside WallpaperMachine. Disable the affected wallpaper feature before enabling it again."))
+            String(localized: "A native wallpaper override was removed outside LARPPAPER. Disable the affected wallpaper feature before enabling it again."))
       }
       var node = existing ?? [:]
       var linkedOriginal: [String: Any]?
@@ -402,7 +402,7 @@ final class LockScreenWallpaperSelection {
           if !observeOnly && !Self.owns(node[key]) {
             throw LockScreenWallpaperFailure(
               message:
-                String(localized: "The system wallpaper was changed outside WallpaperMachine. Disable the affected wallpaper feature before enabling it again; external choices will be preserved."))
+                String(localized: "The system wallpaper was changed outside LARPPAPER. Disable the affected wallpaper feature before enabling it again; external choices will be preserved."))
           }
         } else if Self.owns(node[key]) {
           node[key] = original[key]
@@ -505,7 +505,7 @@ final class LockScreenWallpaperSelection {
           })
         else {
           throw LockScreenWallpaperFailure(
-            message: String(localized: "The system wallpaper was changed outside WallpaperMachine. Disable the affected wallpaper feature before enabling it again; external choices will be preserved."))
+            message: String(localized: "The system wallpaper was changed outside LARPPAPER. Disable the affected wallpaper feature before enabling it again; external choices will be preserved."))
         }
       }
       if supported && !(activeFields.isEmpty && global?["Type"] as? String == "linked") {

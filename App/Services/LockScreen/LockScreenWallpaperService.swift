@@ -168,7 +168,7 @@ final class LockScreenWallpaperService {
       try data.write(to: url, options: .atomic)
     },
     expectedExtensionBundle: URL = Bundle.main.bundleURL.appendingPathComponent(
-      "Contents/Extensions/WallpaperMachineExtension.appex"),
+      "Contents/Extensions/LARPPAPERExtension.appex"),
     runningExtensionBundles: @escaping () -> [URL] = LockScreenExtensionDiagnostics.runningExtensionBundles,
     readinessTimeout: TimeInterval = 35,
     watchProcessExit: @escaping (Int32, @escaping @MainActor () -> Void) -> () -> Void =

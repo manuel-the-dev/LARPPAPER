@@ -1,6 +1,6 @@
 import Foundation
 
-/// Something the app can be told to do from outside its window: a `wallpapermachine://` link,
+/// Something the app can be told to do from outside its window: a `larppaper://` link,
 /// the Shortcuts app, or a global keyboard shortcut. Each is something the menu bar or the
 /// panel already offers; nothing here deletes or downloads wallpaper files.
 enum AutomationCommand: Equatable, Sendable {
@@ -44,7 +44,7 @@ enum AutomationCommand: Equatable, Sendable {
     case toggleDesktopWidgets
     /// Shows or hides Finder's desktop icons (which restarts Finder).
     /// SECURITY BOUNDARY: App Intents and user-configured Global Hotkeys ONLY; NEVER exposed to
-    /// `wallpapermachine://` URL links.
+    /// `larppaper://` URL links.
     case toggleDesktopIcons
     /// Enters or leaves Presentation Mode (pauses playback, mutes wallpapers, hides desktop
     /// widgets, and hides Finder icons only when explicitly opted in), restoring prior state on exit.
@@ -87,21 +87,21 @@ enum AutomationCommand: Equatable, Sendable {
         }
     }
 
-    static let scheme = "wallpapermachine"
+    static let scheme = "larppaper"
     /// What `display=` says to mean every display rather than one.
     private static let everyDisplay = "all"
 
-    /// Reads a `wallpapermachine://` link: the command is the host, and `display`, `id`,
+    /// Reads a `larppaper://` link: the command is the host, and `display`, `id`,
     /// `collection` and `page` are query items. Anything else answers nil rather than guessing.
     ///
-    ///     wallpapermachine://toggle
-    ///     wallpapermachine://togglemute
-    ///     wallpapermachine://next?display=primary
-    ///     wallpapermachine://random?from=favorites
-    ///     wallpapermachine://random?collection=Nature
-    ///     wallpapermachine://apply?id=3632513108
-    ///     wallpapermachine://apply?id=3632513108&display=all
-    ///     wallpapermachine://open?page=settings
+    ///     larppaper://toggle
+    ///     larppaper://togglemute
+    ///     larppaper://next?display=primary
+    ///     larppaper://random?from=favorites
+    ///     larppaper://random?collection=Nature
+    ///     larppaper://apply?id=3632513108
+    ///     larppaper://apply?id=3632513108&display=all
+    ///     larppaper://open?page=settings
     init?(url: URL) {
         guard url.scheme?.lowercased() == Self.scheme,
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
@@ -167,6 +167,6 @@ struct AutomationError: LocalizedError, Equatable {
     var errorDescription: String? { message }
 
     static var notReady: AutomationError {
-        AutomationError(message: String(localized: "WallpaperMachine is still starting, or its renderer could not start. Try again in a moment."))
+        AutomationError(message: String(localized: "LARPPAPER is still starting, or its renderer could not start. Try again in a moment."))
     }
 }

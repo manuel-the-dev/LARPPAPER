@@ -144,7 +144,7 @@ final class WallpaperBackupStore {
     private static func chooseExportDestination() async -> URL? {
         let panel = NSSavePanel()
         panel.title = String(localized: "Export local backup")
-        panel.nameFieldStringValue = "WallpaperMachine-\(Date().formatted(.iso8601.year().month().day())).wmbackup"
+        panel.nameFieldStringValue = "LARPPAPER-\(Date().formatted(.iso8601.year().month().day())).wmbackup"
         panel.allowedContentTypes = [UTType(exportedAs: WallpaperBackupService.packageTypeIdentifier, conformingTo: .package)]
         panel.canCreateDirectories = true
         panel.isExtensionHidden = false

@@ -33,6 +33,6 @@ final class ClientPreferencesTests: XCTestCase {
     func testNoSuiteUsesExistingApplicationPreferences() {
         XCTAssertTrue(ClientPreferences.resolve(environment: [:]) === UserDefaults.standard)
         XCTAssertTrue(ClientPreferences.resolve(environment: [ClientPreferences.suiteEnvironmentKey: ""]) === UserDefaults.standard)
-        XCTAssertEqual(ClientPreferences.domainName(environment: [:]), Bundle.main.bundleIdentifier ?? "app.wallpapermachine")
+        XCTAssertEqual(ClientPreferences.domainName(environment: [:]), Bundle.main.bundleIdentifier ?? "io.github.manuel-the-dev.larppaper")
     }
 }

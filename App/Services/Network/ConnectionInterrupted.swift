@@ -16,7 +16,7 @@ struct ConnectionInterrupted: LocalizedError, Equatable, Sendable {
 
     var errorDescription: String? {
         String(
-            localized: "The connection to \(host) was cut off or refused. This usually means WallpaperMachine’s traffic to it isn’t going through your proxy or VPN: turn on its system proxy or TUN mode, or route this domain through the proxy, then try again."
+            localized: "The connection to \(host) was cut off or refused. This usually means LARPPAPER’s traffic to it isn’t going through your proxy or VPN: turn on its system proxy or TUN mode, or route this domain through the proxy, then try again."
         )
     }
 

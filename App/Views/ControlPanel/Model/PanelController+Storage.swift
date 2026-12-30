@@ -39,7 +39,7 @@ extension PanelController {
     let panel = NSOpenPanel()
     panel.title = L("Move Wallpaper Library")
     panel.message = L(
-      "Choose where to keep the wallpaper library and downloads, such as an external drive. WallpaperMachine creates a folder named WallpaperMachine there.")
+      "Choose where to keep the wallpaper library and downloads, such as an external drive. LARPPAPER creates a folder named LARPPAPER there.")
     panel.prompt = L("Choose")
     panel.canChooseDirectories = true
     panel.canChooseFiles = false
@@ -64,8 +64,8 @@ extension PanelController {
     let detail =
       plan.copies
       ? L(
-        "WallpaperMachine copies \(size) to “\(destination)” now, and you can keep using it meanwhile. The move finishes the next time you open WallpaperMachine, which then deletes the old copy.")
-      : L("The library and downloads move to “\(destination)” the next time you open WallpaperMachine.")
+        "LARPPAPER copies \(size) to “\(destination)” now, and you can keep using it meanwhile. The move finishes the next time you open LARPPAPER, which then deletes the old copy.")
+      : L("The library and downloads move to “\(destination)” the next time you open LARPPAPER.")
     let title = folder == nil ? L("Move the wallpaper library back to this Mac?") : L("Move the wallpaper library?")
     guard await dialogs.confirm(title, detail: detail, button: L("Move")) else { return }
     try await run(.immediate) { try await libraryLocation.move(plan) }

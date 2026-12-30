@@ -30,7 +30,7 @@ final class NotchMaskWindow: NSWindow {
 final class NotchMaskController {
     static let defaultsKey = "WallpaperMachine.hideNotch"
     /// Posted after the preference is written.
-    static let didChange = Notification.Name("WallpaperMachine.NotchMask.didChange")
+    static let didChange = Notification.Name("LARPPAPER.NotchMask.didChange")
 
     /// A display as the strip sees it.
     struct Screen: Equatable {

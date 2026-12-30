@@ -328,15 +328,15 @@ struct PixivFailure: LocalizedError, Equatable, Sendable {
         case .blockedByProtection(let reference?):
             String(localized: "pixiv’s protection service blocked this connection (Cloudflare error \(reference)). It blocks some networks and proxy nodes even when a browser still opens pixiv. Switch to another proxy node or network, then try again.")
         case .blockedByProtection(nil):
-            String(localized: "pixiv’s protection service blocked this connection with a browser check WallpaperMachine can’t complete. It blocks some networks and proxy nodes even when a browser still opens pixiv. Switch to another proxy node or network, then try again.")
+            String(localized: "pixiv’s protection service blocked this connection with a browser check LARPPAPER can’t complete. It blocks some networks and proxy nodes even when a browser still opens pixiv. Switch to another proxy node or network, then try again.")
         case .status(let status):
             String(localized: "pixiv returned status \(status). Try again later.")
         case .unreadable:
-            String(localized: "pixiv sent an answer this version of WallpaperMachine can’t read. Try again, or open the work on pixiv.")
+            String(localized: "pixiv sent an answer this version of LARPPAPER can’t read. Try again, or open the work on pixiv.")
         case .membersOnly:
             String(localized: "pixiv shows this work only to signed-in members, or only to the artist’s followers. Sign in to pixiv, or open the work there.")
         case .tooLarge(let megabytes):
-            String(localized: "The image is larger than the \(megabytes) MB WallpaperMachine accepts.")
+            String(localized: "The image is larger than the \(megabytes) MB LARPPAPER accepts.")
         case .notAnImage:
             String(localized: "pixiv sent a file that is not a JPEG, PNG or GIF image.")
         case .undecodable:
@@ -346,7 +346,7 @@ struct PixivFailure: LocalizedError, Equatable, Sendable {
         case .r18Hidden:
             String(localized: "pixiv won’t show R-18 works to this account. Turn them on in pixiv’s settings under Viewing restrictions, then refresh.")
         case .notSaved:
-            String(localized: "Signed in, but the keychain didn’t keep the sign-in, so you’ll need to sign in again after WallpaperMachine quits.")
+            String(localized: "Signed in, but the keychain didn’t keep the sign-in, so you’ll need to sign in again after LARPPAPER quits.")
         }
     }
 }

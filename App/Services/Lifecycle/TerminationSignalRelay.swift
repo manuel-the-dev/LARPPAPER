@@ -100,7 +100,7 @@ final class TerminationSignalRelay: @unchecked Sendable {
         terminate: @escaping @Sendable (Int32) -> Void,
         forceDefault: @escaping @Sendable (Int32) -> Void = TerminationSignalRelay.endByDefaultAction,
         forceAfter: Duration = .seconds(30),
-        queue: DispatchQueue = DispatchQueue(label: "app.wallpapermachine.termination-signals", qos: .utility)
+        queue: DispatchQueue = DispatchQueue(label: "io.github.manuel-the-dev.larppaper.termination-signals", qos: .utility)
     ) {
         self.signals = signals
         self.terminate = terminate

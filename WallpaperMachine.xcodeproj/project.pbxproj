@@ -540,7 +540,6 @@
 		5EF75634A3E2D99BDDEC18A8 /* WebWallpaperAudioGain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54B9D55E517E135A9947BDC /* WebWallpaperAudioGain.swift */; };
 		5F052A2260DF8BAECCBCF5F8 /* VideoPoster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D1D3DDA1B3F97766D09248E /* VideoPoster.swift */; };
 		5F5227F69D0A07D685DE1506 /* PanelDisplayLayoutActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B12FF2DD08710881462D90C /* PanelDisplayLayoutActionsTests.swift */; };
-		5F6DA091DF3FBB65CBDA6B5F /* TelemetryClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCF9272BF9F3B7A8DD07065D /* TelemetryClientTests.swift */; };
 		5F8E3B8BDAA9E7A536C71AB2 /* ProcessFootprint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81483378A5FBDAFC5A0134A4 /* ProcessFootprint.swift */; };
 		5F9DC1035F55735CC9AAF8B6 /* DesktopSpacePosterCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9284024E9F7CF6745FD3EA2 /* DesktopSpacePosterCache.swift */; };
 		5FBE0D64AB308BB81653A25C /* InstalledBrowserModel+Sweep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55248D80C15F6D1C64FBBC96 /* InstalledBrowserModel+Sweep.swift */; };
@@ -1036,7 +1035,6 @@
 		BD05658AE21B714CD6E1CCE5 /* LibrarySort.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77C6B1008AE4791F00C7443D /* LibrarySort.swift */; };
 		BD9D87CADCEC2D8572D69763 /* SyncFolderPullSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A0DC01B2F6A88C498C03A85 /* SyncFolderPullSheet.swift */; };
 		BDADDB497B067424D862AB3B /* DesktopActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014984F199338E123F3F66F1 /* DesktopActionsTests.swift */; };
-		BDC2B49F1048DBC05ADA3F6B /* TelemetryActiveCount.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCCB2A74EA7A00F632D3B2C1 /* TelemetryActiveCount.swift */; };
 		BDDB65E3AD5234BD55D7572B /* InspectorOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8110FCE9DE642E6F79F11D25 /* InspectorOptions.swift */; };
 		BE59C037CAC96F0EA1D1DE92 /* ActivationPolicyRuleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30529D5F1D55C9B44FA7D31A /* ActivationPolicyRuleTests.swift */; };
 		BE5EE4CAD276FC474A6140AA /* PanelAutomationActionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44AC1CE6D55896F0DE18E15 /* PanelAutomationActionsTests.swift */; };
@@ -1374,7 +1372,6 @@
 		F6737CE42411BA12F9CD4621 /* WallpaperDisplayLayoutStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458581908CBD73097E36CA8B /* WallpaperDisplayLayoutStore.swift */; };
 		F689A732267B3602FB40E953 /* OriginalFallbacks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BBE53C5ADEE4321BA0DB0AB /* OriginalFallbacks.swift */; };
 		F69C35262E531829E1CB1ED0 /* WebWallpaperLocalRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D8684C67CC5B1EC8B88E0FB /* WebWallpaperLocalRequestTests.swift */; };
-		F6A863A380082E6F43CB0482 /* TelemetryActiveCountTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF1D9D87ECB9FCB93CFC8A2 /* TelemetryActiveCountTests.swift */; };
 		F6A9A66AD336D6EB7748E0E1 /* TestBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 995DB56AF37EDD627FD006A5 /* TestBundle.swift */; };
 		F6D3C72EA3D6985E71DF42FE /* LinkedFolderPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3DDFB67B2C964234E2E2102 /* LinkedFolderPlannerTests.swift */; };
 		F6E75261A1DD015DB9E3B5E6 /* DisplaysGroups.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95DF7C46BADBCE5DCF2E18F3 /* DisplaysGroups.swift */; };
@@ -1918,7 +1915,6 @@
 		4BE3EDF9E66D87E8A78D4DF7 /* PanelPropertyFilesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelPropertyFilesTests.swift; sourceTree = "<group>"; };
 		4C5A3E47EC5E105AE33D3E5C /* DisplayOptionsLoaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayOptionsLoaderTests.swift; sourceTree = "<group>"; };
 		4C79F4C2F6D23FFBD47E7739 /* PanelController+Downloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PanelController+Downloads.swift"; sourceTree = "<group>"; };
-		4CF1D9D87ECB9FCB93CFC8A2 /* TelemetryActiveCountTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryActiveCountTests.swift; sourceTree = "<group>"; };
 		4CF75497C2C65AB51E3C19DC /* mediaremote-adapter.pl */ = {isa = PBXFileReference; lastKnownFileType = text.script.perl; path = "mediaremote-adapter.pl"; sourceTree = "<group>"; };
 		4D3523D1D8EF338F3A8BE411 /* PanelLocale+Resource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PanelLocale+Resource.swift"; sourceTree = "<group>"; };
 		4D5246683D55B291CB61161D /* PanelStoreRevisions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelStoreRevisions.swift; sourceTree = "<group>"; };
@@ -2610,10 +2606,8 @@
 		CC4344BD6232FB44876EF7DB /* WallpaperSettingsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperSettingsProvider.swift; sourceTree = "<group>"; };
 		CC50ADA542C3FF638F6C84F9 /* NowPlayingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingState.swift; sourceTree = "<group>"; };
 		CC6681491A71C3D2B8106515 /* DiagnosticsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsBundle.swift; sourceTree = "<group>"; };
-		CCCB2A74EA7A00F632D3B2C1 /* TelemetryActiveCount.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryActiveCount.swift; sourceTree = "<group>"; };
 		CCD3F04E279F8FF6B9983118 /* PanelShellTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelShellTests.swift; sourceTree = "<group>"; };
 		CCDCA96F1E6DB1AD49C23FA8 /* ActivationLogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivationLogTests.swift; sourceTree = "<group>"; };
-		CCF9272BF9F3B7A8DD07065D /* TelemetryClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryClientTests.swift; sourceTree = "<group>"; };
 		CDAED166C78BE63A27A55067 /* SceneStorageKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneStorageKey.swift; sourceTree = "<group>"; };
 		CDF15C45B6407B51620CD928 /* AdapterSystemMediaProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdapterSystemMediaProviderTests.swift; sourceTree = "<group>"; };
 		CE227206249172F51CB0770D /* SetupPackModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupPackModels.swift; sourceTree = "<group>"; };
@@ -3117,7 +3111,6 @@
 		1E8BC9AC0A4B4CFF4E7A8CDC /* Telemetry */ = {
 			isa = PBXGroup;
 			children = (
-				CCCB2A74EA7A00F632D3B2C1 /* TelemetryActiveCount.swift */,
 				8AB1904D7776F4DB511FA488 /* TelemetryClient.swift */,
 				3C8974F216D6D53EF2E8A833 /* TelemetryEnvironment.swift */,
 				AD4605658F48904A0C3B50A2 /* TelemetryPreferences.swift */,
@@ -3546,8 +3539,6 @@
 		5C9DE632FC3DEA16F10E3BE9 /* Telemetry */ = {
 			isa = PBXGroup;
 			children = (
-				4CF1D9D87ECB9FCB93CFC8A2 /* TelemetryActiveCountTests.swift */,
-				CCF9272BF9F3B7A8DD07065D /* TelemetryClientTests.swift */,
 				D1CB217212F15B65F813BB92 /* TelemetryEnvironmentTests.swift */,
 				06EA66AE32BD57C9D490D873 /* TelemetrySamplerTests.swift */,
 				714AFA34F2A650F401261A7B /* TelemetryServiceTests.swift */,
@@ -5751,8 +5742,6 @@
 				F93EF90727E984D44A84DF86 /* SystemMediaTestSupport.swift in Sources */,
 				AFA9F426D330AA43EBEB3744 /* SystemWakeRevalidatorTests.swift in Sources */,
 				7C87D0DD5054B92F1598F912 /* SystemWallpaperStoreTests.swift in Sources */,
-				F6A863A380082E6F43CB0482 /* TelemetryActiveCountTests.swift in Sources */,
-				5F6DA091DF3FBB65CBDA6B5F /* TelemetryClientTests.swift in Sources */,
 				F84BEA6BC16D45FF4C617E7E /* TelemetryEnvironmentTests.swift in Sources */,
 				C5123C3526F807A83BAF6824 /* TelemetrySamplerTests.swift in Sources */,
 				306D00DDEBD3092EAF84A560 /* TelemetryServiceTests.swift in Sources */,
@@ -6497,7 +6486,6 @@
 				DA73965717AB88156B9C96C9 /* TagChip.swift in Sources */,
 				35D8BBC498D437FE22FCA0A1 /* TargetDisplayOption.swift in Sources */,
 				69302D9A1A29C87568D23818 /* TargetDisplayPicker.swift in Sources */,
-				BDC2B49F1048DBC05ADA3F6B /* TelemetryActiveCount.swift in Sources */,
 				E58973793F4CEAD582C045C2 /* TelemetryClient.swift in Sources */,
 				0C4CC7446E3FA04F44D0069B /* TelemetryEnvironment.swift in Sources */,
 				DA1D8B718D6188C1511C9800 /* TelemetryPreferences.swift in Sources */,
@@ -6799,7 +6787,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Renderer/Engine/src/Platform/Apple";
 				INFOPLIST_FILE = Extension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "WallpaperMachine Wallpapers";
+				INFOPLIST_KEY_CFBundleDisplayName = "LARPPAPER Wallpapers";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
@@ -6842,8 +6830,9 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = "app.wallpapermachine.wallpaper-extension";
-				PRODUCT_NAME = WallpaperMachineExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.wallpaper-extension";
+				PRODUCT_MODULE_NAME = WallpaperMachineExtension;
+				PRODUCT_NAME = LARPPAPERExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = Extension/WallpaperExtensionBridge.h;
@@ -6872,7 +6861,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine.MediaRemoteAdapter;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.MediaRemoteAdapter";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -6896,10 +6885,10 @@
 					"@loader_path/../Frameworks",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/App/Bridge/Generated/WallpaperBridgeFFI.modulemap -Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.tests";
 				SDKROOT = macosx;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/App/Bridge/Generated";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WallpaperMachine.app/Contents/MacOS/WallpaperMachine";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LARPPAPER.app/Contents/MacOS/LARPPAPER";
 			};
 			name = Release;
 		};
@@ -6925,7 +6914,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine.MediaRemoteAdapter;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.MediaRemoteAdapter";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -6943,7 +6932,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.uitests";
 				SDKROOT = macosx;
 				TEST_TARGET_NAME = WallpaperMachine;
 			};
@@ -7002,12 +6991,12 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/App/Bridge/Generated/WallpaperBridgeFFI.modulemap -Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine;
-				PRODUCT_NAME = WallpaperMachine;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper";
+				PRODUCT_MODULE_NAME = WallpaperMachine;
+				PRODUCT_NAME = LARPPAPER;
 				SDKROOT = macosx;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/App/Bridge/Generated";
 				SWIFT_OBJC_BRIDGING_HEADER = App/Bridge/WallpaperPreviewBridge.h;
-				WALLPAPER_MACHINE_UPDATE_FEED = "https://www.wallpapermachine.app/updates/appcast";
 			};
 			name = Release;
 		};
@@ -7064,8 +7053,9 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/App/Bridge/Generated/WallpaperBridgeFFI.modulemap -Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine;
-				PRODUCT_NAME = WallpaperMachine;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper";
+				PRODUCT_MODULE_NAME = WallpaperMachine;
+				PRODUCT_NAME = LARPPAPER;
 				SDKROOT = macosx;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/App/Bridge/Generated";
 				SWIFT_OBJC_BRIDGING_HEADER = App/Bridge/WallpaperPreviewBridge.h;
@@ -7083,7 +7073,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Renderer/Engine/src/Platform/Apple";
 				INFOPLIST_FILE = Extension/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "WallpaperMachine Wallpapers";
+				INFOPLIST_KEY_CFBundleDisplayName = "LARPPAPER Wallpapers";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
@@ -7126,8 +7116,9 @@
 					"-framework VideoToolbox",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = "app.wallpapermachine.wallpaper-extension";
-				PRODUCT_NAME = WallpaperMachineExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.wallpaper-extension";
+				PRODUCT_MODULE_NAME = WallpaperMachineExtension;
+				PRODUCT_NAME = LARPPAPERExtension;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = Extension/WallpaperExtensionBridge.h;
@@ -7151,10 +7142,10 @@
 					"@loader_path/../Frameworks",
 				);
 				OTHER_SWIFT_FLAGS = "-Xcc -fmodule-map-file=$(SRCROOT)/App/Bridge/Generated/WallpaperBridgeFFI.modulemap -Xcc -fmodule-map-file=$(SRCROOT)/Renderer/Media/Apple/WallpaperMedia.modulemap";
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.tests";
 				SDKROOT = macosx;
 				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/App/Bridge/Generated";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WallpaperMachine.app/Contents/MacOS/WallpaperMachine";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LARPPAPER.app/Contents/MacOS/LARPPAPER";
 			};
 			name = Debug;
 		};
@@ -7232,7 +7223,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = app.wallpapermachine.uitests;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.manuel-the-dev.larppaper.uitests";
 				SDKROOT = macosx;
 				TEST_TARGET_NAME = WallpaperMachine;
 			};

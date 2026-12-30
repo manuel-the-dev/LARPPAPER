@@ -3,7 +3,7 @@ import Foundation
 enum AppUpdateConfiguration {
     static let repositoryURL = URL(string: "https://github.com/WallpaperMachine/WallpaperMachine")!
     static let releasesURL = repositoryURL.appendingPathComponent("releases")
-    static let bundleIdentifier = "app.wallpapermachine"
+    static let bundleIdentifier = "io.github.manuel-the-dev.larppaper"
 
     /// Apple's Developer ID chain for the project's team (`anchor apple generic`, the Developer
     /// ID intermediate and leaf markers, team DT6YQU64FF): what releases are signed and

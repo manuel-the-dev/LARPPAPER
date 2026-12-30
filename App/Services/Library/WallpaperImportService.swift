@@ -137,9 +137,9 @@ actor WallpaperImportService {
     nonisolated private static func projectID(named name: String, manifestAt folder: URL) -> String {
         workshopID(name) ?? inferredWorkshopID(in: readManifest(at: folder)) ?? name
     }
-    nonisolated static let stagingPrefix = ".WallpaperMachine-import-"
+    nonisolated static let stagingPrefix = ".LARPPAPER-import-"
     nonisolated static let stagingOwnerName = ".owner"
-    nonisolated private static let stagingOwnerMarker = Data("WallpaperMachine local import v1\n".utf8)
+    nonisolated private static let stagingOwnerMarker = Data("LARPPAPER local import v1\n".utf8)
 
     private let listDirectory: @Sendable (URL) throws -> [URL]
     private let downscale: @Sendable (Data, Int) throws -> Data
@@ -245,7 +245,7 @@ actor WallpaperImportService {
         try linked?.verifySource(candidate)
         let resolved = candidate.resolvingSymlinksInPath().standardizedFileURL
         guard !isWithin(resolved, library), !isWithin(library, resolved) else {
-            throw ImportError(message: String(localized: "Choose a source outside WallpaperMachine’s managed library."))
+            throw ImportError(message: String(localized: "Choose a source outside LARPPAPER’s managed library."))
         }
 
         let mode = try downloadMetadata(at: candidate).st_mode & S_IFMT

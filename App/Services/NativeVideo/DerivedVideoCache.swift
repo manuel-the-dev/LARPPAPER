@@ -38,7 +38,7 @@ final class DerivedVideoCache: @unchecked Sendable {
     /// Posted on the default center, with the cache as the object, when a full copy was finished or
     /// failed and when held copies were let go or unused ones removed. Posted from whatever thread
     /// did it.
-    static let copiesChanged = Notification.Name("WallpaperMachine.DerivedVideoCache.copiesChanged")
+    static let copiesChanged = Notification.Name("LARPPAPER.DerivedVideoCache.copiesChanged")
 
     enum Failure: Error, Equatable, LocalizedError {
         /// The file or the cache could not be read or written. Says nothing about the format.

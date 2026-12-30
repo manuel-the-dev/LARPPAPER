@@ -191,7 +191,7 @@ private final class CoreAudioProcessSource: ProcessAudioSource, @unchecked Senda
         }
     }
 
-    private let queue = DispatchQueue(label: "app.wallpapermachine.process-audio", qos: .utility)
+    private let queue = DispatchQueue(label: "io.github.manuel-the-dev.larppaper.process-audio", qos: .utility)
     private let lock = NSLock()
     private var changeHandler: (@MainActor () -> Void)?
     private var cached: [ProcessAudioSample] = []

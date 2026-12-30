@@ -316,8 +316,10 @@ final class SettingsControlsRenderTests: PanelTestCase {
         let requiredTitles = [
           "Show in Finder", "Move…", "Clear…", "Clear history",
           "Scan library…", "Export…", "Import…", "Choose folder…",
-          "Push now", "Pull & Review…", "Choose backup…", "What is sent",
+          "Push now", "Pull & Review…", "Choose backup…",
         ]
+        XCTAssertFalse(
+          buttons.contains { $0.text == "What is sent" }, "LARPPAPER bietet keine Telemetrie an")
         for title in requiredTitles {
           let matches = buttons.filter { $0.text == title }
           XCTAssertFalse(matches.isEmpty, "Missing Storage button '\(title)'")

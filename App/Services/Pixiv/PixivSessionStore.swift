@@ -12,14 +12,14 @@ protocol PixivSessionStoring: Sendable {
 /// The session as a generic password in the user's login keychain (`KeychainGenericPassword`
 /// says when macOS asks before handing it over).
 struct KeychainPixivSessionStore: PixivSessionStoring {
-    static let service = "app.wallpapermachine.pixiv"
+    static let service = "io.github.manuel-the-dev.larppaper.pixiv"
     static let account = "session"
 
     private let item: KeychainGenericPassword
 
     init(calls: any KeychainItemCalls = SystemKeychain()) {
         item = KeychainGenericPassword(
-            service: Self.service, account: Self.account, label: "WallpaperMachine pixiv sign-in", calls: calls)
+            service: Self.service, account: Self.account, label: "LARPPAPER pixiv sign-in", calls: calls)
     }
 
     func load() -> String? {

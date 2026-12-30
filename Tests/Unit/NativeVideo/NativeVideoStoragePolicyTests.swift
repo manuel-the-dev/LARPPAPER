@@ -58,7 +58,7 @@ final class NativeVideoStoragePolicyTests: XCTestCase {
 
     func testAFileThatCannotBeReadHasNoFactsAndIsTreatedAsSlow() {
         let missing = FileManager.default.temporaryDirectory
-            .appendingPathComponent("WallpaperMachine-missing-\(UUID().uuidString)/clip.mp4")
+            .appendingPathComponent("LARPPAPER-missing-\(UUID().uuidString)/clip.mp4")
 
         let facts = NativeVideoStoragePolicy.facts(of: missing)
 
@@ -68,7 +68,7 @@ final class NativeVideoStoragePolicyTests: XCTestCase {
 
     func testAnOrdinaryLocalFileIsNotDatalessAndHasReadableFlags() throws {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("WallpaperMachine-storage-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("LARPPAPER-storage-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         addTeardownBlock { try? FileManager.default.removeItem(at: directory) }
         let file = directory.appendingPathComponent("clip.mp4")

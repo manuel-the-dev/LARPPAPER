@@ -43,7 +43,7 @@ extension PanelController {
   /// **Share WallpaperMachine…** in Settings › About.
   var appShare: SharePayload {
     SharePayload(
-      url: websiteURL, subject: "WallpaperMachine",
+      url: websiteURL, subject: "LARPPAPER",
       message: L("Wallpaper Engine wallpapers, now on macOS."))
   }
 

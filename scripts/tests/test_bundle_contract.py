@@ -33,14 +33,14 @@ GET_TASK_ALLOW = "com.apple.security.get-task-allow"
 # Stands in for Packaging/WallpaperMachine.entitlements.
 HOST_ENTITLEMENTS = {APPLE_EVENTS: True, "com.apple.security.device.audio-input": True}
 HOST_INFO = {
-    "CFBundleIdentifier": "app.wallpapermachine",
+    "CFBundleIdentifier": "io.github.manuel-the-dev.larppaper",
     "LSMinimumSystemVersion": "15.0",
     "NSAppleEventsUsageDescription": "Asks Music what is playing.",
     "NSAudioCaptureUsageDescription": "Captures system audio on request.",
-    "CFBundleURLTypes": [{"CFBundleURLName": "app.wallpapermachine.automation", "CFBundleURLSchemes": ["wallpapermachine"]}],
+    "CFBundleURLTypes": [{"CFBundleURLName": "io.github.manuel-the-dev.larppaper.automation", "CFBundleURLSchemes": ["larppaper"]}],
 }
 EXTENSION_INFO = {
-    "CFBundleIdentifier": "app.wallpapermachine.wallpaper-extension",
+    "CFBundleIdentifier": "io.github.manuel-the-dev.larppaper.wallpaper-extension",
     "EXAppExtensionAttributes": {"EXExtensionPointIdentifier": "com.apple.wallpaper"},
 }
 AD_HOC = Signature(adhoc=True, team=None)
@@ -157,18 +157,18 @@ class SyntheticBundleTests(unittest.TestCase):
         self.assertOneError("com.apple.wallpaper")
 
     def test_an_extension_with_another_identifier_fails(self):
-        self.extension_info["CFBundleIdentifier"] = "app.wallpapermachine.other"
-        self.assertOneError("app.wallpapermachine.wallpaper-extension")
+        self.extension_info["CFBundleIdentifier"] = "io.github.manuel-the-dev.larppaper.other"
+        self.assertOneError("io.github.manuel-the-dev.larppaper.wallpaper-extension")
 
     # --- the host's Info.plist ----------------------------------------------------
 
     def test_a_missing_url_scheme_fails(self):
         self.host_info["CFBundleURLTypes"] = [{"CFBundleURLSchemes": ["other"]}]
-        self.assertOneError("wallpapermachine://")
+        self.assertOneError("larppaper://")
 
     def test_an_absent_url_type_list_fails(self):
         del self.host_info["CFBundleURLTypes"]
-        self.assertOneError("wallpapermachine://")
+        self.assertOneError("larppaper://")
 
     def test_a_missing_usage_string_fails(self):
         del self.host_info["NSAudioCaptureUsageDescription"]
@@ -193,7 +193,7 @@ class SyntheticBundleTests(unittest.TestCase):
 
     def test_a_host_with_another_identifier_fails(self):
         self.host_info["CFBundleIdentifier"] = "app.example.other"
-        self.assertOneError("app.wallpapermachine")
+        self.assertOneError("io.github.manuel-the-dev.larppaper")
 
     def test_a_sandboxed_host_fails(self):
         self.entitlements[self.app][SANDBOX] = True
@@ -281,7 +281,7 @@ class SyntheticBundleTests(unittest.TestCase):
         self.write()
         with self.assertRaises(bundle_contract.BundleContractError) as raised:
             bundle_contract.verify_bundle(self.app, **self.readers())
-        for fragment in ("NSAudioCaptureUsageDescription", SANDBOX, "wallpapermachine://"):
+        for fragment in ("NSAudioCaptureUsageDescription", SANDBOX, "larppaper://"):
             self.assertIn(fragment, str(raised.exception))
 
     # --- signing teams ------------------------------------------------------------

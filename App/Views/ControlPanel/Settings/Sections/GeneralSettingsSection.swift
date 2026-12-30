@@ -31,7 +31,7 @@ struct GeneralSettingsSection: View {
     id: "general.show-menu-bar-icon", section: .general, group: interface,
     title: "Show menu bar icon",
     note:
-      "When this is off, WallpaperMachine keeps running in the background. Open the app from Applications or Spotlight to show the Control Panel.",
+      "When this is off, LARPPAPER keeps running in the background. Open the app from Applications or Spotlight to show the Control Panel.",
     keywords: ["Hide menu bar icon", "Menu bar"])
   static let statusItemClick = SettingsItem(
     id: "general.status-item-click", section: .general, group: interface,
@@ -49,7 +49,7 @@ struct GeneralSettingsSection: View {
     id: "general.launch-at-login", section: .general, group: startup, title: "Launch at login",
     keywords: [
       "Move the app to Applications to enable.",
-      "Allow WallpaperMachine in System Settings → General → Login Items to launch it at login.",
+      "Allow LARPPAPER in System Settings → General → Login Items to launch it at login.",
       "Open Login Items…",
     ])
   static let hideAfterApplying = SettingsItem(

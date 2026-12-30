@@ -19,7 +19,7 @@ enum CrashReportIndex {
     }
 
     /// The reports of one app are named after its process.
-    static let processPrefix = "WallpaperMachine"
+    static let processPrefix = "LARPPAPER"
 
     /// Reports read at most, newest first. A crash loop leaves many.
     static let candidateLimit = 8

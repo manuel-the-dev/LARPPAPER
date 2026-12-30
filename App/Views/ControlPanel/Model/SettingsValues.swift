@@ -46,7 +46,7 @@ struct LaunchAtLoginState: Equatable, Sendable {
     if !isAvailable { return L("Move the app to Applications to enable.") }
     if needsApproval {
       return L(
-        "Allow WallpaperMachine in System Settings → General → Login Items to launch it at login.")
+        "Allow LARPPAPER in System Settings → General → Login Items to launch it at login.")
     }
     return nil
   }

@@ -565,7 +565,7 @@ struct TogglePresentationModeIntent: AppIntent {
 }
 
 struct OpenControlPanelIntent: AppIntent {
-    static let title: LocalizedStringResource = "Open WallpaperMachine"
+    static let title: LocalizedStringResource = "Open LARPPAPER"
     static let description: IntentDescription? = IntentDescription("Opens the control panel.")
     static let openAppWhenRun = true
 

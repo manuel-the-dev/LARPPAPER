@@ -244,7 +244,7 @@ def main():
     run(["xcodebuild", "-project", XCODEPROJ.name, "-scheme", "WallpaperMachine", "-configuration", args.configuration, "-derivedDataPath", BUILD, *options, "build", *settings], env=env, stage=f"xcodebuild-{args.configuration}")
     if compiled_icon:
         install_app_icon(app_bundle(args.configuration), compiled_icon)
-    print(f"{MARK.ok} Built {PRODUCTS / args.configuration / 'WallpaperMachine.app'}")
+    print(f"{MARK.ok} Built {PRODUCTS / args.configuration / 'LARPPAPER.app'}")
 
 
 if __name__ == "__main__":

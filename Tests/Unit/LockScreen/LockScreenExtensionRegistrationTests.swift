@@ -15,12 +15,12 @@ final class LockScreenExtensionRegistrationTests: XCTestCase {
     try FileManager.default.removeItem(at: root)
   }
 
-  private func makeApp(_ name: String, identifier: String = "app.wallpapermachine") throws -> URL {
+  private func makeApp(_ name: String, identifier: String = "io.github.manuel-the-dev.larppaper") throws -> URL {
     let app = root.appendingPathComponent(name + ".app")
     let ext = app.appendingPathComponent(LockScreenExtensionRegistration.extensionPath)
     for (bundle, id, executable) in [
-      (app, identifier, "WallpaperMachine"),
-      (ext, LockScreenConfiguration.extensionIdentifier, "WallpaperMachineExtension"),
+      (app, identifier, "LARPPAPER"),
+      (ext, LockScreenConfiguration.extensionIdentifier, "LARPPAPERExtension"),
     ] {
       let contents = bundle.appendingPathComponent("Contents")
       let binary = contents.appendingPathComponent("MacOS/" + executable)
@@ -72,8 +72,8 @@ final class LockScreenExtensionRegistrationTests: XCTestCase {
   }
 
   func testOtherCopiesAreUnregisteredButTheirBundlesStayIntact() async throws {
-    let app = try makeApp("Release/WallpaperMachine")
-    let old = try makeApp("work tree/调试 (copy)/WallpaperMachine")
+    let app = try makeApp("Release/LARPPAPER")
+    let old = try makeApp("work tree/调试 (copy)/LARPPAPER")
     let gone = root.appendingPathComponent("Removed.app/" + LockScreenExtensionRegistration.extensionPath)
     let intended = app.appendingPathComponent(LockScreenExtensionRegistration.extensionPath)
     let duplicate = old.appendingPathComponent(LockScreenExtensionRegistration.extensionPath)
@@ -87,7 +87,7 @@ final class LockScreenExtensionRegistrationTests: XCTestCase {
       Set([duplicate.path, gone.path]))
     XCTAssertEqual(mutations.filter { $0.arguments.first == "-u" }.map(\.arguments), [["-u", old.path]])
     XCTAssertTrue(FileManager.default.fileExists(atPath: old.appendingPathComponent("Contents/Info.plist").path))
-    XCTAssertTrue(FileManager.default.fileExists(atPath: duplicate.appendingPathComponent("Contents/MacOS/WallpaperMachineExtension").path))
+    XCTAssertTrue(FileManager.default.fileExists(atPath: duplicate.appendingPathComponent("Contents/MacOS/LARPPAPERExtension").path))
     XCTAssertEqual(state.commands.last?.arguments.first, "-m", "Re-query the registry before claiming success")
   }
 
@@ -254,7 +254,7 @@ final class LockScreenExtensionRegistrationTests: XCTestCase {
   }
 
   func testDiscoveryParsesVersionsFlagsSpacesAndUnicodeWithoutDroppingCopies() throws {
-    let paths = ["/Applications/WallpaperMachine.app", "/a b/调试 (new).app"].map {
+    let paths = ["/Applications/LARPPAPER.app", "/a b/调试 (new).app"].map {
       URL(fileURLWithPath: $0 + "/" + LockScreenExtensionRegistration.extensionPath)
     }
     let output = Registry.output(paths).replacingOccurrences(of: "     app.", with: "=    app.")

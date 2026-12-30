@@ -23,7 +23,7 @@ actor PixivWallpaperPackager {
         }
     }
 
-    static let stagingPrefix = ".WallpaperMachine-pixiv-"
+    static let stagingPrefix = ".LARPPAPER-pixiv-"
     static let imageName = "illustration"
     /// Words that already mean something to Installed's filters and must not arrive as tags.
     static let reservedTags: Set<String> = [

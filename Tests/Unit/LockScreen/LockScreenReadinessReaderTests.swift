@@ -6,7 +6,7 @@ import XCTest
 /// failures reported, and an activation's first frames.
 final class LockScreenReadinessReaderTests: XCTestCase {
   private let expected = URL(
-    fileURLWithPath: "/Applications/WallpaperMachine.app/Contents/Extensions/WallpaperMachineExtension.appex")
+    fileURLWithPath: "/Applications/LARPPAPER.app/Contents/Extensions/LARPPAPERExtension.appex")
   private var exchange: URL!
 
   override func setUpWithError() throws {
@@ -95,7 +95,7 @@ final class LockScreenReadinessReaderTests: XCTestCase {
   func testAWaitPastItsEndSaysWhyNoFrameCame() async throws {
     let configuration = LockScreenConfiguration(revision: "r", scenes: [scene(1)])
     let past = Date(timeIntervalSinceNow: -1)
-    let other = URL(fileURLWithPath: "/Volumes/Other/WallpaperMachine.app/Contents/Extensions/WallpaperMachineExtension.appex")
+    let other = URL(fileURLWithPath: "/Volumes/Other/LARPPAPER.app/Contents/Extensions/LARPPAPERExtension.appex")
     do {
       _ = try await reader().awaitFrames(configuration, until: past, retiring: [])
       XCTFail("a wait past its end returned")

@@ -115,11 +115,11 @@ struct StorageMoveService: Sendable {
             targetRoot = folder.appendingPathComponent(StorageLocation.folderName, isDirectory: true)
             guard !Self.contains(targetRoot, in: Self.canonical(support)), !Self.contains(targetRoot, in: Self.canonical(source)),
                   !Self.contains(Self.canonical(source), in: targetRoot) else {
-                throw StorageMoveError(String(localized: "Choose a folder outside WallpaperMachine’s own folders."))
+                throw StorageMoveError(String(localized: "Choose a folder outside LARPPAPER’s own folders."))
             }
             if try Self.directory(at: targetRoot) != nil {
                 guard Self.isEmptyDirectory(targetRoot, allowing: [StorageLocation.markerName, Self.stagingName]) else {
-                    throw StorageMoveError(String(localized: "“\(folder.path)” already has a folder named WallpaperMachine. Choose another folder, or move that one away first."))
+                    throw StorageMoveError(String(localized: "“\(folder.path)” already has a folder named LARPPAPER. Choose another folder, or move that one away first."))
                 }
             }
             try checkVolume(of: folder)
@@ -134,7 +134,7 @@ struct StorageMoveService: Sendable {
             for item in StorageLocation.movedItems {
                 let existing = support.appendingPathComponent(item)
                 guard !FileManager.default.fileExists(atPath: existing.path) || Self.isEmptyDirectory(existing) else {
-                    throw StorageMoveError(String(localized: "WallpaperMachine’s folder on this Mac already holds “\(item)”. Move it away, then try again."))
+                    throw StorageMoveError(String(localized: "LARPPAPER’s folder on this Mac already holds “\(item)”. Move it away, then try again."))
                 }
             }
         }
@@ -167,7 +167,7 @@ struct StorageMoveService: Sendable {
             throw StorageMoveError(String(localized: "Choose a folder on a disk connected to this Mac, not a network share."))
         }
         guard !volume.isReadOnly, FileManager.default.isWritableFile(atPath: folder.path) else {
-            throw StorageMoveError(String(localized: "WallpaperMachine cannot write to this folder. Choose another one."))
+            throw StorageMoveError(String(localized: "LARPPAPER cannot write to this folder. Choose another one."))
         }
         guard volume.supportsExclusiveRenaming, volume.supportsHardLinks else {
             throw StorageMoveError(String(localized: "This disk’s format cannot hold the wallpaper library. Use a disk formatted as APFS or Mac OS Extended."))
@@ -181,7 +181,7 @@ struct StorageMoveService: Sendable {
     private func requireNoInterruptedRestore() throws {
         let transaction = support.appendingPathComponent(WallpaperBackupService.transactionDirectoryName)
         guard !FileManager.default.fileExists(atPath: transaction.path) else {
-            throw StorageMoveError(String(localized: "A backup restore that did not finish is put right the next time you open WallpaperMachine. Move the library after that."))
+            throw StorageMoveError(String(localized: "A backup restore that did not finish is put right the next time you open LARPPAPER. Move the library after that."))
         }
     }
 

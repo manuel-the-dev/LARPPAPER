@@ -2,7 +2,7 @@ import AppKit
 import Combine
 import SwiftUI
 
-/// What the panel shows. The native menu commands, the status item and `wallpapermachine://open`
+/// What the panel shows. The native menu commands, the status item and `larppaper://open`
 /// links write it through `ControlPanelNavigation`, and the tabs write it back.
 enum SidebarSelection: String {
   case wallpaper, playlists, workshop, pixiv, settings

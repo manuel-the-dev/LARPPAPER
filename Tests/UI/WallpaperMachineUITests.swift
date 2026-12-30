@@ -15,10 +15,10 @@ final class WallpaperMachineUITests: XCTestCase {
 
   override func setUpWithError() throws {
     continueAfterFailure = false
-    app = XCUIApplication(bundleIdentifier: "app.wallpapermachine")
+    app = XCUIApplication(bundleIdentifier: "io.github.manuel-the-dev.larppaper")
     let identifier = UUID().uuidString
-    let root = FileManager.default.temporaryDirectory.appendingPathComponent("WallpaperMachine-ui-\(identifier)")
-    let suite = "app.wallpapermachine.tests.ui.\(identifier)"
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent("LARPPAPER-ui-\(identifier)")
+    let suite = "io.github.manuel-the-dev.larppaper.tests.ui.\(identifier)"
     let application = app!
     // Register before any throwing setup, and terminate before removing data so
     // a late preferences flush cannot recreate the test domain after cleanup.
@@ -153,7 +153,7 @@ final class WallpaperMachineUITests: XCTestCase {
     // Empty native windows can be absent from the accessibility tree. Ignore
     // the menu bar and desktop wallpaper windows in the WindowServer check.
     let pid = NSRunningApplication.runningApplications(
-      withBundleIdentifier: "app.wallpapermachine"
+      withBundleIdentifier: "io.github.manuel-the-dev.larppaper"
     )
     .max { ($0.launchDate ?? .distantPast) < ($1.launchDate ?? .distantPast) }?.processIdentifier
     XCTAssertNotNil(pid)

@@ -2,13 +2,13 @@
   "fill-specializations": [
     {
       "value": {
-        "solid": "srgb:1,1,1,1"
+        "solid": "srgb:0.85,0.22,0.12,1"
       }
     },
     {
       "appearance": "dark",
       "value": {
-        "solid": "srgb:0,0,0,1"
+        "solid": "srgb:0.08,0.08,0.08,1"
       }
     }
   ],
@@ -16,24 +16,19 @@
     {
       "layers": [
         {
-          "image-name": "screen.svg",
-          "name": "Wallpaper",
-          "glass": false
-        },
-        {
-          "image-name": "mark.svg",
-          "name": "Frame and gear",
+          "image-name": "larppaper.svg",
+          "name": "LARPPAPER",
           "glass": false,
           "fill-specializations": [
             {
               "value": {
-                "solid": "srgb:0,0,0,1"
+                "solid": "srgb:0.97,0.95,0.92,1"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "srgb:1,1,1,1"
+                "solid": "srgb:0.97,0.95,0.92,1"
               }
             }
           ]

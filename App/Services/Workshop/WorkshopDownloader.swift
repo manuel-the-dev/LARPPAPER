@@ -171,7 +171,7 @@ final class WorkshopDownloader: SteamCMDDownloadActivity {
     /// a run that did not fail.
     @ObservationIgnored private(set) var failureOutput: String?
     @ObservationIgnored private var outputBuffer = [UInt8]()
-    nonisolated static let stagingPrefix = ".WallpaperMachine-workshop-"
+    nonisolated static let stagingPrefix = ".LARPPAPER-workshop-"
     nonisolated private static let ownerName = "owner"
     /// How long a run may go without output or transfer progress before it is stopped.
     @ObservationIgnored private let inactivityTimeout: TimeInterval
@@ -915,7 +915,7 @@ final class WorkshopDownloader: SteamCMDDownloadActivity {
         var master: Int32 = -1
         var slave: Int32 = -1
         guard openpty(&master, &slave, nil, nil, nil) == 0 else {
-            throw WorkshopFailure(message: String(localized: "Could not create a private terminal for SteamCMD. Restart WallpaperMachine and retry."))
+            throw WorkshopFailure(message: String(localized: "Could not create a private terminal for SteamCMD. Restart LARPPAPER and retry."))
         }
         var settings = termios()
         if tcgetattr(slave, &settings) == 0 {
@@ -926,7 +926,7 @@ final class WorkshopDownloader: SteamCMDDownloadActivity {
         guard flags >= 0, fcntl(master, F_SETFL, flags | O_NONBLOCK) != -1 else {
             close(master)
             close(slave)
-            throw WorkshopFailure(message: String(localized: "Could not read SteamCMD’s private terminal without blocking. Restart WallpaperMachine and retry."))
+            throw WorkshopFailure(message: String(localized: "Could not read SteamCMD’s private terminal without blocking. Restart LARPPAPER and retry."))
         }
 
         // The state of one pass starts from nothing.

@@ -11,7 +11,7 @@ struct StorageLocation: Codable, Equatable, Sendable {
     static let fileName = "StorageLocation.json"
     static let markerName = ".WallpaperMachineStorage"
     /// The folder created inside the one the user chooses.
-    static let folderName = "WallpaperMachine"
+    static let folderName = "LARPPAPER"
     /// What lives in the storage root and moves with it, relative to it. Settings, sign-ins,
     /// caches, the files chosen for wallpapers and the download queue stay in app support.
     static let movedItems = ["Library", "Downloads/Workshop", "Downloads/Pixiv"]
@@ -83,8 +83,8 @@ struct StorageUnavailableError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         guard let location else {
-            return String(localized: "WallpaperMachine could not read where your wallpaper library is kept.")
+            return String(localized: "LARPPAPER could not read where your wallpaper library is kept.")
         }
-        return String(localized: "Your wallpaper library is in “\(location.path)”, which is not available. Connect the drive that holds it: WallpaperMachine opens the library once it is connected. If it does not, quit and reopen WallpaperMachine. If the drive is connected, allow WallpaperMachine to use removable volumes in System Settings › Privacy & Security › Files and Folders.")
+        return String(localized: "Your wallpaper library is in “\(location.path)”, which is not available. Connect the drive that holds it: LARPPAPER opens the library once it is connected. If it does not, quit and reopen LARPPAPER. If the drive is connected, allow LARPPAPER to use removable volumes in System Settings › Privacy & Security › Files and Folders.")
     }
 }

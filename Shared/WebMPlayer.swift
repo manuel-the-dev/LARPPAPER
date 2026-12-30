@@ -210,7 +210,7 @@ final class WebMPlayer {
     file: WebMFile, withAudio: Bool, paused: Bool,
     loopRange: ClosedRange<Double>? = nil,
     recovery: NativeVideoRecoveryBudget.Policy = .init(),
-    feedQueue: DispatchQueue = DispatchQueue(label: "app.wallpapermachine.webm-feed", qos: .userInitiated),
+    feedQueue: DispatchQueue = DispatchQueue(label: "io.github.manuel-the-dev.larppaper.webm-feed", qos: .userInitiated),
     now: @escaping @MainActor () -> ContinuousClock.Instant = { .now },
     sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
     releasesSilentAudio: Bool = SilentVideoAudio.isReleased

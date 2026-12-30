@@ -44,7 +44,7 @@ final class TelemetryEnvironmentTests: XCTestCase {
     /// The fields `SecCodeCopySigningInformation` reports for a signature with these flags and certificates.
     private func signature(flags: SecCodeSignatureFlags, certificates: [SecCertificate]?) -> [String: Any] {
         var information: [String: Any] = [
-            kSecCodeInfoIdentifier as String: "app.wallpapermachine",
+            kSecCodeInfoIdentifier as String: "io.github.manuel-the-dev.larppaper",
             kSecCodeInfoFlags as String: NSNumber(value: flags.rawValue),
         ]
         information[kSecCodeInfoCertificates as String] = certificates

@@ -328,14 +328,14 @@ private struct ShortcutsLinksContent: View {
 
   /// The links, written out; an id stands for the id of a wallpaper, saved playlist, preset or layout.
   private static let links = [
-    "wallpapermachine://toggle", "wallpapermachine://play", "wallpapermachine://pause",
-    "wallpapermachine://mute", "wallpapermachine://unmute", "wallpapermachine://togglemute",
-    "wallpapermachine://next", "wallpapermachine://previous", "wallpapermachine://random",
-    "wallpapermachine://random?from=favorites", "wallpapermachine://random?collection=…",
-    "wallpapermachine://apply?id=…",
-    "wallpapermachine://apply?id=…&display=all", "wallpapermachine://playlist?id=…",
-    "wallpapermachine://preset?id=…", "wallpapermachine://layout?id=…",
-    "wallpapermachine://open?page=settings",
+    "larppaper://toggle", "larppaper://play", "larppaper://pause",
+    "larppaper://mute", "larppaper://unmute", "larppaper://togglemute",
+    "larppaper://next", "larppaper://previous", "larppaper://random",
+    "larppaper://random?from=favorites", "larppaper://random?collection=…",
+    "larppaper://apply?id=…",
+    "larppaper://apply?id=…&display=all", "larppaper://playlist?id=…",
+    "larppaper://preset?id=…", "larppaper://layout?id=…",
+    "larppaper://open?page=settings",
   ]
 
   var body: some View {

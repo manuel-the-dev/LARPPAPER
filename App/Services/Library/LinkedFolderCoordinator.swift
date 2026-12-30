@@ -541,7 +541,7 @@ final class LinkedFolderCoordinator {
         }
         for own in [library, support].map({ $0.resolvingSymlinksInPath().standardizedFileURL }) {
             if isWithin(folder, own) || isWithin(own, folder) {
-                throw WallpaperActionError(message: String(localized: "Choose a source outside WallpaperMachine’s managed library."))
+                throw WallpaperActionError(message: String(localized: "Choose a source outside LARPPAPER’s managed library."))
             }
         }
         guard let sourceRoot = LinkedFolderSourceIdentity.read(folder) else {

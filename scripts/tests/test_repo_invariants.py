@@ -71,7 +71,7 @@ ALLOWED_AGENT_PREFIXES = (
 )
 
 PRINT_CALL = re.compile(r"(?<![\w.])print\s*\(")
-HARDCODED_APP_SUPPORT = re.compile(r"Library/Application Support/WallpaperMachine")
+HARDCODED_APP_SUPPORT = re.compile(r"Library/Application Support/LARPPAPER")
 IMPORT_SWIFTUI = re.compile(r"^\s*import\s+SwiftUI\b", re.M)
 SWIFTUI_VIEW_CONFORMANCE = re.compile(r"\b(?:struct|class|enum)\s+\w+[^{]*:\s*[^{]*\bView\b")
 DESKTOP_ACTION_BYPASS = re.compile(

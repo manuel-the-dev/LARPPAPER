@@ -81,7 +81,7 @@ final class PanelStorageActionsTests: PanelTestCase {
       try FileManager.default.createDirectory(at: panel.dialogs.chosenURL!, withIntermediateDirectories: true)
       do {
         try await panel.controller.moveLibrary()
-        XCTFail("a folder inside WallpaperMachine's own is refused")
+        XCTFail("a folder inside LARPPAPER's own is refused")
       } catch is StorageMoveError {}
       XCTAssertTrue(panel.dialogs.confirmations.isEmpty)
       XCTAssertNil(panel.controller.libraryLocation.pending)

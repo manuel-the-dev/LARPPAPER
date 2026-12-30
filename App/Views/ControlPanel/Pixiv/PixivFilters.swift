@@ -141,7 +141,7 @@ private struct PixivAccountGroup: View {
         Text(
           account.isSigningIn
             ? "Finish signing in in the pixiv window."
-            : "Signing in shows works pixiv keeps for members, your bookmarks and following feed, and R-18 works if your account allows them. You sign in on pixiv’s own page; WallpaperMachine keeps only the session, in your keychain."
+            : "Signing in shows works pixiv keeps for members, your bookmarks and following feed, and R-18 works if your account allows them. You sign in on pixiv’s own page; LARPPAPER keeps only the session, in your keychain."
         )
         .font(.caption)
         .foregroundStyle(theme.surface.muted.color)

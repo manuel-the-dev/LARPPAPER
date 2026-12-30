@@ -62,12 +62,12 @@ final class DiagnosticsBundleTests: XCTestCase {
         let crashes = root.appendingPathComponent("crashes", isDirectory: true)
         try FileManager.default.createDirectory(at: crashes, withIntermediateDirectories: true)
         let age: TimeInterval = 14 * 24 * 60 * 60
-        try writeCrash("WallpaperMachine-new.ips", at: exportedAt.addingTimeInterval(-3600), body: "path /Users/alice/Library", in: crashes)
-        try writeCrash("WallpaperMachineExtension-older.ips", at: exportedAt.addingTimeInterval(-7200), body: "extension", in: crashes)
+        try writeCrash("LARPPAPER-new.ips", at: exportedAt.addingTimeInterval(-3600), body: "path /Users/alice/Library", in: crashes)
+        try writeCrash("LARPPAPERExtension-older.ips", at: exportedAt.addingTimeInterval(-7200), body: "extension", in: crashes)
         try writeCrash("OtherApp-new.ips", at: exportedAt.addingTimeInterval(-60), body: "other", in: crashes)
-        try writeCrash("WallpaperMachine-old.ips", at: exportedAt.addingTimeInterval(-(age + 60)), body: "stale", in: crashes)
-        try writeCrash("WallpaperMachine-future.ips", at: exportedAt.addingTimeInterval(3600), body: "future", in: crashes)
-        try writeCrash("WallpaperMachine.txt", at: exportedAt.addingTimeInterval(-60), body: "not ips", in: crashes)
+        try writeCrash("LARPPAPER-old.ips", at: exportedAt.addingTimeInterval(-(age + 60)), body: "stale", in: crashes)
+        try writeCrash("LARPPAPER-future.ips", at: exportedAt.addingTimeInterval(3600), body: "future", in: crashes)
+        try writeCrash("LARPPAPER.txt", at: exportedAt.addingTimeInterval(-60), body: "not ips", in: crashes)
 
         var limits = DiagnosticsBundle.Limits()
         limits.crashReports = 1
@@ -75,8 +75,8 @@ final class DiagnosticsBundleTests: XCTestCase {
         let logs = try makeLogs(["20260927-120000": ["0.log": "ok\n"]])
         let exported = try export(makeBundle(logs: logs, crashes: crashes, limits: limits))
         let includedCrashes = exported.report.included.filter { $0.hasPrefix("crash-reports/") }
-        XCTAssertEqual(includedCrashes, ["crash-reports/WallpaperMachine-new.ips"])
-        XCTAssertEqual(try text(exported, "crash-reports/WallpaperMachine-new.ips"), "path ~/Library")
+        XCTAssertEqual(includedCrashes, ["crash-reports/LARPPAPER-new.ips"])
+        XCTAssertEqual(try text(exported, "crash-reports/LARPPAPER-new.ips"), "path ~/Library")
         XCTAssertFalse(exported.report.missing.contains("no crash reports in the last 14 days"))
     }
 
@@ -84,7 +84,7 @@ final class DiagnosticsBundleTests: XCTestCase {
         let logs = try makeLogs(["20260927-120000": ["0.log": "ok\n"]])
         let crashes = root.appendingPathComponent("empty-crashes", isDirectory: true)
         try FileManager.default.createDirectory(at: crashes, withIntermediateDirectories: true)
-        try writeCrash("WallpaperMachine-old.ips", at: exportedAt.addingTimeInterval(-(15 * 24 * 60 * 60)), body: "stale", in: crashes)
+        try writeCrash("LARPPAPER-old.ips", at: exportedAt.addingTimeInterval(-(15 * 24 * 60 * 60)), body: "stale", in: crashes)
         let exported = try export(makeBundle(logs: logs, crashes: crashes))
         XCTAssertTrue(exported.report.missing.contains("no crash reports in the last 14 days"))
         XCTAssertFalse(exported.report.included.contains { $0.hasPrefix("crash-reports/") })
@@ -126,7 +126,7 @@ final class DiagnosticsBundleTests: XCTestCase {
         let body = """
             {"version":1,"build":"1.3.2 (45)","session":"9f3a6c0d2b81e475",\
             "strikes":{"3177024520":{"count":1,"last_at":1791800000,"display":7}},\
-            "in_flight":[],"note":"/Users/alice/Library/Application Support/WallpaperMachine"}
+            "in_flight":[],"note":"/Users/alice/Library/Application Support/LARPPAPER"}
             """
         try Data(body.utf8).write(to: journal)
 
@@ -135,7 +135,7 @@ final class DiagnosticsBundleTests: XCTestCase {
         XCTAssertFalse(exported.report.missing.contains { $0.hasPrefix("load-journal.json") })
 
         let written = try text(exported, "load-journal.json")
-        XCTAssertTrue(written.contains("~/Library/Application Support/WallpaperMachine"))
+        XCTAssertTrue(written.contains("~/Library/Application Support/LARPPAPER"))
         XCTAssertFalse(written.contains("alice"))
         let parsed = try JSONSerialization.jsonObject(with: Data(written.utf8)) as? [String: Any]
         let strikes = parsed?["strikes"] as? [String: [String: Any]]
@@ -193,9 +193,9 @@ final class DiagnosticsBundleTests: XCTestCase {
     private let diskWritesReport = """
         Date/Time:        2026-10-10 15:55:51.167 +0800
         OS Version:       macOS 27.0.1 (Build 26A434)
-        Command:          WallpaperMachine
-        Path:             /Users/alice/Applications/WallpaperMachine.app/Contents/MacOS/WallpaperMachine
-        Identifier:       app.wallpapermachine
+        Command:          LARPPAPER
+        Path:             /Users/alice/Applications/LARPPAPER.app/Contents/MacOS/LARPPAPER
+        Identifier:       io.github.manuel-the-dev.larppaper
         Beta Identifier:  00000000-1111-2222-3333-444444444444
         PID:              92566
 
@@ -213,15 +213,15 @@ final class DiagnosticsBundleTests: XCTestCase {
         let retired = try makeFolder("system-reports/Retired")
         let host = "Alices-MacBook-Pro"
 
-        try writeCrash("WallpaperMachine_2026-10-10-193707_\(host).diag", at: exportedAt.addingTimeInterval(-3600), body: diskWritesReport, in: system)
-        try writeCrash("WallpaperMachineExtension_2026-10-10-190000_\(host).cpu_resource.diag", at: exportedAt.addingTimeInterval(-7200), body: "extension cpu", in: system)
+        try writeCrash("LARPPAPER_2026-10-10-193707_\(host).diag", at: exportedAt.addingTimeInterval(-3600), body: diskWritesReport, in: system)
+        try writeCrash("LARPPAPERExtension_2026-10-10-190000_\(host).cpu_resource.diag", at: exportedAt.addingTimeInterval(-7200), body: "extension cpu", in: system)
         try writeCrash("Chrome_2026-10-10-190000_\(host).diag", at: exportedAt.addingTimeInterval(-60), body: "other process", in: system)
-        try writeCrash("WallpaperMachine_2026-09-01-000000_\(host).diag", at: exportedAt.addingTimeInterval(-(age + 60)), body: "stale", in: system)
-        try writeCrash("WallpaperMachine_2030-01-01-000000_\(host).diag", at: exportedAt.addingTimeInterval(3600), body: "future", in: system)
-        try writeCrash("WallpaperMachine_2026-10-10-200000_\(host).ips", at: exportedAt.addingTimeInterval(-60), body: "a crash, not a resource report", in: system)
-        try writeCrash("WallpaperMachine_2026-10-01-000000_\(host).diag", at: exportedAt.addingTimeInterval(-60), body: "retired", in: retired)
-        try writeCrash("WallpaperMachine_2026-10-10-180000_\(host).spin", at: exportedAt.addingTimeInterval(-10800), body: "spin /Users/alice/Library", in: user)
-        try writeCrash("WallpaperMachine_2026-10-10-170000_\(host).hang", at: exportedAt.addingTimeInterval(-14400), body: "hang", in: user)
+        try writeCrash("LARPPAPER_2026-09-01-000000_\(host).diag", at: exportedAt.addingTimeInterval(-(age + 60)), body: "stale", in: system)
+        try writeCrash("LARPPAPER_2030-01-01-000000_\(host).diag", at: exportedAt.addingTimeInterval(3600), body: "future", in: system)
+        try writeCrash("LARPPAPER_2026-10-10-200000_\(host).ips", at: exportedAt.addingTimeInterval(-60), body: "a crash, not a resource report", in: system)
+        try writeCrash("LARPPAPER_2026-10-01-000000_\(host).diag", at: exportedAt.addingTimeInterval(-60), body: "retired", in: retired)
+        try writeCrash("LARPPAPER_2026-10-10-180000_\(host).spin", at: exportedAt.addingTimeInterval(-10800), body: "spin /Users/alice/Library", in: user)
+        try writeCrash("LARPPAPER_2026-10-10-170000_\(host).hang", at: exportedAt.addingTimeInterval(-14400), body: "hang", in: user)
 
         var limits = DiagnosticsBundle.Limits()
         limits.resourceReports = 3
@@ -230,32 +230,32 @@ final class DiagnosticsBundleTests: XCTestCase {
 
         let reports = exported.report.included.filter { $0.hasPrefix("diagnostic-reports/") }
         XCTAssertEqual(Set(reports), [
-            "diagnostic-reports/WallpaperMachine_2026-10-10-193707.diag",
-            "diagnostic-reports/WallpaperMachineExtension_2026-10-10-190000.cpu_resource.diag",
-            "diagnostic-reports/WallpaperMachine_2026-10-10-180000.spin",
+            "diagnostic-reports/LARPPAPER_2026-10-10-193707.diag",
+            "diagnostic-reports/LARPPAPERExtension_2026-10-10-190000.cpu_resource.diag",
+            "diagnostic-reports/LARPPAPER_2026-10-10-180000.spin",
         ], "the three newest across both folders, without the host name in their names")
         XCTAssertEqual(reports.count, 3)
         XCTAssertFalse(exported.report.included.contains { $0.hasPrefix("crash-reports/") })
         XCTAssertFalse(exported.report.missing.contains { $0.contains("resource") }, "found reports are not noted as missing")
 
-        let disk = try text(exported, "diagnostic-reports/WallpaperMachine_2026-10-10-193707.diag")
+        let disk = try text(exported, "diagnostic-reports/LARPPAPER_2026-10-10-193707.diag")
         XCTAssertTrue(disk.contains("Event:            disk writes"), "the body is kept")
         XCTAssertTrue(disk.contains("Data.write(to:options:)"))
-        XCTAssertTrue(disk.contains("Path:             ~/Applications/WallpaperMachine.app"), "home paths become ~")
+        XCTAssertTrue(disk.contains("Path:             ~/Applications/LARPPAPER.app"), "home paths become ~")
         XCTAssertTrue(disk.contains("Beta Identifier:  <redacted>"))
         XCTAssertFalse(disk.contains("00000000-1111-2222-3333-444444444444"))
-        XCTAssertEqual(try text(exported, "diagnostic-reports/WallpaperMachine_2026-10-10-180000.spin"), "spin ~/Library")
+        XCTAssertEqual(try text(exported, "diagnostic-reports/LARPPAPER_2026-10-10-180000.spin"), "spin ~/Library")
 
         let readme = try text(exported, "README.txt")
-        XCTAssertTrue(readme.contains("diagnostic-reports/WallpaperMachine_2026-10-10-193707.diag"))
+        XCTAssertTrue(readme.contains("diagnostic-reports/LARPPAPER_2026-10-10-193707.diag"))
         XCTAssertFalse(readme.contains("Alices"), "the host name is not in the report")
     }
 
     func testReportsWithTheSameNameOnceTheHostIsDroppedDoNotOverwriteEachOther() throws {
         let user = try makeFolder("user-reports")
         let system = try makeFolder("system-reports")
-        try writeCrash("WallpaperMachine_2026-10-10-193707_Mac-A.diag", at: exportedAt.addingTimeInterval(-60), body: "from the system folder", in: system)
-        try writeCrash("WallpaperMachine_2026-10-10-193707_Mac-B.diag", at: exportedAt.addingTimeInterval(-120), body: "from the account folder", in: user)
+        try writeCrash("LARPPAPER_2026-10-10-193707_Mac-A.diag", at: exportedAt.addingTimeInterval(-60), body: "from the system folder", in: system)
+        try writeCrash("LARPPAPER_2026-10-10-193707_Mac-B.diag", at: exportedAt.addingTimeInterval(-120), body: "from the account folder", in: user)
 
         let logs = try makeLogs(["20260927-120000": ["0.log": "ok\n"]])
         let exported = try export(makeBundle(logs: logs, crashes: user, systemReports: system))
@@ -268,8 +268,8 @@ final class DiagnosticsBundleTests: XCTestCase {
 
     func testOversizedResourceReportKeepsItsTail() throws {
         let system = try makeFolder("system-reports")
-        try writeCrash("WallpaperMachine_2026-10-10-193707_host.diag", at: exportedAt.addingTimeInterval(-60), body: "AAAA\nBBBB\nCCCC\n", in: system)
-        try writeCrash("WallpaperMachine_2026-10-10-183707_host.diag", at: exportedAt.addingTimeInterval(-120), body: "small\n", in: system)
+        try writeCrash("LARPPAPER_2026-10-10-193707_host.diag", at: exportedAt.addingTimeInterval(-60), body: "AAAA\nBBBB\nCCCC\n", in: system)
+        try writeCrash("LARPPAPER_2026-10-10-183707_host.diag", at: exportedAt.addingTimeInterval(-120), body: "small\n", in: system)
 
         var limits = DiagnosticsBundle.Limits()
         limits.resourceReportBytes = 10
@@ -277,14 +277,14 @@ final class DiagnosticsBundleTests: XCTestCase {
         let exported = try export(makeBundle(logs: logs, systemReports: system, limits: limits))
 
         XCTAssertEqual(
-            try text(exported, "diagnostic-reports/WallpaperMachine_2026-10-10-193707.diag"),
+            try text(exported, "diagnostic-reports/LARPPAPER_2026-10-10-193707.diag"),
             "[truncated: first 5 bytes omitted]\nBBBB\nCCCC\n")
-        XCTAssertEqual(try text(exported, "diagnostic-reports/WallpaperMachine_2026-10-10-183707.diag"), "small\n", "a report under the limit is whole")
+        XCTAssertEqual(try text(exported, "diagnostic-reports/LARPPAPER_2026-10-10-183707.diag"), "small\n", "a report under the limit is whole")
     }
 
     func testUnreadableSystemFolderIsNotedWithoutFailingTheExport() throws {
         let user = try makeFolder("user-reports")
-        try writeCrash("WallpaperMachine_2026-10-10-180000_host.spin", at: exportedAt.addingTimeInterval(-60), body: "spin", in: user)
+        try writeCrash("LARPPAPER_2026-10-10-180000_host.spin", at: exportedAt.addingTimeInterval(-60), body: "spin", in: user)
         // A path that cannot be listed, as the folder is for an account outside _analyticsusers.
         let system = root.appendingPathComponent("not-a-folder")
         try Data("file".utf8).write(to: system)
@@ -294,7 +294,7 @@ final class DiagnosticsBundleTests: XCTestCase {
 
         let note = "macOS resource reports were not readable (the account may not be in the _analyticsusers group)"
         XCTAssertEqual(exported.report.missing.filter { $0.contains("resource") }, [note])
-        XCTAssertTrue(exported.report.included.contains("diagnostic-reports/WallpaperMachine_2026-10-10-180000.spin"), "what could be read is still exported")
+        XCTAssertTrue(exported.report.included.contains("diagnostic-reports/LARPPAPER_2026-10-10-180000.spin"), "what could be read is still exported")
         XCTAssertTrue(exported.report.included.contains("logs/20260927-120000/0.log"))
         XCTAssertTrue(exported.report.included.contains("environment.txt"))
         XCTAssertTrue(try text(exported, "README.txt").contains(note))
@@ -303,7 +303,7 @@ final class DiagnosticsBundleTests: XCTestCase {
     func testNoResourceReportsInEitherFolderIsNoted() throws {
         let user = try makeFolder("user-reports")
         let system = try makeFolder("system-reports")
-        try writeCrash("WallpaperMachine_2026-09-01-000000_host.diag", at: exportedAt.addingTimeInterval(-(15 * 24 * 60 * 60)), body: "stale", in: system)
+        try writeCrash("LARPPAPER_2026-09-01-000000_host.diag", at: exportedAt.addingTimeInterval(-(15 * 24 * 60 * 60)), body: "stale", in: system)
         let logs = try makeLogs(["20260927-120000": ["0.log": "ok\n"]])
 
         let readable = try export(makeBundle(logs: logs, crashes: user, systemReports: system))
@@ -327,20 +327,20 @@ final class DiagnosticsBundleTests: XCTestCase {
         let windowLines = DesktopWindowDiagnostics.lines([window], separateSpaces: true)
         let destination = root.appendingPathComponent("windows.zip")
         _ = try makeBundle(logs: try makeLogs(["20260927-120000": ["0.log": "ok\n"]])).export(
-            to: destination, environment: ["app /Users/alice/Applications/WallpaperMachine.app"] + windowLines,
+            to: destination, environment: ["app /Users/alice/Applications/LARPPAPER.app"] + windowLines,
             at: exportedAt)
         let environment = try String(
             contentsOf: try unzip(destination).appending(path: "environment.txt"), encoding: .utf8)
         XCTAssertEqual(
-            environment, (["app ~/Applications/WallpaperMachine.app"] + windowLines).joined(separator: "\n") + "\n")
+            environment, (["app ~/Applications/LARPPAPER.app"] + windowLines).joined(separator: "\n") + "\n")
         XCTAssertTrue(environment.contains("; state notOnActiveSpace\n"))
     }
 
     func testSuggestedFileNameUsesLocalPOSIXTime() {
         let name = DiagnosticsBundle.suggestedFileName(at: exportedAt)
-        XCTAssertTrue(name.hasPrefix("WallpaperMachine-diagnostics-"))
+        XCTAssertTrue(name.hasPrefix("LARPPAPER-diagnostics-"))
         XCTAssertTrue(name.hasSuffix(".zip"))
-        let stamp = name.dropFirst("WallpaperMachine-diagnostics-".count).dropLast(".zip".count)
+        let stamp = name.dropFirst("LARPPAPER-diagnostics-".count).dropLast(".zip".count)
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
@@ -359,7 +359,7 @@ final class DiagnosticsBundleTests: XCTestCase {
         XCTAssertEqual(sources.logsRoot.standardizedFileURL, logs.standardizedFileURL)
         XCTAssertEqual(
             sources.extensionLog.standardizedFileURL,
-            home.appending(path: "Library/Application Support/WallpaperMachine/LockScreenExchange/extension.log").standardizedFileURL)
+            home.appending(path: "Library/Application Support/LARPPAPER/LockScreenExchange/extension.log").standardizedFileURL)
         XCTAssertEqual(
             sources.crashReports.standardizedFileURL,
             home.appending(path: "Library/Logs/DiagnosticReports").standardizedFileURL)

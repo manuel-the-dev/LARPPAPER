@@ -22,7 +22,7 @@ struct WelcomePreferencesPage: View {
         launchAtLoginRow(shown: shown, login: login, locked: isCommitting)
         batteryRow(shown: shown, locked: isCommitting)
         keepWindowsRow(shown: shown, locked: isCommitting)
-        performanceDataRow(shown: shown)
+        if model.offersPerformanceData { performanceDataRow(shown: shown) }
         if controller.updater.isAvailable {
           WelcomePreferenceRow(
             symbol: "arrow.down.circle", color: .blue, title: Text("Check for updates automatically")

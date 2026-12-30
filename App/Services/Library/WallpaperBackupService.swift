@@ -83,7 +83,7 @@ struct WallpaperBackupService: Sendable {
             .appendingPathComponent(package.lastPathComponent)
         guard destination.pathExtension.lowercased() == Self.packageExtension,
               !contains(destination, in: supportRoot), !contains(destination, in: storageRoot) else {
-            throw WallpaperBackupFailure(message: String(localized: "Save the backup outside WallpaperMachine’s support folder with the .wmbackup extension."))
+            throw WallpaperBackupFailure(message: String(localized: "Save the backup outside LARPPAPER’s support folder with the .wmbackup extension."))
         }
         try validatePreferences(preferences.values)
         let temporary = destination.deletingLastPathComponent().appendingPathComponent(".wmbackup-export-\(UUID().uuidString)")
@@ -373,7 +373,7 @@ struct WallpaperBackupService: Sendable {
         decoder.dateDecodingStrategy = .iso8601
         let manifest: WallpaperBackupManifest
         do { manifest = try decoder.decode(WallpaperBackupManifest.self, from: data) }
-        catch { throw WallpaperBackupFailure(message: String(localized: "This is not a supported WallpaperMachine backup manifest.")) }
+        catch { throw WallpaperBackupFailure(message: String(localized: "This is not a supported LARPPAPER backup manifest.")) }
         guard manifest.version == WallpaperBackupManifest.version,
               manifest.createdAt.timeIntervalSince1970.isFinite,
               (manifest.sourceSupportAliases?.count ?? 0) <= 3,
@@ -430,7 +430,7 @@ struct WallpaperBackupService: Sendable {
 
     private func validatePreferences(_ values: [String: Data]) throws {
         guard Set(values.keys).isSubset(of: WallpaperBackupPreferences.allowedKeys) else {
-            throw WallpaperBackupFailure(message: String(localized: "The backup contains preferences that WallpaperMachine does not allow restoring."))
+            throw WallpaperBackupFailure(message: String(localized: "The backup contains preferences that LARPPAPER does not allow restoring."))
         }
         var bytes = 0
         for (key, data) in values {
@@ -619,7 +619,7 @@ struct WallpaperBackupService: Sendable {
         for data in journal.originalPreferences.values { try validateValue(WallpaperBackupPreferences.decode(data), depth: 0) }
         // The library where this restore found it, which may not be where it is now.
         let libraryRoot: URL
-        let drive = WallpaperBackupFailure(message: String(localized: "Restore recovery needs the drive that holds the wallpaper library. Connect it and open WallpaperMachine again; nothing has been deleted."))
+        let drive = WallpaperBackupFailure(message: String(localized: "Restore recovery needs the drive that holds the wallpaper library. Connect it and open LARPPAPER again; nothing has been deleted."))
         if let recorded = journal.libraryRoot {
             libraryRoot = URL(fileURLWithPath: recorded, isDirectory: true).standardizedFileURL.resolvingSymlinksInPath()
             // A folder that is merely there is not enough: a disconnected drive can leave its

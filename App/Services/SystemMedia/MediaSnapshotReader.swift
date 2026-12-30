@@ -26,7 +26,7 @@ actor MediaSnapshotReader {
     /// All process, pipe and completion state belongs to this serial queue. Nonblocking reads
     /// let the timeout and cancellation run even when a helper never closes stdout.
     private final class Read: @unchecked Sendable {
-        private let queue = DispatchQueue(label: "app.wallpapermachine.media-snapshot", qos: .utility)
+        private let queue = DispatchQueue(label: "io.github.manuel-the-dev.larppaper.media-snapshot", qos: .utility)
         private let executable: URL
         private let arguments: [String]
         private let timeout: TimeInterval

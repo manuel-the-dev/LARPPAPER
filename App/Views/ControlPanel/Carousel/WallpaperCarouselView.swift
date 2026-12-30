@@ -344,7 +344,7 @@ private struct WallpaperCarouselOffer: View {
         .foregroundStyle(theme.surface.markGlyph.color)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityAddTraits(.isHeader)
-      Text(verbatim: L("Most wallpapers come with a small preview picture, which looks blurry in the carousel. WallpaperMachine can draw \(offer.wallpapers) of your wallpapers once in the background and keep a sharp picture of each. Web wallpapers are drawn without internet access. This takes about \(offer.minutes) min and uses the GPU while it runs. It waits while the Mac is on battery, and you can pause it or turn it off in Settings › Library & Steam."))
+      Text(verbatim: L("Most wallpapers come with a small preview picture, which looks blurry in the carousel. LARPPAPER can draw \(offer.wallpapers) of your wallpapers once in the background and keep a sharp picture of each. Web wallpapers are drawn without internet access. This takes about \(offer.minutes) min and uses the GPU while it runs. It waits while the Mac is on battery, and you can pause it or turn it off in Settings › Library & Steam."))
         .font(.panel(.callout))
         .foregroundStyle(theme.surface.markGlyph.color.opacity(0.85))
         .fixedSize(horizontal: false, vertical: true)

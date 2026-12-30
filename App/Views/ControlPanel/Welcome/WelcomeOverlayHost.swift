@@ -171,7 +171,7 @@ struct SupportPromptSheet: View {
       Text(verbatim: presenter.controller.batteryQuestionFacts.lead)
     case .subscriptions:
       Text(
-        "WallpaperMachine can download the Workshop wallpapers you already subscribe to on Steam. Sign in to Steam Community once, on Steam’s own page, and this Mac stays signed in until you sign out."
+        "LARPPAPER can download the Workshop wallpapers you already subscribe to on Steam. Sign in to Steam Community once, on Steam’s own page, and this Mac stays signed in until you sign out."
       )
     case .discord:
       Text(

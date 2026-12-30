@@ -32,7 +32,7 @@ struct URLSessionSteamWebAPI: SteamWebAPI {
 
     func call(_ service: String, _ method: String, request: Data) async throws -> SteamProto.Message {
         // The client's own transport: one multipart field holding the request as base64 protobuf.
-        let boundary = "WallpaperMachine-\(UUID().uuidString)"
+        let boundary = "LARPPAPER-\(UUID().uuidString)"
         var urlRequest = URLRequest(url: Self.base.appending(path: "\(service)/\(method)/v1/"))
         urlRequest.httpMethod = "POST"
         urlRequest.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")

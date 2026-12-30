@@ -30,6 +30,7 @@ enum SettingsRegistry {
       .union(ShortcutsSettingsSection.unofferedItems(controller))
       .union(AboutSettingsSection.unofferedItems(controller))
       .union(WidgetsSettingsSection.unofferedItems(controller))
+      .union(StorageSettingsSection.unofferedItems(controller))
   }
 
   /// What is wrong with a list of items, one line per problem; empty when it is sound. Ids are

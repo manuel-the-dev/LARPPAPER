@@ -214,7 +214,7 @@ final class WallpaperController {
         displayID: displayID) ?? .desktop
       guard let scene = configuration?.scene(for: content, displayID: displayID) else {
         throw WallpaperRuntime.failure(
-          "No applied wallpaper is available for this display. Enable Animate Lock Screen or Use wallpaper as screen saver in WallpaperMachine."
+          "No applied wallpaper is available for this display. Enable Animate Lock Screen or Use wallpaper as screen saver in LARPPAPER."
         )
       }
       if !preview { acquiring = (scene, content) }

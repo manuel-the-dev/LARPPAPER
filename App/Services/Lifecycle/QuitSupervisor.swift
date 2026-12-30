@@ -331,7 +331,7 @@ enum ExitFuse {
             Thread.sleep(forTimeInterval: delay.timeInterval)
             fire()
         }
-        thread.name = "app.wallpapermachine.exit-fuse"
+        thread.name = "io.github.manuel-the-dev.larppaper.exit-fuse"
         thread.qualityOfService = .userInitiated
         thread.start()
     }
@@ -350,7 +350,7 @@ struct QuitFailure: LocalizedError {
         case .restorationFailed(let text):
             text
         case .restorationTimedOut:
-            String(localized: "WallpaperMachine did not quit because restoring the desktop picture took too long. The app is still running; quit again to retry.")
+            String(localized: "LARPPAPER did not quit because restoring the desktop picture took too long. The app is still running; quit again to retry.")
         }
     }
 }

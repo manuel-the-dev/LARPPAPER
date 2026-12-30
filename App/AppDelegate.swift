@@ -157,8 +157,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var wallpaperEnergy: WallpaperEnergyRecorder?
     /// The scene reports last handed to `BridgeStore.sceneDrawVerdicts`.
     private var recordedSceneReports: [BridgeSceneBackendReport] = []
-    private var telemetry: TelemetryService?
-    private var activeCount: TelemetryActiveCount?
     /// Last presentation the bridge accepted, so leaving unloaded clears that flag first.
     private var appliedGlobalPresentation: GlobalPresentation = .running
     private(set) var store: BridgeStore?
@@ -401,7 +399,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             MemoryPressureMonitor.presentingSceneCount(store?.settingsSnapshot.sceneUpdateModes ?? [])
         }, report: { [weak self] report in
             if report.isWarning { AppLog.warn(report.message) } else { AppLog.info(report.message) }
-            self?.telemetry?.recordPressure(report)
         })
         // The wallpapers kept paused for other desktops are let go while pressure lasts.
         pressure.onPressureChanged = { [weak self] in
@@ -635,7 +632,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 // Any engine change (playback, assignment, quality) ends the interval
                 // being measured; its two ends could otherwise match across it.
                 self.wallpaperEnergy?.invalidate()
-                self.telemetry?.invalidateFrames()
                 // Web wallpapers live in host windows; open or close them before
                 // the poster sync and the presentation policy look at the desktop.
                 if let stillImageSpanHost = self.stillImageSpanHost {
@@ -752,7 +748,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                     // Nothing is rated while presentation is not running, so its ticks would only
                     // wake an unattended Mac.
                     self.wallpaperEnergy?.setParked(hostsSuspended)
-                    self.telemetry?.invalidateFrames()
                     Task {
                         // Whether the bridge took it or not: it folds presentation
                         // into each web and native video wallpaper's `paused`, and
@@ -876,7 +871,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                         stillVisible: suspended && self.presentationPolicy?.isSuspendedInPlainSight(displayID: displayID) == true)
                     self.nativeVideoHost?.setPresentationSuspended(suspended, forDisplay: displayID)
                     self.wallpaperEnergy?.invalidate()
-                    self.telemetry?.invalidateFrames()
                     Task {
                         // As on the global path: the display's own suspension is part
                         // of that display's `paused`, and nothing else reads it again.
@@ -1066,8 +1060,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             hotKeys.start()
             Task { await WallpaperFocusFilter.refreshState() }
             startWallpaperEnergyRecorder(store: store)
-            startTelemetry(store: store)
-            startActiveCount()
             Task {
                 do {
                     try await lockScreen?.start()
@@ -1148,10 +1140,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// the way Import does, skipping wallpapers already there. The panel opens on Installed so
     /// the import's progress and report are in view.
     func application(_ application: NSApplication, open urls: [URL]) {
-        // `wallpapermachine://` links; see `AutomationCommand` for what they may ask.
+        // `larppaper://` links; see `AutomationCommand` for what they may ask.
         for url in urls where !url.isFileURL {
             guard let command = AutomationCommand(url: url) else {
-                AppLog.warn("ignored a link WallpaperMachine does not understand: \(url.absoluteString)")
+                AppLog.warn("ignored a link LARPPAPER does not understand: \(url.absoluteString)")
                 continue
             }
             runAutomation(command)
@@ -1422,61 +1414,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // The policy started first and may already have suspended presentation.
         recorder.setParked(presentationPolicy.map { $0.globalPresentation != .running } ?? false)
         recorder.start()
-    }
-
-    /// See `TelemetryService`. It does nothing until **Send performance data** is on, and
-    /// opens no frame window in a run that asked for a diagnostic window through the
-    /// environment, so the two never switch the same counters.
-    private func startTelemetry(store: BridgeStore) {
-        let diagnosticsRequested = ProcessInfo.processInfo.environment[RuntimeDiagnosticsRequest.durationKey] != nil
-        let sampler = diagnosticsRequested
-            ? nil : TelemetrySampler(source: store) { [weak self] in self?.telemetryFrameContext() }
-        var inputs = TelemetryService.Inputs()
-        inputs.workshopID = { [weak store] id in store?.workshopOrigins.contains(id) == true ? id : nil }
-        inputs.kind = { [weak store] id in store?.librarySnapshot.wallpapers.first { $0.id == id }?.kind }
-        inputs.energy = { [weak store] in store?.wallpaperEnergyRatings?.entries ?? [:] }
-        inputs.loadJournal = ClientPaths.supportURL.appendingPathComponent(DiagnosticsBundle.loadJournalFileName)
-        let service = TelemetryService(
-            preferences: TelemetryPreferences(), spool: TelemetrySpool(), uploader: TelemetryClient(),
-            sampler: sampler, inputs: inputs)
-        telemetry = service
-        store.telemetry = service
-        service.start()
-    }
-
-    /// See `TelemetryActiveCount`: once a day, for everyone, with no install id. A run with
-    /// its own app-support folder or preferences sends nothing.
-    private func startActiveCount() {
-        guard TelemetryActiveCount.countsRun(environment: ProcessInfo.processInfo.environment) else { return }
-        let count = TelemetryActiveCount(sender: TelemetryClient())
-        activeCount = count
-        count.start()
-    }
-
-    /// The scenes a frame window credits, by display. Nil while nothing plays; a display
-    /// suspended on its own is left out, so its paused surface is not counted.
-    private func telemetryFrameContext() -> TelemetryFrameContext? {
-        guard let store, let policy = presentationPolicy, !shutdownInProgress,
-              policy.globalPresentation == .running,
-              store.appSnapshot.playbackState == .playing
-        else { return nil }
-        let settings = store.settingsSnapshot
-        let kinds = Dictionary(store.librarySnapshot.wallpapers.map { ($0.id, $0.kind) },
-                               uniquingKeysWith: { first, _ in first })
-        let modes = Dictionary(settings.sceneUpdateModes.map { ($0.displayId, $0.mode) },
-                               uniquingKeysWith: { first, _ in first })
-        var scenes: [UInt32: TelemetryFrameContext.Scene] = [:]
-        for scene in settings.sceneRenderers where !policy.suspendedDisplayIDs.contains(scene.displayId) {
-            scenes[scene.displayId] = TelemetryFrameContext.Scene(
-                wallpaperID: scene.wallpaperId, kind: TelemetryReport.Kind(kinds[scene.wallpaperId]),
-                backend: scene.backend, mode: modes[scene.displayId])
-        }
-        let process = ProcessInfo.processInfo
-        return TelemetryFrameContext(
-            scenes: scenes, displays: TelemetryEnvironment.displaysByID(),
-            frameRateCap: settings.effectiveFrameRateCap, renderScale: settings.renderScale,
-            reducedQuality: !settings.qualityThrottle.isEmpty, battery: settings.onBatteryPower,
-            lowPower: process.isLowPowerModeEnabled, thermal: TelemetryVocabulary.thermal(process.thermalState))
     }
 
     /// Nil whenever the app's energy is not one wallpaper's: playback paused or suspended
@@ -1813,10 +1750,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             self.menuBarEnergyObserver = nil
         }
         menuBarEnergy.stop()
-        telemetry?.stop()
-        telemetry = nil
-        activeCount?.stop()
-        activeCount = nil
         tearDownWallpaperServices(restoringDesktop: restoringDesktop)
         updateActivity?.invalidate()
         updateActivity = nil
@@ -2294,7 +2227,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func startUpdateActivity() {
         guard updateActivity == nil else { return }
-        let activity = NSBackgroundActivityScheduler(identifier: "app.wallpapermachine.update-check")
+        let activity = NSBackgroundActivityScheduler(identifier: "io.github.manuel-the-dev.larppaper.update-check")
         activity.repeats = true
         activity.interval = SoftwareUpdateController.interval
         activity.tolerance = activity.interval / 6
@@ -2330,7 +2263,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
               let window = controlPanelWindow, window.isKeyWindow, window.attachedSheet == nil,
               NSApp.modalWindow == nil, let version = updates.takeReminder() else { return }
         let alert = NSAlert()
-        alert.messageText = String(localized: "WallpaperMachine \(version) Is Available")
+        alert.messageText = String(localized: "LARPPAPER \(version) Is Available")
         alert.informativeText = String(localized: "Your wallpapers and settings are kept when you update.")
         alert.addButton(withTitle: String(localized: "Update Now"))
         alert.addButton(withTitle: String(localized: "Remind Me Tomorrow"))
@@ -2485,7 +2418,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func showWallpaperPreview(_ selection: WallpaperPreviewSession.Selection) {
         guard let store, !shutdownInProgress, !shutdownComplete else { return }
         wallpaperEnergy?.invalidate()
-        telemetry?.invalidateFrames()
         if previewWindow == nil {
             let loader = WallpaperPreviewLoader()
             let session = WallpaperPreviewSession(load: { [weak store] selection in
@@ -2515,7 +2447,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 guard let self, self.previewWindow === controller else { return }
                 self.previewWindow = nil
                 self.wallpaperEnergy?.invalidate()
-                self.telemetry?.invalidateFrames()
                 self.leaveDockUnlessAWindowIsOpen()
             }
             previewWindow = controller
@@ -2847,7 +2778,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func keepLibraryOnThisMac() {
         let alert = NSAlert()
         alert.messageText = String(localized: "Keep the wallpaper library on this Mac?")
-        alert.informativeText = String(localized: "From the next launch WallpaperMachine keeps its library in its own folder on this Mac, so the wallpapers on the drive are not shown. Nothing on the drive is deleted. WallpaperMachine quits now; open it again afterwards.")
+        alert.informativeText = String(localized: "From the next launch LARPPAPER keeps its library in its own folder on this Mac, so the wallpapers on the drive are not shown. Nothing on the drive is deleted. LARPPAPER quits now; open it again afterwards.")
         alert.addButton(withTitle: String(localized: "Use This Mac and Quit"))
         alert.addButton(withTitle: String(localized: "Cancel"))
         guard alert.runModal() == .alertFirstButtonReturn else { return }
@@ -2858,7 +2789,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             NSAlert(error: error).runModal()
             return
         }
-        AppLog.info("storage: the library is in WallpaperMachine's folder on this Mac from the next launch")
+        AppLog.info("storage: the library is in LARPPAPER's folder on this Mac from the next launch")
         NSApp.terminate(nil)
     }
 

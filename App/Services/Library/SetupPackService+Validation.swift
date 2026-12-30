@@ -105,7 +105,7 @@ extension SetupPackService {
               let rootObject = rawJSON as? [String: Any]
         else {
             throw SetupPackFailure(
-                message: String(localized: "This file is not a valid WallpaperMachine setup pack.")
+                message: String(localized: "This file is not a valid LARPPAPER setup pack.")
             )
         }
         return rootObject
@@ -116,7 +116,7 @@ extension SetupPackService {
             return try PortableSetupCodec.makeDecoder().decode(SetupPackDocument.self, from: data)
         } catch {
             throw SetupPackFailure(
-                message: String(localized: "This file is not a supported WallpaperMachine setup pack.")
+                message: String(localized: "This file is not a supported LARPPAPER setup pack.")
             )
         }
     }
@@ -406,7 +406,7 @@ private struct RawPackDepthScanner {
         case 0x7D, 0x5D:
             depth -= 1
             if depth < 0 {
-                throw SetupPackFailure(message: String(localized: "This file is not a valid WallpaperMachine setup pack."))
+                throw SetupPackFailure(message: String(localized: "This file is not a valid LARPPAPER setup pack."))
             }
         default:
             break

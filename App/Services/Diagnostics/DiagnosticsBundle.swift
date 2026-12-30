@@ -74,7 +74,7 @@ struct DiagnosticsBundle {
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.timeZone = .current
         formatter.dateFormat = "yyyyMMdd-HHmmss"
-        return "WallpaperMachine-diagnostics-\(formatter.string(from: date)).zip"
+        return "LARPPAPER-diagnostics-\(formatter.string(from: date)).zip"
     }
 
     func export(to destination: URL, environment: [String], at date: Date) throws -> Report {
@@ -331,7 +331,7 @@ struct DiagnosticsBundle {
             includingPropertiesForKeys: [.contentModificationDateKey, .isRegularFileKey],
             options: [])
         return files.compactMap { url -> ReportFile? in
-            guard url.lastPathComponent.hasPrefix("WallpaperMachine"),
+            guard url.lastPathComponent.hasPrefix("LARPPAPER"),
                   extensions.contains(url.pathExtension.lowercased())
             else { return nil }
             guard let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .isRegularFileKey]),

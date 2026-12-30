@@ -79,7 +79,7 @@ final class DesktopWallpaperLedger {
             case .originalUnavailable:
                 String(localized: "The original macOS wallpaper could not be recovered. Select your wallpaper again in System Settings.")
             case .nativeProviderPending:
-                String(localized: "WallpaperMachine’s lock-screen wallpaper extension is still selected in macOS. Wait a moment and try again, or choose another wallpaper in System Settings.")
+                String(localized: "LARPPAPER’s lock-screen wallpaper extension is still selected in macOS. Wait a moment and try again, or choose another wallpaper in System Settings.")
             case .restorationPending, .restorationUnconfirmed:
                 String(localized: "macOS is still restoring the desktop wallpaper. Please try quitting again.")
             }

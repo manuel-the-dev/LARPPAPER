@@ -3,7 +3,7 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-pub const BUNDLE_IDENTIFIER: &str = "app.wallpapermachine";
+pub const BUNDLE_IDENTIFIER: &str = "io.github.manuel-the-dev.larppaper";
 
 /// Captures a home basis while resolving environment overrides on each request.
 #[derive(Clone, Debug)]

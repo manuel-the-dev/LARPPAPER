@@ -364,7 +364,7 @@ extension PanelController {
     let normalized = AudioResponseSettings.normalizeBundleID(bundleID)
     if AudioResponseSettings.isOwnBundleID(normalized) {
       throw WallpaperActionError(
-        message: L("WallpaperMachine can’t be used as an audio capture source. Choose another app."))
+        message: L("LARPPAPER can’t be used as an audio capture source. Choose another app."))
     }
     try await run(.queued) {
       try await store.setAudioResponseTargetAppAsync(normalized)
@@ -385,7 +385,7 @@ extension PanelController {
       }
       if AudioResponseSettings.isOwnBundleID(normalized) {
         throw WallpaperActionError(
-          message: L("WallpaperMachine can’t be used as an audio capture source. Choose another app."))
+          message: L("LARPPAPER can’t be used as an audio capture source. Choose another app."))
       }
       try await store.setAudioResponseTargetAppAsync(normalized)
     }

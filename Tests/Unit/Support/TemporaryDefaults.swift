@@ -26,7 +26,7 @@ enum TemporaryDefaults {
 
   private static func makeSuite() throws -> String {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent(
-      "WallpaperMachine-defaults-\(UUID().uuidString)", isDirectory: true)
+      "LARPPAPER-defaults-\(UUID().uuidString)", isDirectory: true)
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     return directory.appendingPathComponent("defaults").path
   }

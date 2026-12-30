@@ -102,7 +102,7 @@ private struct AboutProductHeader: View {
         .frame(width: 72, height: 72)
         .accessibilityHidden(true)
       VStack(alignment: .leading, spacing: 3) {
-        Text(verbatim: "WallpaperMachine")
+        Text(verbatim: "LARPPAPER")
           .font(.system(size: 22, weight: .bold))
           .accessibilityAddTraits(.isHeader)
         Text("Independent macOS client")

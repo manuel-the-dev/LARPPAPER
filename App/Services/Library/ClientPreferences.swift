@@ -23,7 +23,7 @@ enum ClientPreferences {
     }
 
     static func domainName(environment: [String: String]) -> String {
-        suiteName(environment: environment) ?? Bundle.main.bundleIdentifier ?? "app.wallpapermachine"
+        suiteName(environment: environment) ?? Bundle.main.bundleIdentifier ?? "io.github.manuel-the-dev.larppaper"
     }
 
     private static func suiteName(environment: [String: String]) -> String? {

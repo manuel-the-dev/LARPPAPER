@@ -172,7 +172,7 @@ final class AudioResponseSettingsTests: PanelTestCase {
 
       // Selecting WallpaperMachine itself is rejected so the UI never pins to an excluded self PID.
       if let ownBundleID = Bundle.main.bundleIdentifier {
-        let selfApp = panel.root.appendingPathComponent("WallpaperMachine.app")
+        let selfApp = panel.root.appendingPathComponent("LARPPAPER.app")
         try FileManager.default.createDirectory(at: selfApp, withIntermediateDirectories: true)
         try """
           <?xml version="1.0" encoding="UTF-8"?>
@@ -212,7 +212,7 @@ final class AudioResponseSettingsTests: PanelTestCase {
       from: [
         (bundleIdentifier: "com.spotify.client", name: "Spotify"),
         (bundleIdentifier: "COM.SPOTIFY.CLIENT", name: "Spotify Duplicate"),
-        (bundleIdentifier: "com.wallpapermachine.app", name: "WallpaperMachine"),
+        (bundleIdentifier: "com.wallpapermachine.app", name: "LARPPAPER"),
         (bundleIdentifier: "com.apple.Music", name: "Music"),
         (bundleIdentifier: "   ", name: "Blank"),
         (bundleIdentifier: "com.example.noname", name: nil),

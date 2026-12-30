@@ -241,7 +241,7 @@ final class WebStillWindow: NSWindow {
 /// name, and takes away WebRTC, which the rule list does not reach.
 @MainActor
 enum WebStillOffline {
-    static let identifier = "WallpaperMachine.WebStill.offline"
+    static let identifier = "LARPPAPER.WebStill.offline"
 
     /// One rule per scheme: a rule's expression has no alternation.
     nonisolated static let rules = """

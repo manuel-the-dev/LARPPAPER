@@ -376,7 +376,7 @@ actor SteamCMConnection {
         for key in ["BB3", "FF2", "3B3"] {
             data.append(1)
             data.append(contentsOf: Array(key.utf8) + [0])
-            data.append(contentsOf: Array(SteamDepotCrypto.sha1Hex("WallpaperMachine \(key) \(accountName)").utf8) + [0])
+            data.append(contentsOf: Array(SteamDepotCrypto.sha1Hex("LARPPAPER \(key) \(accountName)").utf8) + [0])
         }
         data.append(contentsOf: [8, 8])
         return data

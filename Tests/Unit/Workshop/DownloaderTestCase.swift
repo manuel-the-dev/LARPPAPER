@@ -238,7 +238,7 @@ class DownloaderTestCase: XCTestCase {
   {
     let children = try FileManager.default.contentsOfDirectory(atPath: root.path)
     XCTAssertFalse(
-      children.contains { $0.hasPrefix(".WallpaperMachine-workshop-") }, file: file, line: line)
+      children.contains { $0.hasPrefix(".LARPPAPER-workshop-") }, file: file, line: line)
   }
 
   func sessionEntries(in root: URL) throws -> [URL] {

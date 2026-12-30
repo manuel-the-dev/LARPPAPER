@@ -14,7 +14,7 @@ protocol SteamWebSessionStoring: Sendable {
 /// The session as a generic password in the user's login keychain, next to the pixiv one and
 /// kept the same way (`KeychainGenericPassword` says when macOS asks before handing it over).
 struct KeychainSteamWebSessionStore: SteamWebSessionStoring {
-    static let service = "app.wallpapermachine.steam-community"
+    static let service = "io.github.manuel-the-dev.larppaper.steam-community"
     static let account = "session"
 
     /// What is saved: the two cookie values as Steam set them, and the cached persona name once known.
@@ -28,7 +28,7 @@ struct KeychainSteamWebSessionStore: SteamWebSessionStoring {
 
     init(calls: any KeychainItemCalls = SystemKeychain()) {
         item = KeychainGenericPassword(
-            service: Self.service, account: Self.account, label: "WallpaperMachine Steam Community sign-in",
+            service: Self.service, account: Self.account, label: "LARPPAPER Steam Community sign-in",
             calls: calls)
     }
 

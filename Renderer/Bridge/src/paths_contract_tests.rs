@@ -104,7 +104,7 @@ fn assert_locations(
 fn public_surface_and_owned_capabilities() {
     fn capabilities<T: Clone + std::fmt::Debug + Default + Send + Sync + 'static>() {}
     capabilities::<BridgePaths>();
-    assert_eq!(BUNDLE_IDENTIFIER, "app.wallpapermachine");
+    assert_eq!(BUNDLE_IDENTIFIER, "io.github.manuel-the-dev.larppaper");
 
     let _: fn() -> BridgePaths = BridgePaths::new;
     let _: fn(PathBuf) -> BridgePaths = BridgePaths::for_home;
@@ -127,7 +127,7 @@ fn public_surface_and_owned_capabilities() {
         let _debug_without_format_contract = format!("{paths:?}");
         assert_eq!(
             paths.app_support_root(),
-            Path::new("owned-home/Library/Application Support/app.wallpapermachine")
+            Path::new("owned-home/Library/Application Support/io.github.manuel-the-dev.larppaper")
         );
     });
 }
@@ -148,7 +148,7 @@ fn owned_values_move_and_share_across_threads_with_isolated_test_inputs() {
                         assert_eq!(
                             shared.app_support_root(),
                             Path::new(
-                                "thread-owned-home/Library/Application Support/app.wallpapermachine"
+                                "thread-owned-home/Library/Application Support/io.github.manuel-the-dev.larppaper"
                             )
                         );
                         set_override(SUPPORT, Some(OsString::from(support)));
@@ -163,7 +163,7 @@ fn owned_values_move_and_share_across_threads_with_isolated_test_inputs() {
         }
         assert_eq!(
             shared.app_support_root(),
-            Path::new("thread-owned-home/Library/Application Support/app.wallpapermachine")
+            Path::new("thread-owned-home/Library/Application Support/io.github.manuel-the-dev.larppaper")
         );
     });
 }
@@ -174,7 +174,7 @@ fn explicit_homes_include_empty_relative_and_literal_components() {
         with_inputs(Some(PathBuf::from("unused-discovery")), || {
             let paths = BridgePaths::for_home(home);
             let home = Path::new(home);
-            let support = home.join("Library/Application Support/app.wallpapermachine");
+            let support = home.join("Library/Application Support/io.github.manuel-the-dev.larppaper");
             let workshop =
                 home.join("Library/Application Support/Steam/steamapps/workshop/content/431960");
             let assets = home
@@ -195,7 +195,7 @@ fn discovered_and_missing_home_fallbacks_cover_all_locations() {
     for home in [Some(PathBuf::from("discovered-home")), Some(PathBuf::new())] {
         with_inputs(home.clone(), || {
             let basis = home.as_ref().expect("present home case");
-            let support = basis.join("Library/Application Support/app.wallpapermachine");
+            let support = basis.join("Library/Application Support/io.github.manuel-the-dev.larppaper");
             let workshop =
                 basis.join("Library/Application Support/Steam/steamapps/workshop/content/431960");
             let assets = basis
@@ -216,14 +216,14 @@ fn discovered_and_missing_home_fallbacks_cover_all_locations() {
         for paths in [BridgePaths::new(), BridgePaths::default()] {
             assert_locations(
                 &paths,
-                Path::new("./app.wallpapermachine"),
+                Path::new("./io.github.manuel-the-dev.larppaper"),
                 Path::new("/missing/workshop"),
                 Path::new("/missing/assets"),
-                Path::new("./app.wallpapermachine/UserAssets"),
+                Path::new("./io.github.manuel-the-dev.larppaper/UserAssets"),
             );
             assert_eq!(
                 paths.app_support_root().as_os_str(),
-                Path::new("./app.wallpapermachine").as_os_str()
+                Path::new("./io.github.manuel-the-dev.larppaper").as_os_str()
             );
         }
     });
@@ -245,16 +245,16 @@ fn construction_captures_home_once_but_not_overrides() {
         for paths in [&first, &first_default, &clone] {
             assert_eq!(
                 paths.app_support_root(),
-                Path::new("first-home/Library/Application Support/app.wallpapermachine")
+                Path::new("first-home/Library/Application Support/io.github.manuel-the-dev.larppaper")
             );
         }
         assert_eq!(
             later.app_support_root(),
-            Path::new("second-home/Library/Application Support/app.wallpapermachine")
+            Path::new("second-home/Library/Application Support/io.github.manuel-the-dev.larppaper")
         );
         assert_eq!(
             explicit.app_support_root(),
-            Path::new("explicit-home/Library/Application Support/app.wallpapermachine")
+            Path::new("explicit-home/Library/Application Support/io.github.manuel-the-dev.larppaper")
         );
         update_inputs(|inputs| inputs.home = None);
         let missing = BridgePaths::new();
@@ -262,7 +262,7 @@ fn construction_captures_home_once_but_not_overrides() {
         update_inputs(|inputs| inputs.home = Some(PathBuf::from("third-home")));
         assert_eq!(
             missing.app_support_root(),
-            Path::new("./app.wallpapermachine")
+            Path::new("./io.github.manuel-the-dev.larppaper")
         );
         assert_eq!(missing_clone.assets_root(), Path::new("/missing/assets"));
         assert_eq!(
@@ -282,7 +282,7 @@ fn exercise_override_values(values: Vec<OsString>) {
             for value in &values {
                 set_override(key, Some(value.clone()));
                 let root = PathBuf::from(value.clone());
-                let default_support = Path::new("./app.wallpapermachine");
+                let default_support = Path::new("./io.github.manuel-the-dev.larppaper");
                 let support = if key == SUPPORT {
                     root.as_path()
                 } else {
@@ -320,10 +320,10 @@ fn exercise_override_values(values: Vec<OsString>) {
             for paths in [&paths, &clone] {
                 assert_locations(
                     paths,
-                    Path::new("./app.wallpapermachine"),
+                    Path::new("./io.github.manuel-the-dev.larppaper"),
                     Path::new("/missing/workshop"),
                     Path::new("/missing/assets"),
-                    Path::new("./app.wallpapermachine/UserAssets"),
+                    Path::new("./io.github.manuel-the-dev.larppaper/UserAssets"),
                 );
             }
             set_override(key, Some(OsString::from("restored/../root")));
@@ -372,7 +372,7 @@ fn non_utf8_overrides_and_home_remain_platform_path_values() {
     with_inputs(Some(PathBuf::from(value.clone())), || {
         let paths = BridgePaths::new();
         let expected =
-            PathBuf::from(value.clone()).join("Library/Application Support/app.wallpapermachine");
+            PathBuf::from(value.clone()).join("Library/Application Support/io.github.manuel-the-dev.larppaper");
         assert_eq!(paths.app_support_root().as_os_str(), expected.as_os_str());
         assert_eq!(
             paths.log_session_root("text/../session").as_os_str(),

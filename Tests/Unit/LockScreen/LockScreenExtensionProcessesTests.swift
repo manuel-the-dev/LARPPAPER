@@ -5,8 +5,8 @@ import XCTest
 
 final class LockScreenExtensionProcessesTests: XCTestCase {
   private let expected = URL(
-    fileURLWithPath: "/Apps/Current.app/Contents/Extensions/WallpaperMachineExtension.appex")
-  private let otherBundle = "/Apps/Old.app/Contents/Extensions/WallpaperMachineExtension.appex"
+    fileURLWithPath: "/Apps/Current.app/Contents/Extensions/LARPPAPERExtension.appex")
+  private let otherBundle = "/Apps/Old.app/Contents/Extensions/LARPPAPERExtension.appex"
   private let stamp = Date(timeIntervalSince1970: 1_000)
 
   private func process(
@@ -44,12 +44,12 @@ final class LockScreenExtensionProcessesTests: XCTestCase {
   func testTheExpectedCopyReachedThroughASymlinkIsNotAnotherCopy() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }
-    let real = root.appendingPathComponent("Real.app/Contents/Extensions/WallpaperMachineExtension.appex")
+    let real = root.appendingPathComponent("Real.app/Contents/Extensions/LARPPAPERExtension.appex")
     try FileManager.default.createDirectory(at: real, withIntermediateDirectories: true)
     let link = root.appendingPathComponent("Link.app")
     try FileManager.default.createSymbolicLink(
       at: link, withDestinationURL: root.appendingPathComponent("Real.app"))
-    let viaLink = link.appendingPathComponent("Contents/Extensions/WallpaperMachineExtension.appex")
+    let viaLink = link.appendingPathComponent("Contents/Extensions/LARPPAPERExtension.appex")
     let result = LockScreenExtensionProcesses.stale(
       [FakeExtensionProcessTable.process(1, bundle: real.resolvingSymlinksInPath().path)],
       expected: viaLink, stamp: { _ in nil }, images: { _ in [] })
@@ -298,12 +298,12 @@ final class LockScreenExtensionProcessesTests: XCTestCase {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     addTeardownBlock { try? FileManager.default.removeItem(at: root) }
     let bundle = root.appendingPathComponent("Fake.appex")
-    let binary = bundle.appendingPathComponent("Contents/MacOS/WallpaperMachineExtension")
+    let binary = bundle.appendingPathComponent("Contents/MacOS/LARPPAPERExtension")
     try FileManager.default.createDirectory(
       at: binary.deletingLastPathComponent(), withIntermediateDirectories: true)
     try PropertyListSerialization.data(fromPropertyList: [
       "CFBundleIdentifier": LockScreenConfiguration.extensionIdentifier,
-      "CFBundleExecutable": "WallpaperMachineExtension", "CFBundlePackageType": "XPC!",
+      "CFBundleExecutable": "LARPPAPERExtension", "CFBundlePackageType": "XPC!",
     ], format: .xml, options: 0).write(to: bundle.appendingPathComponent("Contents/Info.plist"))
 
     let original = try compileSleeper(seconds: 120, in: root)

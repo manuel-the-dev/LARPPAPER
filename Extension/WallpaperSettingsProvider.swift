@@ -82,15 +82,15 @@ enum WallpaperSettingsProvider {
       descriptor: WallpaperChoiceDescriptor(
         provider: provider, identifier: "current", files: [], configuration: Data("current".utf8)))
     let choice = WallpaperChoice(
-      id: identity, provider: provider, identifier: "current", name: "WallpaperMachine",
+      id: identity, provider: provider, identifier: "current", name: "LARPPAPER",
       localizedDescription: String(localized: "Applied wallpaper on the lock screen and screen saver"), thumbnail: thumbnail,
       isDownloaded: true, options: [])
     let item = WallpaperSettingsItem(
-      id: identity, localizedName: "WallpaperMachine", thumbnail: thumbnail, choice: choice,
+      id: identity, localizedName: "LARPPAPER", thumbnail: thumbnail, choice: choice,
       contentBadge: .video, showInTopLevel: true, sortOrder: 0, disposability: .none)
     let group = WallpaperSettingsGroup(
-      id: WallpaperGroupIdentity(id: "WallpaperMachine"), items: [item],
-      localizedName: "WallpaperMachine", disposability: .none, sortOrder: -100,
+      id: WallpaperGroupIdentity(id: "LARPPAPER"), items: [item],
+      localizedName: "LARPPAPER", disposability: .none, sortOrder: -100,
       sortID: WallpaperGroupIdentity(id: "com.apple.wallpaper.aerials"), shouldHideItemLabels: false
     )
     let model = WallpaperSettingsModel(

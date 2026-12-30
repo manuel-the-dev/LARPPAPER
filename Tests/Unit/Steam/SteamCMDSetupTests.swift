@@ -89,7 +89,7 @@ final class SteamCMDSetupTests: XCTestCase {
             await downloader.shutdown()
             await store.shutdown()
             XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: fixture.root.path).contains {
-                $0.hasPrefix(".WallpaperMachine-workshop-") || $0.hasPrefix(".WallpaperMachine-import-")
+                $0.hasPrefix(".LARPPAPER-workshop-") || $0.hasPrefix(".LARPPAPER-import-")
             })
         } catch {
             await downloader.shutdown()

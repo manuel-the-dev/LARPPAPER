@@ -39,7 +39,7 @@ struct DesktopSettingsSection: View {
   static let hideDesktopIcons = SettingsItem(
     id: "desktop.hide-desktop-icons", section: .desktop, group: desktop,
     title: "Hide desktop icons",
-    note: "If clicking the wallpaper stops revealing the desktop, reopen WallpaperMachine or turn this off.",
+    note: "If clicking the wallpaper stops revealing the desktop, reopen LARPPAPER or turn this off.",
     info: [
       "Finder stops showing files, folders and disks on the desktop, so they no longer cover the wallpaper. They stay in your Desktop folder. Finder restarts to apply the change."
     ],

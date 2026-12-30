@@ -280,7 +280,7 @@ struct SetupPackService: Sendable {
               !PortableSetupCodec.contains(standardized, in: storageRoot)
         else {
             throw SetupPackFailure(
-                message: String(localized: "Save the setup pack outside WallpaperMachine’s support folder with the .wmpack extension.")
+                message: String(localized: "Save the setup pack outside LARPPAPER’s support folder with the .wmpack extension.")
             )
         }
         let built = try buildDocument(from: input)

@@ -3,8 +3,8 @@ import Foundation
 /// Reconciles this user's registrations only when native presentation is activated.
 /// Other app bundles stay on disk and can register themselves again when launched.
 actor LockScreenExtensionRegistration {
-  static let extensionPath = "Contents/Extensions/WallpaperMachineExtension.appex"
-  private static let appIdentifier = "app.wallpapermachine"
+  static let extensionPath = "Contents/Extensions/LARPPAPERExtension.appex"
+  private static let appIdentifier = "io.github.manuel-the-dev.larppaper"
   private static let pluginKit = URL(fileURLWithPath: "/usr/bin/pluginkit")
   private static let launchServices = URL(fileURLWithPath:
     "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister")
@@ -105,7 +105,7 @@ actor LockScreenExtensionRegistration {
   }
 
   private static var registrationFailure: LockScreenWallpaperFailure {
-    LockScreenWallpaperFailure(message: String(localized: "macOS could not register this app’s wallpaper renderer. Close other running copies of WallpaperMachine, then retry. If this persists, reinstall the app."))
+    LockScreenWallpaperFailure(message: String(localized: "macOS could not register this app’s wallpaper renderer. Close other running copies of LARPPAPER, then retry. If this persists, reinstall the app."))
   }
 
   /// The user's own election for the renderer, as the leading mark of a `pluginkit -m` line
@@ -137,13 +137,13 @@ actor LockScreenExtensionRegistration {
 
   private static var switchedOff: LockScreenWallpaperFailure {
     LockScreenWallpaperFailure(
-      message: String(localized: "macOS has WallpaperMachine’s lock-screen renderer switched off. Retry turns it back on."),
+      message: String(localized: "macOS has LARPPAPER’s lock-screen renderer switched off. Retry turns it back on."),
       reason: .extensionTurnedOff)
   }
 
   private static var keptSwitchedOff: LockScreenWallpaperFailure {
     LockScreenWallpaperFailure(
-      message: String(localized: "macOS kept WallpaperMachine’s lock-screen renderer switched off. Turn it on in System Settings, then retry."),
+      message: String(localized: "macOS kept LARPPAPER’s lock-screen renderer switched off. Turn it on in System Settings, then retry."),
       reason: .extensionTurnedOff)
   }
 

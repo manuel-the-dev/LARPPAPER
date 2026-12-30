@@ -237,7 +237,7 @@ final class StorageVolumeMonitor {
     /// for a reopen. From then on its drive is followed as for a library that opened at launch.
     private func openAfterLaunch(on found: Volume?) {
         guard !restoreWaits() else {
-            AppLog.info("storage: the library's drive is connected; a backup restore waits for WallpaperMachine to be reopened")
+            AppLog.info("storage: the library's drive is connected; a backup restore waits for LARPPAPER to be reopened")
             return
         }
         AppLog.info("storage: the library opens")

@@ -529,7 +529,7 @@ extension PanelController {
         await dialogs.confirm(
           L("Reinstall this wallpaper?"),
           detail: L(
-            "WallpaperMachine downloads it again from the Steam Workshop and swaps it in when the download is complete. Your settings for it are kept, and if the download fails the installed copy stays."
+            "LARPPAPER downloads it again from the Steam Workshop and swaps it in when the download is complete. Your settings for it are kept, and if the download fails the installed copy stays."
           ),
           button: L("Reinstall"))
       else { return }

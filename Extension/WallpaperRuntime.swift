@@ -44,7 +44,7 @@ enum WallpaperRuntime {
   /// Text that is already final, such as the renderer's own error message.
   static func failure(detail: String) -> NSError {
     NSError(
-      domain: "WallpaperMachine.LockScreen", code: 1,
+      domain: "LARPPAPER.LockScreen", code: 1,
       userInfo: [NSLocalizedDescriptionKey: detail])
   }
 

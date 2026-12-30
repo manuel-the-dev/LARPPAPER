@@ -101,7 +101,7 @@ private final class WallpaperHandler: NSObject, WallpaperExtensionXPCProtocol {
     reply: @escaping (Any?, Error?) -> Void
   ) {
     serve("addChoiceRequestWithChoiceRequest:onBehalfOfProcess:reply:", inert: true) {
-      reply(nil, WallpaperRuntime.failure("WallpaperMachine does not accept added wallpapers."))
+      reply(nil, WallpaperRuntime.failure("LARPPAPER does not accept added wallpapers."))
     }
   }
   func removeChoiceRequest(withChoiceRequest choiceRequest: Any?, reply: @escaping (Error?) -> Void) {
@@ -141,7 +141,7 @@ private final class WallpaperHandler: NSObject, WallpaperExtensionXPCProtocol {
   }
   func handleDebugRequest(for request: Any?, reply: @escaping (Any?, Error?) -> Void) {
     serve("handleDebugRequestFor:reply:", inert: true) {
-      reply(nil, WallpaperRuntime.failure("WallpaperMachine does not handle debug requests."))
+      reply(nil, WallpaperRuntime.failure("LARPPAPER does not handle debug requests."))
     }
   }
 }

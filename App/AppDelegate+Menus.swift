@@ -38,7 +38,7 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
         let trayIcon = NSImage(named: "TrayIcon")
         if let button {
             button.image = trayIcon
-                ?? NSImage(systemSymbolName: "play.rectangle", accessibilityDescription: "WallpaperMachine")
+                ?? NSImage(systemSymbolName: "play.rectangle", accessibilityDescription: "LARPPAPER")
             button.image?.isTemplate = true
         }
 
@@ -90,8 +90,8 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
         let main = NSMenu()
 
         let applicationItem = NSMenuItem()
-        let applicationMenu = NSMenu(title: "WallpaperMachine")
-        applicationMenu.addItem(menuItem("About WallpaperMachine", action: #selector(openAbout)))
+        let applicationMenu = NSMenu(title: "LARPPAPER")
+        applicationMenu.addItem(menuItem("About LARPPAPER", action: #selector(openAbout)))
         applicationMenu.addItem(.separator())
         let settings = menuItem("Settings…", action: #selector(openSettings))
         settings.keyEquivalent = ","
@@ -106,7 +106,7 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
         NSApp.servicesMenu = servicesMenu
         applicationMenu.addItem(servicesItem)
         applicationMenu.addItem(.separator())
-        applicationMenu.addItem(NSMenuItem(title: String(localized: "Hide WallpaperMachine"),
+        applicationMenu.addItem(NSMenuItem(title: String(localized: "Hide LARPPAPER"),
                                            action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"))
         let hideOthers = NSMenuItem(title: String(localized: "Hide Others"),
                                     action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
@@ -116,7 +116,7 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
                                            action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: ""))
         applicationMenu.addItem(.separator())
         // Through the app's own exit handler, so the quit sequence runs.
-        let quit = menuItem("Quit WallpaperMachine", action: #selector(exitApplication))
+        let quit = menuItem("Quit LARPPAPER", action: #selector(exitApplication))
         quit.keyEquivalent = "q"
         applicationMenu.addItem(quit)
         applicationItem.submenu = applicationMenu
@@ -285,7 +285,7 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
         guard let menu = menu ?? statusMenu else { return }
         menu.removeAllItems()
         if updates.status.isAvailable, let waiting = updates.status.waitingVersion {
-            menu.addItem(menuItem("WallpaperMachine \(waiting) Available…", action: #selector(checkForUpdates)))
+            menu.addItem(menuItem("LARPPAPER \(waiting) Available…", action: #selector(checkForUpdates)))
             menu.addItem(.separator())
         }
         statusMenuItems(for: StatusMenuModel.entries(for: statusMenuInput())).forEach(menu.addItem)
@@ -534,7 +534,7 @@ extension AppDelegate: NSMenuDelegate, NSMenuItemValidation {
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
         if item.action == #selector(checkForUpdates) {
             if let version = updates.status.waitingVersion, updates.status.isAvailable {
-                item.title = String(localized: "WallpaperMachine \(version) Available…")
+                item.title = String(localized: "LARPPAPER \(version) Available…")
             } else {
                 item.title = String(localized: "Check for Updates…")
             }

@@ -1,0 +1,14 @@
+# Änderungen gegenüber WallpaperMachine
+
+LARPPAPER ist ein Fork von [WallpaperMachine](https://github.com/MMFoundation/WallpaperMachine)
+von MMFoundation, Stand v1.26.0 (`6ff40a38`), und steht wie das Original unter
+GPL-3.0-only. Die Herkunft des Codes und alle Lizenzen stehen in [LICENSING.md](LICENSING.md).
+LARPPAPER gehört nicht zu WallpaperMachine, Wallpaper Engine oder Valve.
+
+## 30.12.2026
+
+- Eigener Name, eigene Bundle-ID, eigener Datenordner, eigene Schlüsselbund-Einträge
+  und eigenes Linkschema `larppaper://`. Die Formate für Backups und Setups bleiben gleich.
+- Updates aus der Quelle des Originals sind abgeschaltet.
+- Der Versand von Leistungsdaten und die tägliche Nutzerzählung sind entfernt.
+- Eigenes App-Icon mit selbst gezeichneten Buchstaben (`scripts/larp_icon.py`).

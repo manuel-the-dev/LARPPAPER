@@ -16,7 +16,7 @@ final class SetupPackServiceTests: XCTestCase {
     root = FileManager.default.temporaryDirectory.appendingPathComponent(
       "setup-pack-tests-\(UUID().uuidString)", isDirectory: true)
     home = root.appendingPathComponent("Home", isDirectory: true)
-    support = home.appendingPathComponent("Library/Application Support/WallpaperMachine", isDirectory: true)
+    support = home.appendingPathComponent("Library/Application Support/LARPPAPER", isDirectory: true)
     exportDir = root.appendingPathComponent("Exports", isDirectory: true)
     try FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
     try FileManager.default.createDirectory(at: exportDir, withIntermediateDirectories: true)
@@ -109,7 +109,7 @@ final class SetupPackServiceTests: XCTestCase {
         WallpaperPresetProperty(
           id: "custom_image", kind: "file",
           value: .string("/Users/alice/Pictures/private-photo.png"), usesDefault: false,
-          retainedPath: "/Users/alice/Library/Application Support/WallpaperMachine/UserAssets/PresetAssets/abc/custom_image/private.png"),
+          retainedPath: "/Users/alice/Library/Application Support/LARPPAPER/UserAssets/PresetAssets/abc/custom_image/private.png"),
         WallpaperPresetProperty(
           id: "custom_tex", kind: "texture",
           value: .string("/Users/alice/Desktop/secret.tex"), usesDefault: false, retainedPath: nil),

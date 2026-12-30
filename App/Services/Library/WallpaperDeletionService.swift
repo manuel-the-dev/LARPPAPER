@@ -61,7 +61,7 @@ enum WallpaperDeletionService {
     }
 
     private static func failure(_ message: String) -> NSError {
-        NSError(domain: "WallpaperMachine.Deletion", code: 1,
+        NSError(domain: "LARPPAPER.Deletion", code: 1,
                 userInfo: [NSLocalizedDescriptionKey: message])
     }
 }
@@ -103,7 +103,7 @@ struct WallpaperDeletionReport {
     var playbackError: Error? {
         guard !playbackFailures.isEmpty else { return nil }
         let details = playbackFailures.map { "\($0.display): \($0.error.localizedDescription)" }.joined(separator: "; ")
-        return NSError(domain: "WallpaperMachine.Deletion", code: 2,
+        return NSError(domain: "LARPPAPER.Deletion", code: 2,
             userInfo: [NSLocalizedDescriptionKey: String(localized: "Playback could not be restored: \(details)")])
     }
 }

@@ -890,7 +890,7 @@ final class SteamCMDSetupStore {
         let fm = FileManager.default
         var total: Int64 = 0
         let canonicalRoot = resolvedPath(root) + "/"
-        let quarantine = "0083;\(String(Int(Date().timeIntervalSince1970), radix: 16));WallpaperMachine;\(UUID().uuidString)"
+        let quarantine = "0083;\(String(Int(Date().timeIntervalSince1970), radix: 16));LARPPAPER;\(UUID().uuidString)"
         func walk(_ directory: URL) throws {
             for file in try fm.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) {
                 try Task.checkCancellation()

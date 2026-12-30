@@ -348,6 +348,9 @@ final class FirstRunModel {
     !pending.contains(.preferences) && controller.performanceData != nil
   }
 
+  /// LARPPAPER hat keinen Telemetrie-Dienst, also wird der Schalter nicht angeboten.
+  var offersPerformanceData: Bool { controller.performanceData != nil }
+
   // MARK: Page 5: start
 
   var recap: WelcomeRecap {

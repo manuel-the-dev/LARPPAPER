@@ -68,7 +68,7 @@ final class SteamNativeSession {
 
     init(store: any SteamClientTokenStoring = KeychainSteamClientTokenStore(),
          signIn: SteamQRSignIn = SteamQRSignIn(),
-         deviceName: String = "WallpaperMachine on \(Host.current().localizedName ?? "Mac")",
+         deviceName: String = "LARPPAPER on \(Host.current().localizedName ?? "Mac")",
          makeConnection: @escaping @MainActor () -> SteamCMConnection = {
              SteamCMConnection(downloadRegion: { .current })
          },

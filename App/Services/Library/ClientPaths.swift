@@ -13,7 +13,7 @@ enum ClientPaths {
 
     static var supportURL: URL {
         isolatedHome() ?? FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/WallpaperMachine", isDirectory: true)
+            .appendingPathComponent("Library/Application Support/LARPPAPER", isDirectory: true)
     }
 
     /// The folder that holds the library and the downloads (`StorageLocation`): the app-support

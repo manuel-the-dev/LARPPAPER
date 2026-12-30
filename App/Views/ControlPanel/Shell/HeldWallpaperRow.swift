@@ -14,7 +14,7 @@ struct HeldWallpaperRow: Identifiable, Equatable, Sendable {
   @MainActor
   static func message(title: String) -> String {
     L(
-      "“\(title)” was not restored: WallpaperMachine quit unexpectedly twice in a row while loading it. Nothing was deleted."
+      "“\(title)” was not restored: LARPPAPER quit unexpectedly twice in a row while loading it. Nothing was deleted."
     )
   }
 }

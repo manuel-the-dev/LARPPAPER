@@ -91,7 +91,7 @@ CODE_HEALTH_ARTIFACTS = ARTIFACTS / "code-health"
 
 def app_bundle(configuration="Debug"):
     """Path of the built application for a build configuration."""
-    return PRODUCTS / configuration / "WallpaperMachine.app"
+    return PRODUCTS / configuration / "LARPPAPER.app"
 
 
 def main_checkout(root=ROOT):

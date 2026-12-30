@@ -10,7 +10,7 @@ import Foundation
 enum LivePropertyEditing {
     static let defaultsKey = "WallpaperMachine.livePropertyEdits"
     /// Posted after the preference is written.
-    static let didChange = Notification.Name("WallpaperMachine.LivePropertyEditing.didChange")
+    static let didChange = Notification.Name("LARPPAPER.LivePropertyEditing.didChange")
 
     /// What applies until the user chooses. Changing it here is the one-line change that makes
     /// the desktop follow edits for everyone who has not chosen.

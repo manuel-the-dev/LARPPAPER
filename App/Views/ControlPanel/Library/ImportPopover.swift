@@ -231,7 +231,7 @@ struct ImportPopover: View {
       note("doc.on.doc", Text("The library gets its own copy; your originals stay untouched."))
       note(
         "dock.rectangle",
-        Text("You can also drop them on the library, or on WallpaperMachine in the Dock."))
+        Text("You can also drop them on the library, or on LARPPAPER in the Dock."))
     }
     .padding(.top, 2)
   }

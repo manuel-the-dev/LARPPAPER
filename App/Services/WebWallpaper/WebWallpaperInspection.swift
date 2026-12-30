@@ -11,7 +11,7 @@ enum WebWallpaperInspection {
     static let defaultsKey = "WallpaperMachine.inspectWebWallpapers"
     /// Posted after the preference is written, so pages that are already running
     /// can follow it without being reloaded.
-    static let didChange = Notification.Name("WallpaperMachine.WebWallpaperInspection.didChange")
+    static let didChange = Notification.Name("LARPPAPER.WebWallpaperInspection.didChange")
 
     /// What applies until the user chooses: on while developing the app, off for
     /// everyone else.
