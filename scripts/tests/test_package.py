@@ -62,7 +62,7 @@ class SystemLibraryTests(unittest.TestCase):
     """Which system libraries the bundle may load unconditionally on its oldest macOS."""
 
     prefix = Path("/opt/homebrew")
-    app = Path("/build/WallpaperMachine.app/Contents/MacOS/WallpaperMachine")
+    app = Path("/build/LARPPAPER.app/Contents/MacOS/LARPPAPER")
     library = prefix / "opt/sample/lib/libsample.6.dylib"
 
     def unavailable(self, listings):
@@ -104,7 +104,7 @@ class SystemLibraryTests(unittest.TestCase):
             self.app: otool_listing(self.app, "/usr/lib/libhvf.dylib (compatibility version 0.0.0, current version 0.0.0)"),
             self.library: otool_listing(self.library),
         }
-        self.assertEqual(self.unavailable(listings), ["WallpaperMachine: /usr/lib/libhvf.dylib"])
+        self.assertEqual(self.unavailable(listings), ["LARPPAPER: /usr/lib/libhvf.dylib"])
 
 
 class ResolveLibrariesTests(unittest.TestCase):
@@ -114,7 +114,7 @@ class ResolveLibrariesTests(unittest.TestCase):
         self.scratch = tempfile.TemporaryDirectory()
         root = Path(self.scratch.name).resolve()
         self.prefix = root / "homebrew"
-        self.app = root / "build/WallpaperMachine.app/Contents/MacOS/WallpaperMachine"
+        self.app = root / "build/LARPPAPER.app/Contents/MacOS/LARPPAPER"
         self.freetype = self.prefix / "opt/freetype/lib/libfreetype.6.dylib"
         self.decoder = self.prefix / "opt/brotli/lib/libbrotlidec.1.dylib"
         self.common = self.prefix / "opt/brotli/lib/libbrotlicommon.1.dylib"
@@ -172,7 +172,7 @@ class RelocateTests(unittest.TestCase):
     """What `relocate` asks `install_name_tool` to do to one file, for each kind of LC_RPATH entry the file holds."""
 
     prefix = Path("/opt/homebrew")
-    file = Path("/build/WallpaperMachine.app/Contents/Frameworks/libfreetype.6.dylib")
+    file = Path("/build/LARPPAPER.app/Contents/Frameworks/libfreetype.6.dylib")
     bundle = "@executable_path/../Frameworks"
     loads = ("@rpath/libfreetype.6.dylib", f"{prefix}/opt/libpng/lib/libpng16.16.dylib", f"{prefix}/opt/brotli/lib/libbrotlidec.1.dylib",
              "/usr/lib/libSystem.B.dylib", "@rpath/libswiftCore.dylib")
@@ -237,14 +237,14 @@ class ThirdPartyNoticesTests(unittest.TestCase):
         with mock.patch.object(notices, "generate", **patch) as generate, \
                 mock.patch.object(check_licenses, "cargo_environment", return_value={}), \
                 contextlib.redirect_stdout(io.StringIO()) as stdout:
-            text = package.third_party_notices(Path("/nonexistent/WallpaperMachine.app"), require)
+            text = package.third_party_notices(Path("/nonexistent/LARPPAPER.app"), require)
         return text, stdout.getvalue(), generate
 
     def test_the_generated_text_is_returned_for_the_bundle(self):
         text, stdout, generate = self.generate()
         self.assertEqual(text, "THIRD-PARTY NOTICES\n")
         self.assertIn("1 components, 1 with license text, 0 without", stdout)
-        self.assertEqual(generate.call_args.args[0].app, Path("/nonexistent/WallpaperMachine.app"))
+        self.assertEqual(generate.call_args.args[0].app, Path("/nonexistent/LARPPAPER.app"))
 
     def test_a_tool_failure_stops_packaging(self):
         with self.assertRaisesRegex(package.PackagingError, "could not be generated: cargo tree failed"):
@@ -357,7 +357,7 @@ class ImageContractTests(unittest.TestCase):
     def test_a_notarized_image_must_carry_the_ticket_on_its_app(self):
         with mock.patch.object(package.notary, "check_stapled") as stapled, \
                 mock.patch.object(package.bundle_contract, "verify_bundle", return_value=["warning"]) as contract:
-            self.assertEqual(package.image_contract(True)(Path("/Volumes/x/WallpaperMachine.app")), ["warning"])
+            self.assertEqual(package.image_contract(True)(Path("/Volumes/x/LARPPAPER.app")), ["warning"])
         stapled.assert_called_once()
         contract.assert_called_once()
 
@@ -366,10 +366,10 @@ class ImageContractTests(unittest.TestCase):
 
 
 VERSION = "1.2.3"
-APP = "WallpaperMachine.app"
-IMAGE = f"WallpaperMachine-{VERSION}-arm64.dmg"
+APP = "LARPPAPER.app"
+IMAGE = f"LARPPAPER-{VERSION}-arm64.dmg"
 FRAMEWORKS = "Contents/Frameworks"
-EXTENSION = "Contents/Extensions/WallpaperMachineExtension.appex"
+EXTENSION = "Contents/Extensions/LARPPAPERExtension.appex"
 LICENSES = "Contents/Resources/Licenses"
 SYSTEM = "/usr/lib/libSystem.B.dylib"
 # The real copy, kept for the stand-in that confines `--install` to the test's own folder.
@@ -565,8 +565,8 @@ class PipelineTests(unittest.TestCase):
         self.home.mkdir()
         self.libpng = self.brew("libpng", "1.6.50", "libpng16.16.dylib")
         self.freetype = self.brew("freetype", "2.14.1", "libfreetype.6.dylib", str(self.libpng))
-        self.binary = self.app / "Contents/MacOS/WallpaperMachine"
-        self.extension_binary = self.app / EXTENSION / "Contents/MacOS/WallpaperMachineExtension"
+        self.binary = self.app / "Contents/MacOS/LARPPAPER"
+        self.extension_binary = self.app / EXTENSION / "Contents/MacOS/LARPPAPERExtension"
         write_commands(self.binary, rpaths=["/usr/lib/swift", f"{package.ROOT}/Renderer/target/release"],
                        loads=[str(self.freetype), "@rpath/Sparkle.framework/Versions/B/Sparkle", "@rpath/libswiftCore.dylib", SYSTEM])
         write_commands(self.extension_binary, rpaths=[f"{self.prefix}/lib"], loads=[str(self.libpng), SYSTEM])
@@ -640,10 +640,10 @@ class PipelineTests(unittest.TestCase):
 
     def test_an_ad_hoc_build_is_embedded_licensed_signed_inside_out_imaged_and_only_then_hashed(self):
         self.package()
-        binary, extension_binary = "Contents/MacOS/WallpaperMachine", f"{EXTENSION}/Contents/MacOS/WallpaperMachineExtension"
+        binary, extension_binary = "Contents/MacOS/LARPPAPER", f"{EXTENSION}/Contents/MacOS/LARPPAPERExtension"
         freetype, libpng, sparkle = (f"{FRAMEWORKS}/{name}" for name in ("libfreetype.6.dylib", "libpng16.16.dylib", "Sparkle.framework"))
-        payload = ("Imported-Renderer-GPL-2.0-LICENSE.txt", "LICENSING.md", "Licenses", "THIRD-PARTY-NOTICES.txt",
-                   "WallpaperMachine-LICENSE.txt", "provenance.json")
+        payload = ("Imported-Renderer-GPL-2.0-LICENSE.txt", "LARPPAPER-LICENSE.txt", "LICENSING.md", "Licenses",
+                   "THIRD-PARTY-NOTICES.txt", "provenance.json")
         self.assertEqual(self.tools.steps, [
             # Each Homebrew library is copied in and renamed for the bundle.
             ("disk", "write", freetype),
@@ -684,9 +684,9 @@ class PipelineTests(unittest.TestCase):
         self.package()
         files = (self.binary, self.extension_binary, *sorted((self.app / FRAMEWORKS).glob("*.dylib")))
         self.assertEqual({file.name: tuple(read_commands(file)[key] for key in ("id", "loads", "rpaths")) for file in files}, {
-            "WallpaperMachine": ("", ["@rpath/libfreetype.6.dylib", "@rpath/Sparkle.framework/Versions/B/Sparkle",
+            "LARPPAPER": ("", ["@rpath/libfreetype.6.dylib", "@rpath/Sparkle.framework/Versions/B/Sparkle",
                                       "@rpath/libswiftCore.dylib", SYSTEM], ["/usr/lib/swift", "@executable_path/../Frameworks"]),
-            "WallpaperMachineExtension": ("", ["@rpath/libpng16.16.dylib", SYSTEM], ["@executable_path/../../../../Frameworks"]),
+            "LARPPAPERExtension": ("", ["@rpath/libpng16.16.dylib", SYSTEM], ["@executable_path/../../../../Frameworks"]),
             "libfreetype.6.dylib": ("@rpath/libfreetype.6.dylib", ["@rpath/libpng16.16.dylib", SYSTEM], ["@executable_path/../Frameworks"]),
             "libpng16.16.dylib": ("@rpath/libpng16.16.dylib", [SYSTEM], ["@executable_path/../Frameworks"]),
         })
@@ -721,7 +721,7 @@ class PipelineTests(unittest.TestCase):
         products = self.app.parent
         digest = hashlib.sha256((products / IMAGE).read_bytes()).hexdigest()
         self.assertEqual(sorted(path.name for path in products.iterdir()),
-                         [IMAGE, f"{IMAGE}.metadata.json", f"{IMAGE}.sha256", f"WallpaperMachine-{VERSION}-arm64.zip", APP])
+                         [IMAGE, f"{IMAGE}.metadata.json", f"{IMAGE}.sha256", f"LARPPAPER-{VERSION}-arm64.zip", APP])
         self.assertEqual((products / f"{IMAGE}.sha256").read_text(), f"{digest}  {IMAGE}\n")
         self.assertEqual(json.loads((products / f"{IMAGE}.metadata.json").read_text()),
                          {"version": VERSION, "image": IMAGE, "size": (products / IMAGE).stat().st_size, "sha256": digest})

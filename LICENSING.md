@@ -74,7 +74,7 @@ does not pass through MMFoundation's Open Collective. Sponsoring MMFoundation th
 a gift that buys nothing in return ([SPONSORS.md](SPONSORS.md)).
 
 A listing on the website's thank-you wall and in the
-[README's list](README.md#thank-you-to-every-priority-support-member) is not part of
+[README's list](https://github.com/MMFoundation/WallpaperMachine#thank-you-to-every-priority-support-member) is not part of
 the purchase. People who bought Priority Support under its earlier name, Supporter,
 were promised that listing and keep it. A new buyer may turn the same listing on as a
 courtesy; it is off by default and not part of what they buy.
@@ -179,7 +179,7 @@ grant. A build from source is signed ad hoc.
 
 `scripts/package.py` writes into the app bundle:
 
-- `Contents/Resources/WallpaperMachine-LICENSE.txt`: the root `LICENSE`;
+- `Contents/Resources/LARPPAPER-LICENSE.txt`: the root `LICENSE`;
 - `Contents/Resources/LICENSING.md`: this file;
 - `Contents/Resources/Imported-Renderer-GPL-2.0-LICENSE.txt`: the GPLv2 text the
   imported renderer was received under, not the license of the code now;

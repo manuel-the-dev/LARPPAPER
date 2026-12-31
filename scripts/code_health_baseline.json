@@ -385,6 +385,5 @@
   "scripts/tests/test_localization_catalogs.py": 7.8,
   "scripts/tests/test_panel_lazy_lists.py": 7.0,
   "scripts/tests/test_release_notes.py": 7.7,
-  "scripts/update_sponsors.py": 8.6,
   "scripts/we_reference.py": 6.5
 }

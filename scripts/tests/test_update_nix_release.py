@@ -49,7 +49,7 @@ class UpdateNixReleaseTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.image = Path(self.temporary.name) / "WallpaperMachine-1.12.1-arm64.dmg"
+        self.image = Path(self.temporary.name) / "LARPPAPER-1.12.1-arm64.dmg"
         self.image.write_bytes(b"published disk image")
         self.pin = update_nix_release.release_pin("v1.12.1", self.image)
 

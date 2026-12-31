@@ -21,7 +21,7 @@ every version newer than the installed one from it, so an update across several
 versions lists them all; a manifest without the field falls back to `body`.
 
     python3 scripts/update_manifest.py --tag v1.0.3 --repository owner/name --notes notes.md \\
-        --changelog CHANGELOG.md WallpaperMachine-1.0.3-arm64.dmg
+        --changelog CHANGELOG.md LARPPAPER-1.0.3-arm64.dmg
 
 Called by .github/workflows/build.yml before publishing; writes the manifest beside the
 image and prints its path.

@@ -26,7 +26,7 @@ import unicodedata
 from lib import bundle_contract
 from lib.paths import ROOT
 
-APPLICATION = "WallpaperMachine.app"
+APPLICATION = "LARPPAPER.app"
 APPLICATIONS_LINK = "Applications"
 BUNDLE_IDENTIFIER = bundle_contract.APP_IDENTIFIER
 
@@ -56,11 +56,11 @@ class DiskImageError(Exception):
 
 def image_name(version):
     """The published asset: what `scripts/package.py` writes and the in-app updater selects."""
-    return f"WallpaperMachine-{version}-arm64.dmg"
+    return f"LARPPAPER-{version}-arm64.dmg"
 
 
 def volume_name(version):
-    return f"WallpaperMachine {version}"
+    return f"LARPPAPER {version}"
 
 
 # --- .DS_Store --------------------------------------------------------------------
@@ -420,7 +420,7 @@ def verify(image, version, contract=bundle_contract.verify_bundle, metadata=None
             except bundle_contract.BundleContractError as error:
                 raise DiskImageError(f"{image.name}: {error}") from error
             if metadata is not None:
-                architectures = _run(["/usr/bin/lipo", "-archs", app / "Contents/MacOS/WallpaperMachine"],
+                architectures = _run(["/usr/bin/lipo", "-archs", app / "Contents/MacOS/LARPPAPER"],
                                      "Cannot read update architectures").decode("ascii").strip().split()
                 minimum = values.get("LSMinimumSystemVersion")
                 if not isinstance(minimum, str) or not minimum or "arm64" not in architectures:

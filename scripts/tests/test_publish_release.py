@@ -20,7 +20,7 @@ SPEC.loader.exec_module(publish_release)
 
 def release_fixture(root, tag):
     (root / "project.yml").write_text(f'MARKETING_VERSION: "{tag[1:]}"\nCURRENT_PROJECT_VERSION: "1"\n')
-    image = root / f"WallpaperMachine-{tag[1:]}-arm64.dmg"
+    image = root / f"LARPPAPER-{tag[1:]}-arm64.dmg"
     image.write_bytes(b"signed image fixture")
     digest = hashlib.sha256(image.read_bytes()).hexdigest()
     checksum = root / (image.name + ".sha256")

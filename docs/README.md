@@ -4,7 +4,7 @@
 
 | Document | Purpose |
 |---|---|
-| [../README.md](../README.md) | Product overview, FAQ, build quickstart (also [zh-CN](../README.zh-CN.md), [pt-BR](../README.pt-BR.md), [ko](../README.ko.md)) |
+| [../README.md](../README.md) | Product overview, FAQ, build quickstart |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Contributor working agreement |
 | [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community conduct |
 | [../SECURITY.md](../SECURITY.md) | Vulnerability reporting |

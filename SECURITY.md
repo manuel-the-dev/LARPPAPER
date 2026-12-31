@@ -1,5 +1,11 @@
 # Security policy
 
+> LARPPAPER is a fork. This policy and its contacts belong to the original project,
+> WallpaperMachine. Use them only for a problem that also exists in the original app, and never
+> for one that exists only in LARPPAPER. The signing, update and attestation steps below
+> describe the original's downloads: LARPPAPER is ad hoc signed, not notarized and does not
+> update itself.
+
 WallpaperMachine runs on your desktop, signs in to Steam and pixiv, plays
 wallpapers other people made and updates itself. If you find a way any of that
 can be turned against the person using it, please tell us privately first.
@@ -53,7 +59,7 @@ itself and offers **Restart to Update**; builds from source should follow `main`
 - A wallpaper that is only offensive or misleading to look at: report it on the
   Workshop.
 - The first-launch prompt from macOS: the download is signed but not yet
-  notarized, as the [README](README.md#quick-start) says.
+  notarized, as the [README](README.md#laden-und-installieren) says.
 - The website, wallpapermachine.app: email support@wallpapermachine.app.
 
 ## Check a download

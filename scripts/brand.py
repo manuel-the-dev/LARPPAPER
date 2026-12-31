@@ -59,14 +59,13 @@ LOGO_ACCENT_ON_LIGHT, LOGO_INK_ON_LIGHT = "#1f6fe5", "#14181f"
 LOGO_ACCENT_ON_DARK, LOGO_INK_ON_DARK = "#3d8bff", "#ffffff"
 FAVICON_BACKGROUND = "#ffffff"
 
-# The disk-image window: a cool near-white field with the aurora as a soft wash along the top
-# edge, black Finder labels (Finder ignores Dark Mode on custom backgrounds) and a gray note.
+# The disk-image window: a cool near-white field, black Finder labels (Finder ignores Dark Mode on custom backgrounds) and a gray note.
 DMG_FIELD = ("#f3f5fa", "#fcfcfe")  # top -> bottom
 DMG_NOTE = "#626a78"
-DMG_HEADLINE = "Drag WallpaperMachine into Applications"
+DMG_HEADLINE = "LARPPAPER in den Ordner „Programme“ ziehen"
 # `*…*` runs are set in medium weight: the UI names the reader has to find.
-DMG_FOOTNOTE = ("This build is ad hoc signed and not notarized, so macOS may block its first launch.",
-                "If it does, open *System Settings \u203a Privacy & Security* and click *Open Anyway*.")
+DMG_FOOTNOTE = ("Diese App ist nicht von Apple beglaubigt. macOS blockiert deshalb den ersten Start.",
+                "Dann *Systemeinstellungen \u203a Datenschutz & Sicherheit* öffnen und *Dennoch öffnen* wählen.")
 
 # Mark geometry in a 24-unit box. The frame is a rounded rectangle drawn as a stroke; the
 # gear centre sits on the frame's bottom-left corner and the frame stops short of the gear
@@ -663,7 +662,7 @@ def write_dmg_background(work: Path) -> list[Path]:
     spec = {
         "window": WINDOW, "iconSize": ICON_SIZE,
         "appCenter": APP_ICON_CENTER, "applicationsCenter": APPLICATIONS_ICON_CENTER,
-        "aurora": AURORA, "ink": LOGO_INK_ON_LIGHT, "field": DMG_FIELD, "note": DMG_NOTE,
+        "ink": LOGO_INK_ON_LIGHT, "field": DMG_FIELD, "note": DMG_NOTE,
         "headline": DMG_HEADLINE, "footnote": DMG_FOOTNOTE,
         "outputs": [str(path) for path in staged],
     }
@@ -675,7 +674,7 @@ import UniformTypeIdentifiers
 struct Spec: Decodable {
     let window: [CGFloat], iconSize: CGFloat
     let appCenter: [CGFloat], applicationsCenter: [CGFloat]
-    let aurora: [String], ink: String, field: [String], note: String
+    let ink: String, field: [String], note: String
     let headline: String, footnote: [String]
     let outputs: [String]
 }
@@ -691,18 +690,6 @@ func color(_ hex: String, alpha: CGFloat = 1) -> CGColor {
 
 func gradient(_ colors: [CGColor], _ locations: [CGFloat]) -> CGGradient {
     CGGradient(colorsSpace: srgb, colors: colors as CFArray, locations: locations)!
-}
-
-/// A soft elliptical bloom: alpha falls off quadratically so its edge never reads as a ring.
-func bloom(_ ctx: CGContext, _ hex: String, at center: CGPoint, radius: CGSize, alpha: CGFloat) {
-    let stops: [CGFloat] = [0, 0.25, 0.5, 0.75, 1]
-    let fade = gradient(stops.map { color(hex, alpha: alpha * (1 - $0) * (1 - $0)) }, stops)
-    ctx.saveGState()
-    ctx.translateBy(x: center.x, y: center.y)
-    ctx.scaleBy(x: 1, y: radius.height / radius.width)
-    ctx.drawRadialGradient(fade, startCenter: .zero, startRadius: 0, endCenter: .zero,
-                           endRadius: radius.width, options: [])
-    ctx.restoreGState()
 }
 
 /// `*…*` runs are set in medium weight; everything else in `weight`.
@@ -735,13 +722,7 @@ func draw(_ ctx: CGContext, scale: CGFloat) {
 
     ctx.drawLinearGradient(gradient([color(spec.field[0]), color(spec.field[1])], [0, 1]),
                            start: .zero, end: CGPoint(x: 0, y: height), options: [])
-    // The aurora as light along the top edge, cyan to violet in the arrow's direction,
-    // faded out above the icons so they and their labels sit on the plain field.
-    bloom(ctx, spec.aurora[0], at: CGPoint(x: width * 0.2, y: 0), radius: CGSize(width: 380, height: 200), alpha: 0.5)
-    bloom(ctx, spec.aurora[1], at: CGPoint(x: width * 0.5, y: -10), radius: CGSize(width: 420, height: 210), alpha: 0.27)
-    bloom(ctx, spec.aurora[2], at: CGPoint(x: width * 0.8, y: 0), radius: CGSize(width: 380, height: 200), alpha: 0.22)
-
-    // Drag cue: a thin arrow between the icon slots, cyan tail to violet head, with a faint glow.
+    // Drag cue: a thin gray arrow between the icon slots.
     let y = spec.appCenter[1]
     let tail = spec.appCenter[0] + spec.iconSize / 2 + 28
     let head = spec.applicationsCenter[0] - spec.iconSize / 2 - 28
@@ -751,25 +732,12 @@ func draw(_ ctx: CGContext, scale: CGFloat) {
     arrow.move(to: CGPoint(x: head - 12, y: y - 12))
     arrow.addLine(to: CGPoint(x: head, y: y))
     arrow.addLine(to: CGPoint(x: head - 12, y: y + 12))
-    for pass in 0..<2 {
-        ctx.saveGState()
-        ctx.addPath(arrow)
-        ctx.setLineWidth(3)
-        ctx.setLineCap(.round)
-        ctx.setLineJoin(.round)
-        if pass == 0 {  // shadow geometry is in device space, hence the scale factor
-            ctx.setShadow(offset: .zero, blur: 10 * scale, color: color(spec.aurora[1], alpha: 0.42))
-            ctx.setStrokeColor(color(spec.aurora[1]))
-            ctx.strokePath()
-        } else {
-            ctx.replacePathWithStrokedPath()
-            ctx.clip()
-            ctx.drawLinearGradient(gradient(spec.aurora.map { color($0) }, [0, 0.4, 1]),
-                                   start: CGPoint(x: tail, y: 0), end: CGPoint(x: head, y: 0),
-                                   options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-        }
-        ctx.restoreGState()
-    }
+    ctx.addPath(arrow)
+    ctx.setLineWidth(3)
+    ctx.setLineCap(.round)
+    ctx.setLineJoin(.round)
+    ctx.setStrokeColor(color(spec.note))
+    ctx.strokePath()
 
     let iconTop = y - spec.iconSize / 2
     drawCentered(ctx, line(spec.headline, size: 18, weight: .semibold, color: color(spec.ink)),

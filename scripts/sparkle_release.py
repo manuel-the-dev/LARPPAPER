@@ -80,7 +80,7 @@ def project_build(tag, project=PROJECT_YML):
 
 
 def archive_info(archive, tag, build, public_key):
-    name = f"WallpaperMachine-{tag[1:]}-arm64.zip"
+    name = f"LARPPAPER-{tag[1:]}-arm64.zip"
     if archive.name != name:
         raise SparkleError(f"The update archive must be named {name}.")
     with zipfile.ZipFile(archive) as bundle:

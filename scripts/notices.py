@@ -322,8 +322,8 @@ THIN = "-" * 78
 PREAMBLE = """\
 THIRD-PARTY NOTICES
 
-WallpaperMachine is licensed under the GNU General Public License, version 3 only
-(see WallpaperMachine-LICENSE.txt and LICENSING.md). It contains the third-party
+LARPPAPER, a fork of WallpaperMachine, is licensed under the GNU General Public License, version 3 only
+(see LARPPAPER-LICENSE.txt and LICENSING.md). It contains the third-party
 software listed below, which is licensed under its own terms. Each entry gives the
 component, its version, the SPDX license expression it declares, the license the
 notice below carries (for a choice, the option this project uses), and the license
@@ -385,7 +385,7 @@ def options_for(app=None, skip_app=False):
 
 def main(argv=None, runner=check_licenses.run_command, environment=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--app", type=Path, help="Built WallpaperMachine.app (default: the Release build).")
+    parser.add_argument("--app", type=Path, help="Built LARPPAPER.app (default: the Release build).")
     parser.add_argument("--skip-app", action="store_true", help="Skip the dylib closure; libraries only the app links are then not listed.")
     parser.add_argument("--enforce", action="store_true", help="Exit 1 when any component's license text is not found (default: report only).")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help=f"File to write (default: {check_licenses.display_path(DEFAULT_OUTPUT)}).")

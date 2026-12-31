@@ -52,7 +52,7 @@ class SyntheticBundleTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.app = Path(scratch.name) / "WallpaperMachine.app"
+        self.app = Path(scratch.name) / "LARPPAPER.app"
         self.extension = self.app / "Contents/Extensions/WallpaperMachineExtension.appex"
         self.host_info = copy.deepcopy(HOST_INFO)
         self.extension_info = copy.deepcopy(EXTENSION_INFO)
@@ -224,7 +224,7 @@ class SyntheticBundleTests(unittest.TestCase):
     def test_a_developer_id_host_without_the_hardened_runtime_fails(self):
         self.developer_id()
         self.signatures[self.app] = DEVELOPER_ID._replace(runtime=False)
-        self.assertOneError("WallpaperMachine.app is signed with a Developer ID but without the hardened runtime")
+        self.assertOneError("LARPPAPER.app is signed with a Developer ID but without the hardened runtime")
 
     def test_a_developer_id_extension_without_the_hardened_runtime_fails(self):
         self.developer_id()
@@ -377,7 +377,7 @@ class SignedBundleTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
-        self.app = Path(scratch.name) / "WallpaperMachine.app"
+        self.app = Path(scratch.name) / "LARPPAPER.app"
         self.extension = self.app / "Contents/Extensions/WallpaperMachineExtension.appex"
         for bundle, name, info in ((self.app, "WallpaperMachine", HOST_INFO), (self.extension, "WallpaperMachineExtension", EXTENSION_INFO)):
             (bundle / "Contents/MacOS").mkdir(parents=True)

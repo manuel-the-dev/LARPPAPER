@@ -1,12 +1,7 @@
-<!-- Sponsoring is MMFoundation's Open Collective, which the repository's Sponsor button
-     (.github/FUNDING.yml) opens too; its tiers and amounts stay there. The Priority Support
-     section follows the website's pricing page (https://www.wallpapermachine.app/pricing/)
-     and the Priority Support section of LICENSING.md; change them together. Its price stays
-     on the website, which shows it per country. The thank-you list stays in README.md (and
-     its translations README.zh-CN.md, README.pt-BR.md and README.ko.md), where the website
-     and LICENSING.md promised everyone who bought Priority Support as Supporter a name and
-     picture; the Supporters workflow rewrites it from the website's thank-you wall every
-     hour (docs/release.md). -->
+<!-- This page is the original project's. LARPPAPER asks for no money; see README.md. -->
+
+> LARPPAPER is a fork and takes no money. This page is about supporting MMFoundation, which
+> makes the original app, WallpaperMachine.
 
 # Sponsor WallpaperMachine
 
@@ -29,7 +24,7 @@ every month. The money goes to MMFoundation and backs its work on WallpaperMachi
 and OhMyShot. Every contribution, and every expense with its receipt, is public
 there. The tiers are recognition only: sponsoring unlocks nothing, and the app stays
 the same for everyone. Sponsors appear in the
-[README](README.md#sponsors-on-open-collective), a company with its logo and a link and
+[README](https://github.com/MMFoundation/WallpaperMachine#sponsors-on-open-collective), a company with its logo and a link and
 a person with their avatar, as Open Collective draws them.
 
 ## Priority Support.
@@ -66,7 +61,7 @@ links the purchase to you.
 People who bought Priority Support under its earlier name, Supporter, were promised
 a sponsor place: a name and picture on the website's
 [thank-you wall](https://www.wallpapermachine.app/#sponsors) and in the
-[README's list](README.md#thank-you-to-every-priority-support-member). That listing
+[README's list](https://github.com/MMFoundation/WallpaperMachine#thank-you-to-every-priority-support-member). That listing
 stays, and they can still change it from their account.
 
 New buyers can choose to appear on the thank-you wall. It's off by default and isn't

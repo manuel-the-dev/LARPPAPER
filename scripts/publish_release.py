@@ -20,8 +20,8 @@ Two things the naive `gh` sequence gets wrong, both covered by
   boundary rather than run alongside a workflow or another publisher.
 
     python3 scripts/publish_release.py --tag v0.6.0 --notes notes.md \\
-        WallpaperMachine-0.6.0-arm64.dmg WallpaperMachine-0.6.0-arm64.dmg.sha256 WallpaperMachine-update.json \\
-        WallpaperMachine-0.6.0-arm64.zip appcast.xml
+        LARPPAPER-0.6.0-arm64.dmg LARPPAPER-0.6.0-arm64.dmg.sha256 WallpaperMachine-update.json \\
+        LARPPAPER-0.6.0-arm64.zip appcast.xml
 
 Add --dry-run to validate local artifacts and print the publish commands without mutation.
 
@@ -129,10 +129,10 @@ def published_versions(run):
 def validate_assets(tag, notes, assets, build, sparkle_public_key):
     """A Sparkle release requires both signed assets in addition to the legacy three."""
     version = tag.removeprefix("v")
-    image_name = f"WallpaperMachine-{version}-arm64.dmg"
+    image_name = f"LARPPAPER-{version}-arm64.dmg"
     paths = {Path(path).name: Path(path) for path in assets}
     required = {image_name, image_name + ".sha256", "WallpaperMachine-update.json"}
-    archive_name = f"WallpaperMachine-{version}-arm64.zip"
+    archive_name = f"LARPPAPER-{version}-arm64.zip"
     if build is not None:
         required.update({archive_name, "appcast.xml"})
     if set(paths) != required or len(paths) != len(assets):

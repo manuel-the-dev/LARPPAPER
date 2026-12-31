@@ -141,6 +141,10 @@ def cargo_environment():
     pinned = result.pop("MACOSX_DEPLOYMENT_TARGET", None)
     if pinned is not None:
         result["OWE_MACOSX_DEPLOYMENT_TARGET"] = pinned
+    # Panic messages carry source paths; keep the builder's home folder out of the app.
+    if "RUSTFLAGS" not in result and "CARGO_ENCODED_RUSTFLAGS" not in result:
+        result["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(
+            f"--remap-path-prefix={path}={name}" for path, name in ((Path.home(), "/home"), (ROOT, "/src")))
     return result
 
 

@@ -49,7 +49,7 @@ class SparkleReleaseTests(unittest.TestCase):
         public = subprocess.run(["openssl", "pkey", "-inform", "DER", "-pubout", "-outform", "DER"],
                                 input=sparkle.PKCS8 + seed, capture_output=True, check=True).stdout
         self.public = base64.b64encode(public[-32:]).decode()
-        self.archive = self.root / "WallpaperMachine-1.16.0-arm64.zip"
+        self.archive = self.root / "LARPPAPER-1.16.0-arm64.zip"
         self.feed = self.root / "appcast.xml"
         self.info = {
             "CFBundleIdentifier": "io.github.manuel-the-dev.larppaper", "CFBundleShortVersionString": TAG[1:],
@@ -128,7 +128,7 @@ class SparkleReleaseTests(unittest.TestCase):
         self.assertEqual(item.findtext(sparkle.SPARKLE + "version"), BUILD)
         self.assertEqual(item.findtext(sparkle.SPARKLE + "shortVersionString"), "1.16.0")
         self.assertEqual(item.find("enclosure").get("url"),
-                         "https://github.com/MMFoundation/WallpaperMachine/releases/download/v1.16.0/WallpaperMachine-1.16.0-arm64.zip")
+                         "https://github.com/MMFoundation/WallpaperMachine/releases/download/v1.16.0/LARPPAPER-1.16.0-arm64.zip")
         notes = item.findall("description")
         self.assertEqual([n.get(sparkle.LANG) for n in notes], ["en", "zh-Hans", "ko"])
         self.assertEqual(notes[0].text, "- Display <text> & labels.")

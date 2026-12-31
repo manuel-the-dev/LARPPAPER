@@ -204,7 +204,7 @@ class DiskImageRoundTripTests(unittest.TestCase):
             plistlib.dump({"CFBundleIdentifier": dmg.BUNDLE_IDENTIFIER, "CFBundleExecutable": "WallpaperMachine",
                            "CFBundlePackageType": "APPL", "CFBundleShortVersionString": VERSION,
                            "LSMinimumSystemVersion": "15.0"}, handle)
-        executable = app / "Contents/MacOS/WallpaperMachine"
+        executable = app / "Contents/MacOS/LARPPAPER"
         subprocess.run(["xcrun", "clang", "-arch", "arm64", "-x", "c", "-", "-o", executable],
                        input="int main(void) { return 0; }", text=True, check=True, capture_output=True)
         executable.chmod(0o755)
@@ -256,8 +256,8 @@ class DiskImageRoundTripTests(unittest.TestCase):
         subprocess.run(["ditto", "-x", "-k", archive, extracted], check=True, capture_output=True)
         app = extracted / dmg.APPLICATION
         subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True, capture_output=True)
-        self.assertEqual((app / "Contents/MacOS/WallpaperMachine").read_bytes(),
-                         (root / "input" / dmg.APPLICATION / "Contents/MacOS/WallpaperMachine").read_bytes())
+        self.assertEqual((app / "Contents/MacOS/LARPPAPER").read_bytes(),
+                         (root / "input" / dmg.APPLICATION / "Contents/MacOS/LARPPAPER").read_bytes())
 
     def test_the_contract_runs_on_the_app_inside_the_mounted_image(self):
         seen = []

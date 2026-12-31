@@ -24,3 +24,10 @@ LARPPAPER gehört nicht zu WallpaperMachine, Wallpaper Engine oder Valve.
   Links im Menü mit den drei Punkten.
 - Deutsche Oberfläche: alle Texte der App, der Sperrbildschirm-Erweiterung und der
   Systemabfragen sind übersetzt (Schweizer Schreibweise mit „ss“).
+
+## 31.12.2026
+
+- Eigene README. Die übersetzten README-Seiten des Originals und die automatische
+  Unterstützerliste dazu sind entfernt.
+- Installationsabbild mit eigenem Namen und deutschem Text.
+- Der Download enthält keine Pfade des Mac mehr, auf dem er gebaut wurde.

@@ -17,6 +17,10 @@ if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND NOT WAYWALLEN_ALLOW_NONCLANG)
         "(-DCMAKE_CXX_COMPILER=clang++) or pass -DWAYWALLEN_ALLOW_NONCLANG=ON to accept the risk.")
 endif()
 
+# __FILE__ ends up in the binary; keep the builder's home folder out of it.
+get_filename_component(_wescene_checkout "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+add_compile_options("-ffile-prefix-map=${_wescene_checkout}=/src")
+
 find_package(PkgConfig REQUIRED)
 
 # True when this directory is the root project (not pulled in with add_subdirectory).

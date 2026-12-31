@@ -4,7 +4,7 @@
 Nothing in the bundle is touched until the preflight passes: every bundled
 Homebrew keg must carry license files to ship, and every notice the build places in
 the bundle must match its repository original. The signed bundle then goes into
-`WallpaperMachine-<version>-arm64.dmg`, the drag-to-install image laid out by
+`LARPPAPER-<version>-arm64.dmg`, the drag-to-install image laid out by
 scripts/lib/dmg.py, which is mounted and verified before its `.sha256` sidecar is
 written. LICENSING.md describes the license and the notices the bundle carries.
 
@@ -341,7 +341,7 @@ def write_licenses(resources, licenses, third_party):
         target = directory / "renderer-third-party" / file.parent.name
         target.mkdir(parents=True, exist_ok=True)
         shutil.copy2(file, target / file.name)
-    shutil.copy2(ROOT / "LICENSE", resources / "WallpaperMachine-LICENSE.txt")
+    shutil.copy2(ROOT / "LICENSE", resources / "LARPPAPER-LICENSE.txt")
     shutil.copy2(ROOT / "LICENSING.md", resources / "LICENSING.md")
     shutil.copy2(IMPORTED_RENDERER_LICENSE, resources / "Imported-Renderer-GPL-2.0-LICENSE.txt")
     shutil.copy2(PROVENANCE, resources / "provenance.json")
@@ -378,7 +378,7 @@ def package(args):
     if args.sparkle_archive and not credentials:
         raise PackagingError("--sparkle-archive requires a Developer ID signed and notarized release.")
     app = app_bundle(args.configuration)
-    binary = app / "Contents/MacOS/WallpaperMachine"
+    binary = app / "Contents/MacOS/LARPPAPER"
     extensions = list((app / "Contents/Extensions").glob("*.appex"))
     extension_binaries = [extension / "Contents/MacOS" / extension.stem for extension in extensions]
     if not binary.is_file():
@@ -482,7 +482,7 @@ def package(args):
     checksum = image.with_name(image.name + ".sha256")
     checksum.write_text(f"{digest}  {image.name}\n")
     if args.install:
-        destination = Path.home() / "Applications/WallpaperMachine.app"
+        destination = Path.home() / "Applications/LARPPAPER.app"
         destination.parent.mkdir(exist_ok=True)
         if destination.exists():
             raise PackagingError(f"An installation already exists: {destination}. Quit it and explicitly remove/replace it before installation.")
